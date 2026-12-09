@@ -1,0 +1,333 @@
+\chapter*{第13章\quad 覆叠空间的分类}\addcontentsline{toc}{chapter}{第13章\quad 覆叠空间的分类}\markboth{第13章\quad 覆叠空间的分类}{第13章\quad 覆叠空间的分类}
+
+到目前为止，我们主要把覆叠空间当作计算基本群的工具。现在我们将这一思路倒转过来，把基本群当作研究覆叠空间的工具。
+
+为了以任何合理的方式做到这一点，我们必须将讨论限制在 $B$ 局部道路连通的情形。既然如此，我们不妨同时要求 $B$ 也是道路连通的，因为 $B$ 可以分解为作为其道路连通分支的两两不相交开集 $B_\alpha$，而由定理 53.2，通过限制 $p$ 得到的映射 $p^{-1}(B_\alpha) \to B_\alpha$ 都是覆叠映射。我们也不妨进一步假定 $E$ 是道路连通的。因为如果 $E_\alpha$ 是 $p^{-1}(B_\alpha)$ 的一个道路连通分支，那么通过限制 $p$ 得到的映射 $E_\alpha \to B_\alpha$ 同样是覆叠映射。（见引理 80.1。）因此，只需确定局部道路连通空间 $B$ 的每个道路连通分支的全部道路连通覆叠，就能确定 $B$ 的全部覆叠！
+
+为此，我们作如下约定：
+
+\begin{mdef}{约定}
+贯穿本章，除非另有明确说明，“$p : E \to B$ 是一个覆叠映射”这一表述均包含假定：$E$ 与 $B$ 都是局部道路连通且道路连通的。
+\end{mdef}
+
+在这一约定下，我们现在描述 $B$ 的覆叠空间与 $B$ 的基本群之间的联系。
+
+如果 $p : E \to B$ 是一个覆叠映射，且 $p(e_0) = b_0$，那么由定理 54.6，诱导同态 $p_*$ 是单射，从而
+\[
+H_0 = p_*(\pi_1(E, e_0))
+\]
+是 $\pi_1(B, b_0)$ 中一个同构于 $\pi_1(E, e_0)$ 的子群。事实证明，在覆叠的适当等价概念下，子群 $H_0$ 完全决定了覆叠 $p$。我们将在 §79 证明这一点。此外，在对 $B$ 施加一个（相当温和的）额外“局部良好性”条件后，对 $\pi_1(B, b_0)$ 的每一个子群 $H_0$，都存在 $B$ 的一个覆叠 $p : E \to B$，其对应的子群恰好为 $H_0$。我们将在 §82 证明这一点。
+
+粗略地说，这些结果表明，人们只需考察 $\pi_1(B, b_0)$ 的所有子群之族，就能确定 $B$ 的全部覆叠空间。这是代数拓扑学的经典程序：将一个拓扑问题归结为一个代数问题来“求解”，并希望后者更容易处理。
+
+贯穿本章，我们假定一般提升对应定理（定理 54.6）成立。
+
+\section*{§79\quad 覆叠空间的等价性}\addcontentsline{toc}{section}{§79\quad 覆叠空间的等价性}
+
+本节我们证明，在覆叠的适当等价概念下，$\pi_1(B, b_0)$ 的子群 $H_0$ 完全决定了覆叠 $p : E \to B$。
+
+\begin{mdef}{定义}
+设 $p : E \to B$ 与 $p' : E' \to B$ 是覆叠映射。如果存在一个同胚 $h : E \to E'$ 使得 $p = p' \circ h$，则称它们是\textbf{等价的}（equivalent）。同胚 $h$ 称为\textbf{覆叠映射的等价}（equivalence of covering maps）或\textbf{覆叠空间的等价}（equivalence of covering spaces）。
+\[
+\begin{array}{ccc}
+E & \xrightarrow{\;h\;} & E' \\
+\scriptstyle p \searrow & & \swarrow \scriptstyle p' \\
+& B &
+\end{array}
+\]
+\end{mdef}
+
+给定两个覆叠映射 $p : E \to B$ 与 $p' : E' \to B$，若其对应子群 $H_0$ 与 $H_0'$ 相等，我们将证明存在一个等价 $h : E \to E'$。为此，我们需要推广 §54 的提升引理。
+
+\begin{mthm}{引理 79.1（一般提升引理）}
+设 $p : E \to B$ 是覆叠映射，且 $p(e_0) = b_0$。设 $f : Y \to B$ 是连续映射，满足 $f(y_0) = b_0$。假定 $Y$ 道路连通且局部道路连通。映射 $f$ 可以提升为一个满足 $\tilde{f}(y_0) = e_0$ 的映射 $\tilde{f} : Y \to E$，当且仅当
+\[
+f_*(\pi_1(Y, y_0)) \subset p_*(\pi_1(E, e_0)).
+\]
+此外，如果这样的提升存在，则它是唯一的。
+\end{mthm}
+
+\begin{proof}
+如果提升 $\tilde{f}$ 存在，那么
+\[
+f_*(\pi_1(Y, y_0)) = p_*(\tilde{f}_*(\pi_1(Y, y_0))) \subset p_*(\pi_1(E, e_0)).
+\]
+这就证明了定理的“仅当”部分。
+
+现在证明若 $\tilde{f}$ 存在，则它唯一。给定 $y_1 \in Y$，在 $Y$ 中选取一条从 $y_0$ 到 $y_1$ 的道路 $\alpha$。取 $B$ 中的道路 $f \circ \alpha$，并将其提升为 $E$ 中从 $e_0$ 出发的道路 $\gamma$。如果 $f$ 的提升 $\tilde{f}$ 存在，则 $\tilde{f}(y_1)$ 必等于 $\gamma$ 的终点 $\gamma(1)$，因为 $\tilde{f} \circ \alpha$ 是 $f \circ \alpha$ 从 $e_0$ 出发的提升，而道路提升是唯一的。
+
+最后证明定理的“当”部分。唯一性部分的证明为我们提供了构造思路。给定 $y_1 \in Y$，在 $Y$ 中选取一条从 $y_0$ 到 $y_1$ 的道路 $\alpha$。将道路 $f \circ \alpha$ 提升为 $E$ 中从 $e_0$ 出发的道路 $\gamma$，并定义 $\tilde{f}(y_1) = \gamma(1)$。见图 79.1。证明 $\tilde{f}$ 良定义（不依赖于 $\alpha$ 的选取）需要做一些工作。一旦证明了这一点，$\tilde{f}$ 的连续性就很容易证明，如下所述。
+\mfig{79.1}{figures/fig_79_1.png}
+
+为证明 $\tilde{f}$ 在 $Y$ 的点 $y_1$ 处连续，我们要证明：给定 $\tilde{f}(y_1)$ 的一个邻域 $N$，存在 $y_1$ 的一个邻域 $W$ 使得 $\tilde{f}(W) \subset N$。首先，选取 $f(y_1)$ 的一个被 $p$ 均匀覆盖的道路连通邻域 $U$。将 $p^{-1}(U)$ 分解为切片，并设 $V_0$ 是包含点 $\tilde{f}(y_1)$ 的那个切片。必要时将 $U$ 替换为 $f(y_1)$ 的一个更小邻域，我们可以假定 $V_0 \subset N$。设 $p_0 : V_0 \to U$ 是限制 $p$ 所得的映射；于是 $p_0$ 是同胚。因为 $f$ 在 $y_1$ 处连续且 $Y$ 局部道路连通，我们可以找到 $y_1$ 的一个道路连通邻域 $W$ 使得 $f(W) \subset U$。我们将证明 $\tilde{f}(W) \subset V_0$，从而结论得证。
+
+给定 $y \in W$，在 $W$ 中选取一条从 $y_1$ 到 $y$ 的道路 $\beta$。由于 $\tilde{f}$ 是良定义的，$\tilde{f}(y)$ 可以通过取从 $y_0$ 到 $y$ 的道路 $\alpha * \beta$，将道路 $f \circ (\alpha * \beta)$ 提升为 $E$ 中从 $e_0$ 出发的道路，并令 $\tilde{f}(y)$ 为该提升道路的终点而得到。现在 $\gamma$ 是 $f \circ \alpha$ 从 $e_0$ 出发的提升。因为道路 $f \circ \beta$ 位于 $U$ 中，所以道路 $\delta = p_0^{-1} \circ f \circ \beta$ 是它从 $\tilde{f}(y_1)$ 出发的提升。于是 $\gamma * \delta$ 是 $f \circ (\alpha * \beta)$ 从 $e_0$ 出发的提升；它终止于 $V_0$ 中的点 $\delta(1)$。因此 $\tilde{f}(W) \subset V_0$，证毕。
+
+最后，我们证明 $\tilde{f}$ 是良定义的。设 $\alpha$ 与 $\beta$ 是 $Y$ 中两条从 $y_0$ 到 $y_1$ 的道路。我们必须证明：如果把 $f \circ \alpha$ 与 $f \circ \beta$ 提升为 $E$ 中从 $e_0$ 出发的道路，那么这两条提升道路终止于 $E$ 中的同一点。
+
+首先，将 $f \circ \alpha$ 提升为 $E$ 中从 $e_0$ 出发的道路 $\gamma$；再将 $f \circ \bar{\beta}$ 提升为 $E$ 中从 $\gamma$ 的终点 $\gamma(1)$ 出发的道路 $\delta$。于是 $\gamma * \delta$ 是闭路 $f \circ (\alpha * \bar{\beta})$ 的提升。由假设，
+\[
+f_*(\pi_1(Y, y_0)) \subset p_*(\pi_1(E, e_0)).
+\]
+因此 $[f \circ (\alpha * \bar{\beta})]$ 属于 $p_*$ 的像。此时由定理 54.6 可知，它的提升 $\gamma * \delta$ 是 $E$ 中的一条闭路。
+
+由此推出 $\tilde{f}$ 是良定义的。因为 $\bar{\delta}$ 是 $f \circ \beta$ 从 $e_0$ 出发的提升，而 $\gamma$ 是 $f \circ \alpha$ 从 $e_0$ 出发的提升，且两条提升道路终止于 $E$ 中的同一点。
+\end{proof}
+
+\begin{mthm}{定理 79.2}
+设 $p : E \to B$ 与 $p' : E' \to B$ 是覆叠映射，且 $p(e_0) = p'(e_0') = b_0$。存在满足 $h(e_0) = e_0'$ 的等价 $h : E \to E'$，当且仅当群
+\[
+H_0 = p_*(\pi_1(E, e_0)) \quad \text{与} \quad H_0' = p'_*(\pi_1(E', e_0'))
+\]
+相等。若 $h$ 存在，则它唯一。
+\end{mthm}
+
+\begin{proof}
+先证定理的“仅当”部分。给定 $h$，由 $h$ 是同胚可知
+\[
+h_*(\pi_1(E, e_0)) = \pi_1(E', e_0').
+\]
+因为 $p' \circ h = p$，所以有 $H_0 = H_0'$。
+
+现在证定理的“当”部分；假定 $H_0 = H_0'$，我们证明 $h$ 存在。我们将（四次！）应用前面的引理。考虑映射
+\[
+\begin{array}{ccc}
+& & E' \\
+& \scriptstyle h \nearrow & \downarrow \scriptstyle p' \\
+E & \xrightarrow{\;p\;} & B.
+\end{array}
+\]
+因为 $p'$ 是覆叠映射且 $E$ 道路连通、局部道路连通，所以存在一个映射 $h : E \to E'$ 满足 $h(e_0) = e_0'$，它是 $p$ 的提升（即满足 $p' \circ h = p$）。在此论证中互换 $E$ 与 $E'$ 的角色，可见存在一个映射 $k : E' \to E$ 满足 $k(e_0') = e_0$ 且 $p \circ k = p'$。现在考虑映射
+\[
+\begin{array}{ccc}
+& & E \\
+& \scriptstyle k \circ h \nearrow & \downarrow \scriptstyle p \\
+E & \xrightarrow{\;p\;} & B.
+\end{array}
+\]
+映射 $k \circ h : E \to E$ 是 $p$ 的提升（因为 $p \circ k \circ h = p' \circ h = p$），且满足 $(k \circ h)(e_0) = e_0$。（注：原书此处笔误印为 $p(e_0) = e_0$。）$E$ 的恒等映射 $i_E$ 是另一个这样的提升。前面引理的唯一性部分蕴含 $k \circ h = i_E$。类似论证表明 $h \circ k$ 等于 $E'$ 的恒等映射。
+\end{proof}
+
+看起来我们已经解决了等价性问题。但我们忽略了一个略显微妙之处。我们已经得到了存在把点 $e_0$ 映到点 $e_0'$ 的等价 $h : E \to E'$ 的充分必要条件。但我们尚未确定一般而言存在等价的条件。有可能不存在把 $e_0$ 映到 $e_0'$ 的等价，却存在把 $e_0$ 映到 $(p')^{-1}(b_0)$ 中另一点 $e_1'$ 的等价。我们能否仅仅通过考察子群 $H_0$ 与 $H_0'$ 来判断是否存在这种情形？我们现在研究这一问题。
+
+设 $H_1$ 与 $H_2$ 是群 $G$ 的两个子群。读者可能从代数学中记得，如果存在 $G$ 中的某个元素 $\alpha$ 使得 $H_2 = \alpha \cdot H_1 \cdot \alpha^{-1}$，则称它们为\textbf{共轭子群}（conjugate subgroups）。换言之，如果 $G$ 到自身把 $x$ 映到 $\alpha \cdot x \cdot \alpha^{-1}$ 的同构把群 $H_1$ 映满到群 $H_2$ 上，则称它们共轭。容易验证，共轭是 $G$ 的子群族上的一个等价关系。子群 $H$ 所在的等价类称为 $H$ 的\textbf{共轭类}（conjugacy class）。
+
+\begin{mthm}{引理 79.3}
+设 $p : E \to B$ 是覆叠映射。设 $e_0$ 与 $e_1$ 是 $p^{-1}(b_0)$ 中的点，并令 $H_i = p_*(\pi_1(E, e_i))$。
+\begin{enumerate}[(a)]
+\item 如果 $\gamma$ 是 $E$ 中从 $e_0$ 到 $e_1$ 的道路，且 $\alpha$ 是 $B$ 中的闭路 $p \circ \gamma$，则等式
+\[
+[\alpha] * H_1 * [\alpha]^{-1} = H_0
+\]
+成立；从而 $H_0$ 与 $H_1$ 共轭。
+\item 反之，给定 $e_0$，并给定 $\pi_1(B, b_0)$ 中与 $H_0$ 共轭的一个子群 $H$，则存在 $p^{-1}(b_0)$ 中的一点 $e_1$ 使得 $H_1 = H$。
+\end{enumerate}
+\end{mthm}
+
+\begin{proof}
+(a) 首先证明 $[\alpha] * H_1 * [\alpha]^{-1} \subset H_0$。给定 $H_1$ 中的一个元素 $[h]$，有 $[h] = p_*([\tilde{h}])$，其中 $\tilde{h}$ 是 $E$ 中以 $e_1$ 为基点的某条闭路。令 $\tilde{k}$ 为道路 $\tilde{k} = (\gamma * \tilde{h}) * \bar{\gamma}$；它是 $E$ 中以 $e_0$ 为基点的闭路，且
+\[
+p_*([\tilde{k}]) = [(\alpha * h) * \bar{\alpha}] = [\alpha] * [h] * [\alpha]^{-1},
+\]
+因此后一元素属于 $p_*(\pi_1(E, e_0)) = H_0$，证毕。见图 79.2。
+
+现在证明 $[\alpha] * H_1 * [\alpha]^{-1} \supset H_0$。注意 $\bar{\gamma}$ 是从 $e_1$ 到 $e_0$ 的道路，且 $\bar{\alpha}$ 等于闭路 $p \circ \bar{\gamma}$。由刚刚证明的结果，有
+\[
+[\bar{\alpha}] * H_0 * [\bar{\alpha}]^{-1} \subset H_1,
+\]
+这就蕴含了我们所要的结论。
+
+(b) 为证逆命题，设已给定 $e_0$，且设 $H$ 与 $H_0$ 共轭。于是存在 $B$ 中以 $b_0$ 为基点的某条闭路 $\alpha$，使得 $H_0 = [\alpha] * H * [\alpha]^{-1}$。设 $\gamma$ 是 $\alpha$ 提升为 $E$ 中从 $e_0$ 出发的道路，并令 $e_1 = \gamma(1)$。于是 (a) 蕴含 $H_0 = [\alpha] * H_1 * [\alpha]^{-1}$。由此得出 $H = H_1$。
+\end{proof}
+\mfig{79.2}{figures/fig_79_2.png}
+
+\begin{mthm}{定理 79.4}
+设 $p : E \to B$ 与 $p' : E' \to B$ 是覆叠映射，且 $p(e_0) = p'(e_0') = b_0$。覆叠映射 $p$ 与 $p'$ 等价，当且仅当 $\pi_1(B, b_0)$ 的子群
+\[
+H_0 = p_*(\pi_1(E, e_0)) \quad \text{与} \quad H_0' = p'_*(\pi_1(E', e_0'))
+\]
+共轭。
+\end{mthm}
+
+\begin{proof}
+如果 $h : E \to E'$ 是一个等价，令 $e_1' = h(e_0)$，并令 $H_1' = p'_*(\pi_1(E', e_1'))$。定理 79.2 蕴含 $H_0 = H_1'$，而前面的引理告诉我们 $H_1'$ 与 $H_0'$ 共轭。
+
+反之，如果群 $H_0$ 与 $H_0'$ 共轭，前面的引理蕴含存在 $E'$ 中的一点 $e_1'$ 使得 $H_1' = H_0$。定理 79.2 随即给出一个等价 $h : E \to E'$ 使得 $h(e_0) = e_1'$。
+\end{proof}
+
+\begin{mdef}{例 1}
+考虑圆周 $B = S^1$ 的覆叠空间。因为 $\pi_1(B, b_0)$ 是阿贝尔群，所以 $\pi_1(B, b_0)$ 的两个子群共轭当且仅当它们相等。因此，$B$ 的两个覆叠等价当且仅当它们对应于 $\pi_1(B, b_0)$ 的同一个子群。
+
+现在 $\pi_1(B, b_0)$ 同构于整数加群 $\mathbb{Z}$。$\mathbb{Z}$ 的子群有哪些？近世代数学的一个标准定理指出，给定 $\mathbb{Z}$ 的任一非平凡子群，它必为某个 $n \in \mathbb{Z}_+$ 的所有倍数构成的群 $G_n$。
+
+我们已经研究过圆周的一个覆叠空间，即覆叠 $p : \mathbb{R} \to S^1$。它必对应于 $\pi_1(S^1, b_0)$ 的平凡子群，因为 $\mathbb{R}$ 是单连通的。我们还考察过由 $p(z) = z^n$ 定义的覆叠 $p : S^1 \to S^1$，其中 $z$ 是复数。在此情形下，映射 $p_*$ 将 $\pi_1(S^1, b_0)$ 的一个生成元映为自身的 $n$ 倍。因此，在 $\pi_1(S^1, b_0)$ 与 $\mathbb{Z}$ 的标准同构下，群 $p_*(\pi_1(S^1, b_0))$ 对应于 $\mathbb{Z}$ 的子群 $G_n$。
+
+由前面的定理我们得出结论：$S^1$ 的每一个道路连通覆叠空间都等价于上述覆叠之一。
+\end{mdef}
+
+\subsection*{习题}
+\begin{enumerate}
+\item 证明如果 $n > 1$，则每一个连续映射 $f : S^n \to S^1$ 都是零伦的。[提示：使用提升引理。]
+\item \begin{enumerate}[(a)]
+\item 证明每一个连续映射 $f : P^2 \to S^1$ 都是零伦的。
+\item 找出一个从环面映入 $S^1$ 的非零伦连续映射。
+\end{enumerate}
+\item 设 $p : E \to B$ 是覆叠映射，且 $p(e_0) = b_0$。证明 $H_0 = p_*(\pi_1(E, e_0))$ 是 $\pi_1(B, b_0)$ 的正规子群，当且仅当对 $p^{-1}(b_0)$ 中的任意两点 $e_1, e_2$，都存在一个等价 $h : E \to E$ 满足 $h(e_1) = e_2$。
+\item 设 $T = S^1 \times S^1$ 是环面。由 $T$ 到其两个因子的投影诱导了 $\pi_1(T, b_0 \times b_0)$ 与 $\mathbb{Z} \times \mathbb{Z}$ 之间的一个同构。
+\begin{enumerate}[(a)]
+\item 找出 $T$ 的一个覆叠空间，使其对应于 $\mathbb{Z} \times \mathbb{Z}$ 中由元素 $m \times 0$ 生成的子群，其中 $m$ 是正整数。
+\item 找出 $T$ 的一个覆叠空间，使其对应于 $\mathbb{Z} \times \mathbb{Z}$ 的平凡子群。
+\item 找出 $T$ 的一个覆叠空间，使其对应于 $\mathbb{Z} \times \mathbb{Z}$ 中由 $m \times 0$ 与 $0 \times n$ 生成的子群，其中 $m$ 和 $n$ 是正整数。
+\end{enumerate}
+\item[$^*5.$] 设 $T = S^1 \times S^1$ 是环面，令 $x_0 = b_0 \times b_0$。
+\begin{enumerate}[(a)]
+\item 证明如下定理：
+
+\textbf{定理。} $\pi_1(T, x_0)$ 到自身的每一个同构都由 $T$ 到自身把 $x_0$ 映到 $x_0$ 的某个同胚所诱导。
+
+[提示：设 $p : \mathbb{R}^2 \to T$ 是通常的覆叠映射。如果 $A$ 是一个 $2 \times 2$ 整数矩阵，以 $A$ 为矩阵的线性映射 $T_A : \mathbb{R}^2 \to \mathbb{R}^2$ 诱导一个连续映射 $f : T \to T$。此外，如果 $A$ 在整数上可逆，则 $f$ 是同胚。]
+\item 证明如下定理：
+
+\textbf{定理。} 如果 $E$ 是 $T$ 的一个覆叠空间，那么 $E$ 同胚于 $\mathbb{R}^2$、$S^1 \times \mathbb{R}$ 或 $T$ 之一。
+
+[提示：可以使用如下代数学结果：如果 $F$ 是秩为 2 的自由阿贝尔群，而 $N$ 是一个非平凡子群，那么存在 $F$ 的一组基 $a_1, a_2$，使得要么 (1) 对某个正整数 $m$，$ma_1$ 是 $N$ 的一组基，要么 (2) 对某些正整数 $m$ 与 $n$，$ma_1, na_2$ 是 $N$ 的一组基。]
+\end{enumerate}
+\item[$^*6.$] 证明如下定理：
+
+\textbf{定理。} 设 $G$ 是一个拓扑群，具有乘法运算 $m : G \times G \to G$ 与单位元 $e$。假定 $p : \tilde{G} \to G$ 是一个覆叠映射。给定满足 $p(\tilde{e}) = e$ 的 $\tilde{e}$，在 $\tilde{G}$ 上存在唯一的乘法运算使其成为一个拓扑群，且 $\tilde{e}$ 为单位元，$p$ 为同态。
+
+\textit{证明。} 回忆按我们的约定，$G$ 与 $\tilde{G}$ 都是道路连通且局部道路连通的。
+\begin{enumerate}[(a)]
+\item 设 $I : G \to G$ 是映射 $I(g) = g^{-1}$。证明存在唯一映射 $\tilde{m} : \tilde{G} \times \tilde{G} \to \tilde{G}$ 与 $\tilde{I} : \tilde{G} \to \tilde{G}$，满足 $\tilde{m}(\tilde{e} \times \tilde{e}) = \tilde{e}$、$\tilde{I}(\tilde{e}) = \tilde{e}$，以及 $p \circ \tilde{m} = m \circ (p \times p)$ 和 $p \circ \tilde{I} = I \circ p$。
+\item 证明由 $\tilde{g} \mapsto \tilde{m}(\tilde{e} \times \tilde{g})$ 与 $\tilde{g} \mapsto \tilde{m}(\tilde{g} \times \tilde{e})$ 给出的映射 $\tilde{G} \to \tilde{G}$ 都等于 $\tilde{G}$ 的恒等映射。[提示：使用引理 79.1 的唯一性部分。]
+\item 证明由 $\tilde{g} \mapsto \tilde{m}(\tilde{g} \times \tilde{I}(\tilde{g}))$ 与 $\tilde{g} \mapsto \tilde{m}(\tilde{I}(\tilde{g}) \times \tilde{g})$ 给出的映射 $\tilde{G} \to \tilde{G}$ 都把 $\tilde{G}$ 映到 $\tilde{e}$。
+\item 证明由
+\begin{align*}
+\tilde{g} \times \tilde{g}' \times \tilde{g}'' &\longmapsto \tilde{m}(\tilde{g} \times \tilde{m}(\tilde{g}' \times \tilde{g}'')),\\
+\tilde{g} \times \tilde{g}' \times \tilde{g}'' &\longmapsto \tilde{m}(\tilde{m}(\tilde{g} \times \tilde{g}') \times \tilde{g}'')
+\end{align*}
+给出的两个映射 $\tilde{G} \times \tilde{G} \times \tilde{G} \to \tilde{G}$ 相等。
+\item 完成证明。
+\end{enumerate}
+\item 设 $p : \tilde{G} \to G$ 是同时为覆叠映射的拓扑群同态。证明如果 $G$ 是阿贝尔群，则 $\tilde{G}$ 也是阿贝尔群。
+\end{enumerate}
+
+\section*{§80\quad 万有覆叠空间}\addcontentsline{toc}{section}{§80\quad 万有覆叠空间}
+
+设 $p : E \to B$ 是覆叠映射，且 $p(e_0) = b_0$。如果 $E$ 是单连通的，则称 $E$ 是 $B$ 的一个\textbf{万有覆叠空间}（universal covering space）。由于 $\pi_1(E, e_0)$ 是平凡群，在前一节定义的对应关系下，该覆叠空间对应于 $\pi_1(B, b_0)$ 的平凡子群。因此定理 79.4 蕴含：$B$ 的任意两个万有覆叠空间都是等价的。正因如此，我们常常称给定空间 $B$ 的“那个”万有覆叠空间。并非每个空间都存在万有覆叠空间，正如我们即将看到的。目前，我们先假定 $B$ 具有万有覆叠空间，并由这一假定推导出若干推论。
+
+我们证明两条预备引理：
+
+\begin{mthm}{引理 80.1}
+设 $B$ 道路连通且局部道路连通。设 $p : E \to B$ 是先前意义下的覆叠映射（即不要求 $E$ 道路连通）。如果 $E_0$ 是 $E$ 的一个道路连通分支，那么通过限制 $p$ 得到的映射 $p_0 : E_0 \to B$ 是一个覆叠映射。
+\end{mthm}
+
+\begin{proof}
+我们先证 $p_0$ 是满射。由于空间 $E$ 局部同胚于 $B$，它也是局部道路连通的。因此 $E_0$ 在 $E$ 中是开集。由此推出 $p(E_0)$ 在 $B$ 中是开集。我们证明 $p(E_0)$ 在 $B$ 中也是闭集，从而 $p(E_0) = B$。
+
+设 $x$ 是 $B$ 中属于 $p(E_0)$ 闭包的点。设 $U$ 是 $x$ 的一个被 $p$ 均匀覆盖的道路连通邻域。因为 $U$ 包含 $p(E_0)$ 中的一点，所以 $p^{-1}(U)$ 的某个切片 $V_\alpha$ 必与 $E_0$ 相交。由于 $V_\alpha$ 同胚于 $U$，它是道路连通的，因此必包含于 $E_0$。于是 $p(V_\alpha) = U$ 包含于 $p(E_0)$，特别地，$x \in p(E_0)$。
+
+现在证明 $p_0 : E_0 \to B$ 是覆叠映射。给定 $x \in B$，如前所述选取 $x$ 的一个邻域 $U$。如果 $V_\alpha$ 是 $p^{-1}(U)$ 的一个切片，则 $V_\alpha$ 是道路连通的；如果它与 $E_0$ 相交，则它位于 $E_0$ 中。因此，$p_0^{-1}(U)$ 等于 $p^{-1}(U)$ 中所有与 $E_0$ 相交的切片 $V_\alpha$ 之并；其中每一个在 $E_0$ 中都是开集，且被 $p_0$ 同胚地映满到 $U$ 上。故 $U$ 被 $p_0$ 均匀覆盖。
+\end{proof}
+
+\begin{mthm}{引理 80.2}
+设 $p, q$ 和 $r$ 是连续映射，满足 $p = r \circ q$，如下图所示：
+\[
+\begin{array}{ccc}
+X & \xrightarrow{\;q\;} & Y \\
+\scriptstyle p \downarrow & \swarrow \scriptstyle r & \\
+Z & &
+\end{array}
+\]
+\begin{enumerate}[(a)]
+\item 如果 $p$ 与 $r$ 是覆叠映射，则 $q$ 也是覆叠映射。
+\item[$^*$(b)] 如果 $p$ 与 $q$ 是覆叠映射，则 $r$ 也是覆叠映射。
+\end{enumerate}
+\end{mthm}
+
+\begin{proof}
+按照我们的约定，$X, Y$ 和 $Z$ 都是道路连通且局部道路连通的。设 $x_0 \in X$；令 $y_0 = q(x_0)$ 且 $z_0 = p(x_0)$。
+
+(a) 假定 $p$ 与 $r$ 是覆叠映射。我们先证 $q$ 是满射。给定 $y \in Y$，在 $Y$ 中选取一条从 $y_0$ 到 $y$ 的道路 $\tilde{\alpha}$。则 $\alpha = r \circ \tilde{\alpha}$ 是 $Z$ 中从 $z_0$ 出发的道路；设 $\tilde{\tilde{\alpha}}$ 是 $\alpha$ 提升为 $X$ 中从 $x_0$ 出发的道路。于是 $q \circ \tilde{\tilde{\alpha}}$ 是 $\alpha$ 提升到 $Y$ 中且从 $y_0$ 出发的道路。由道路提升的唯一性，$\tilde{\alpha} = q \circ \tilde{\tilde{\alpha}}$。于是 $q$ 将 $\tilde{\tilde{\alpha}}$ 的终点映到 $\tilde{\alpha}$ 的终点 $y$。因此 $q$ 是满射。
+
+给定 $y \in Y$，我们找一个 $y$ 的被 $q$ 均匀覆盖的邻域。令 $z = r(y)$。因为 $p$ 与 $r$ 是覆叠映射，我们可以找到 $z$ 的一个同时被 $p$ 与 $r$ 均匀覆盖的道路连通邻域 $U$。设 $V$ 是 $r^{-1}(U)$ 中包含点 $y$ 的切片；我们证明 $V$ 被 $q$ 均匀覆盖。设 $\{U_\alpha\}$ 是 $p^{-1}(U)$ 的切片族。现在 $q$ 把每个集合 $U_\alpha$ 映入集合 $r^{-1}(U)$；因为 $U_\alpha$ 连通，它必被 $q$ 映入 $r^{-1}(U)$ 的唯一一个切片中。因此，$q^{-1}(V)$ 等于所有被 $q$ 映入 $V$ 的切片 $U_\alpha$ 之并。容易看出，每个这样的 $U_\alpha$ 都被 $q$ 同胚地映满到 $V$ 上。事实上，设 $p_0, q_0, r_0$ 分别是通过限制 $p, q$ 与 $r$ 得到的映射，如下图所示：
+\[
+\begin{array}{ccc}
+U_\alpha & \xrightarrow{\;q_0\;} & V \\
+\scriptstyle p_0 \downarrow & \swarrow \scriptstyle r_0 & \\
+U & &
+\end{array}
+\]
+因为 $p_0$ 与 $r_0$ 是同胚，所以 $q_0 = r_0^{-1} \circ p_0$ 也是同胚。
+
+$^*$(b) 我们仅在习题中用到这一结论。假定 $p$ 与 $q$ 是覆叠映射。因为 $p = r \circ q$ 且 $p$ 是满射，所以 $r$ 也是满射。
+
+给定 $z \in Z$，设 $U$ 是 $z$ 的一个被 $p$ 均匀覆盖的道路连通邻域。我们证明 $U$ 也被 $r$ 均匀覆盖。设 $\{V_\beta\}$ 是 $r^{-1}(U)$ 的道路连通分支族；这些集合两两不相交且在 $Y$ 中是开集。我们证明对每个 $\beta$，映射 $r$ 将 $V_\beta$ 同胚地映满到 $U$ 上。
+
+设 $\{U_\alpha\}$ 是 $p^{-1}(U)$ 的切片族；它们两两不相交、开且道路连通，因此它们就是 $p^{-1}(U)$ 的道路连通分支。现在 $q$ 将每个 $U_\alpha$ 映入集合 $r^{-1}(U)$；因为 $U_\alpha$ 连通，它必被 $q$ 映入某个集合 $V_\beta$ 中。因此 $q^{-1}(V_\beta)$ 等于族 $\{U_\alpha\}$ 中某个子族之并。定理 53.2 与引理 80.1 一起蕴含：如果 $U_{\alpha_0}$ 是 $q^{-1}(V_\beta)$ 的任意一个道路连通分支，那么通过限制 $q$ 得到的映射 $q_0 : U_{\alpha_0} \to V_\beta$ 是一个覆叠映射。特别地，$q_0$ 是满射。由于 $p_0 = r_0 \circ q_0$ 为同胚，故 $q_0$ 也是单射，从而 $q_0$ 是连续、开且单射的满射，即是同胚。考虑通过限制 $p, q$ 与 $r$ 得到的映射
+\[
+\begin{array}{ccc}
+U_{\alpha_0} & \xrightarrow{\;q_0\;} & V_\beta \\
+\scriptstyle p_0 \downarrow & \swarrow \scriptstyle r_0 & \\
+U & &
+\end{array}
+\]
+因为 $p_0$ 与 $q_0$ 是同胚，所以 $r_0$ 也是同胚。
+\end{proof}
+
+\begin{mthm}{定理 80.3}
+设 $p : E \to B$ 是覆叠映射，且 $E$ 单连通。给定任意覆叠映射 $r : Y \to B$，都存在一个覆叠映射 $q : E \to Y$ 使得 $r \circ q = p$。
+\[
+\begin{array}{ccc}
+E & \xrightarrow{\;q\;} & Y \\
+\scriptstyle p \downarrow & \swarrow \scriptstyle r & \\
+B & &
+\end{array}
+\]
+\end{mthm}
+
+该定理说明了为什么 $E$ 被称为 $B$ 的\textbf{万有覆叠空间}：它覆叠 $B$ 的每一个其他覆叠空间。
+
+\begin{proof}
+设 $b_0 \in B$；选取 $e_0$ 与 $y_0$ 使得 $p(e_0) = b_0$ 且 $r(y_0) = b_0$。我们应用引理 79.1 来构造 $q$。映射 $r$ 是覆叠映射，且条件
+\[
+p_*(\pi_1(E, e_0)) \subset r_*(\pi_1(Y, y_0))
+\]
+平凡成立，因为 $E$ 单连通。因此，存在一个映射 $q : E \to Y$ 满足 $r \circ q = p$ 且 $q(e_0) = y_0$。由前面的引理可知 $q$ 是一个覆叠映射。
+\end{proof}
+
+现在我们给出一个不存在万有覆叠空间的空间的例子。我们需要如下引理。
+
+\begin{mthm}{引理 80.4}
+设 $p : E \to B$ 是覆叠映射，且 $p(e_0) = b_0$。如果 $E$ 是单连通的，则 $b_0$ 存在一个邻域 $U$，使得包含映射 $i : U \to B$ 诱导平凡同态
+\[
+i_* : \pi_1(U, b_0) \longrightarrow \pi_1(B, b_0).
+\]
+\end{mthm}
+
+\begin{proof}
+设 $U$ 是 $b_0$ 的一个被 $p$ 均匀覆盖的邻域；将 $p^{-1}(U)$ 分解为切片，并设 $U_\alpha$ 是包含 $e_0$ 的切片。设 $f$ 是 $U$ 中以 $b_0$ 为基点的闭路。由于 $p$ 定义了 $U_\alpha$ 与 $U$ 之间的同胚，闭路 $f$ 提升为 $U_\alpha$ 中以 $e_0$ 为基点的闭路 $\tilde{f}$。因为 $E$ 是单连通的，在 $E$ 中存在 $\tilde{f}$ 与常值闭路之间的道路同伦 $\tilde{F}$。于是 $p \circ \tilde{F}$ 是 $B$ 中 $f$ 与常值闭路之间的道路同伦。
+\end{proof}
+
+\begin{mdef}{例 1}
+设 $X$ 是我们熟悉的平面上的“无穷耳环”（infinite earring）；如果 $C_n$ 是平面上以点 $(1/n, 0)$ 为圆心、半径为 $1/n$ 的圆周，则 $X$ 是所有圆周 $C_n$ 之并。设 $b_0$ 为原点；我们证明，如果 $U$ 是 $b_0$ 在 $X$ 中的任意邻域，那么由包含映射 $i : U \to X$ 诱导的基本群同态都不是平凡的。
+
+给定 $n$，存在一个收缩映射 $r : X \to C_n$，它是令 $r$ 将每个 $i \ne n$ 的圆周 $C_i$ 映到点 $b_0$ 而得到的。选取足够大的 $n$ 使得 $C_n$ 位于 $U$ 中。于是，在如下由包含映射诱导的同态交换图中，$j_*$ 是单射，因此 $i_*$ 不可能是平凡的：
+\[
+\begin{array}{ccc}
+\pi_1(C_n, b_0) & \xrightarrow{\;j_*\;} & \pi_1(X, b_0) \\
+\scriptstyle k_* \searrow & & \nearrow \scriptstyle i_* \\
+& \pi_1(U, b_0) &
+\end{array}
+\]
+由此得出，尽管 $X$ 是道路连通且局部道路连通的，但它没有万有覆叠空间。
+\end{mdef}
+
+\subsection*{习题}
+\begin{enumerate}
+\item 设 $q : X \to Y$ 与 $r : Y \to Z$ 是映射，令 $p = r \circ q$。
+\begin{enumerate}[(a)]
+\item 设 $q$ 与 $r$ 是覆叠映射。证明如果 $Z$ 具有万有覆叠空间，则 $p$ 也是覆叠映射。与 §53 习题 4 比较。
+\item[$^*$(b)] 给出一个例子，其中 $q$ 与 $r$ 都是覆叠映射，但 $p$ 不是。
+\end{enumerate}
+\end{enumerate}

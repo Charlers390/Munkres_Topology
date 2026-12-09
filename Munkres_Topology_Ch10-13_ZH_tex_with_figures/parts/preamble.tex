@@ -1,0 +1,75 @@
+\documentclass[11pt,a4paper,openany]{book}
+
+\usepackage[a4paper,margin=22mm,headheight=14pt]{geometry}
+\usepackage{fontspec}
+\usepackage{babel}
+\babelprovide[import, main]{chinese}
+\babelfont{rm}{Noto Serif CJK SC}
+\babelfont{sf}{Noto Sans CJK SC}
+\babelfont{tt}{Noto Sans Mono CJK SC}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools,amscd}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multicol}
+\usepackage{enumerate}
+\usepackage{fancyhdr}
+\usepackage[hidelinks,bookmarks=true,bookmarksnumbered=false,pdfencoding=auto]{hyperref}
+
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+\setlength{\parindent}{2em}
+\linespread{1.25}
+
+% Custom theorem environments matching Munkres numbering
+\theoremstyle{plain}
+\newtheorem*{munkresthm_inner}{\munkrestitle}
+\newcommand{\munkrestitle}{}
+\newenvironment{mthm}[1]{\renewcommand{\munkrestitle}{#1}\begin{munkresthm_inner}}{\end{munkresthm_inner}}
+
+\theoremstyle{definition}
+\newtheorem*{munkresdef_inner}{\munkresdeftitle}
+\newcommand{\munkresdeftitle}{}
+\newenvironment{mdef}[1]{\renewcommand{\munkresdeftitle}{#1}\begin{munkresdef_inner}}{\end{munkresdef_inner}}
+
+\renewcommand{\proofname}{证明}
+\renewcommand{\contentsname}{目录}
+
+% Clean running headers
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\small\thepage}
+\fancyhead[RE]{\small\textit{Munkres《拓扑学》（第二版）中译本}}
+\fancyhead[LO]{\small\leftmark}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyfoot[C]{\small\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+
+% Original book figure helper
+\newcommand{\mfig}[2]{%
+  \begin{center}
+    \includegraphics[width=0.78\textwidth,height=0.38\textheight,keepaspectratio]{#2}\\[4pt]
+    {\small\bfseries 图~#1}
+  \end{center}
+}
+
+% Common math helpers (in case any part uses them)
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Int}{\operatorname{Int}}
+\newcommand{\Bd}{\operatorname{Bd}}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\id}{\operatorname{id}}
+
+\title{\Huge\bfseries 拓扑学（第二版）\\[0.5em]
+\Large 第10章至第13章及附录部分中译本}
+\author{\Large James R. Munkres 著}
+\date{\normalsize 注：本译本已更正原 PDF 排版顺序，将第12章（曲面的分类）置于第13章（覆叠空间的分类）之前。}

@@ -1,0 +1,644 @@
+\chapter*{第11章\quad Seifert-van Kampen 定理}\addcontentsline{toc}{chapter}{第11章\quad Seifert-van Kampen 定理}\markboth{第11章\quad Seifert-van Kampen 定理}{第11章\quad Seifert-van Kampen 定理}
+
+\section*{§67\quad 阿贝尔群的直和}\addcontentsline{toc}{section}{§67\quad 阿贝尔群的直和}
+
+在本节中，我们只考虑阿贝尔群。按照惯例，我们将这类群写成加法形式。于是 $0$ 表示群的单位元，$-x$ 表示 $x$ 的逆元，而 $nx$ 表示 $n$ 重和 $x + \cdots + x$。
+
+设 $G$ 是一个阿贝尔群，$\{G_\alpha\}_{\alpha \in J}$ 是 $G$ 的一个带指标子群族。如果 $G$ 中的每个元素 $x$ 都可以写成群 $G_\alpha$ 中元素的有限和，我们就说群 $G_\alpha$ \textbf{生成}（generate）$G$。由于 $G$ 是阿贝尔群，我们总可以重新排列这样的和，将属于同一个 $G_\alpha$ 的项合并在一起；因此我们总可以把 $x$ 写成如下形式：
+\[
+x = x_{\alpha_1} + \cdots + x_{\alpha_n},
+\]
+其中指标 $\alpha_i$ 互不相同。在这种情况下，我们常把 $x$ 写成形式和 $x = \sum_{\alpha \in J} x_\alpha$，其中约定当 $\alpha$ 不是指标 $\alpha_1, \dots, \alpha_n$ 之一时，$x_\alpha = 0$。
+
+如果群 $G_\alpha$ 生成 $G$，我们常说 $G$ 是群 $G_\alpha$ 的\textbf{和}（sum），一般记作 $G = \sum_{\alpha \in J} G_\alpha$；在有限指标集 $\{1, \dots, n\}$ 的情形下，记作 $G = G_1 + \cdots + G_n$。
+
+现在假设群 $G_\alpha$ 生成 $G$，并且对每个 $x \in G$，表达式 $x = \sum x_\alpha$ 是唯一的。也就是说，假设对每个 $x \in G$，只存在唯一一个满足“除有限多个 $\alpha$ 外均有 $x_\alpha = 0$”的 $J$-元组 $(x_\alpha)_{\alpha \in J}$，使得 $x = \sum x_\alpha$。此时称 $G$ 是群 $G_\alpha$ 的\textbf{直和}（direct sum），记作
+\[
+G = \bigoplus_{\alpha \in J} G_\alpha,
+\]
+在有限情形下，记作 $G = G_1 \oplus \cdots \oplus G_n$。
+
+\begin{mdef}{例 1}
+笛卡尔积 $\mathbb{R}^\omega$ 在逐坐标加法运算下构成一个阿贝尔群。由满足 $x_i = 0$（对所有 $i \neq n$）的元组 $(x_i)$ 构成的集合 $G_n$ 是 $\mathbb{R}^\omega$ 的一个同构于 $\mathbb{R}$ 的子群。群 $G_n$ 生成 $\mathbb{R}^\omega$ 的子群 $\mathbb{R}^\infty$；事实上，$\mathbb{R}^\infty$ 就是它们的直和。
+\end{mdef}
+
+下面的引理给出了直和的一个有用刻画；我们称之为直和的\textbf{扩张条件}（extension condition）：
+
+\begin{mthm}{引理 67.1}
+设 $G$ 是一个阿贝尔群，$\{G_\alpha\}$ 是 $G$ 的一个子群族。如果 $G$ 是群 $G_\alpha$ 的直和，那么 $G$ 满足以下条件：
+\begin{quote}\noindent
+$(*)$\quad 给定任意阿贝尔群 $H$ 以及任意同态族 $h_\alpha : G_\alpha \to H$，存在一个同态 $h : G \to H$，使得对每个 $\alpha$，$h$ 在 $G_\alpha$ 上的限制等于 $h_\alpha$。
+\end{quote}
+此外，$h$ 是唯一的。反之，如果群 $G_\alpha$ 生成 $G$ 并且扩张条件 $(*)$ 成立，那么 $G$ 是群 $G_\alpha$ 的直和。
+\end{mthm}
+
+\begin{proof}
+我们首先证明：如果 $G$ 具有上述扩张性质，那么 $G$ 是群 $G_\alpha$ 的直和。设 $x = \sum x_\alpha = \sum y_\alpha$；我们来证明对任意给定的指标 $\beta$，都有 $x_\beta = y_\beta$。令 $H$ 表示群 $G_\beta$；并令 $h_\alpha : G_\alpha \to H$ 在 $\alpha \neq \beta$ 时为平凡同态，在 $\alpha = \beta$ 时为恒等同态。设 $h : G \to H$ 是假设存在的同态族 $h_\alpha$ 的扩张。那么
+\[
+h(x) = \sum h_\alpha(x_\alpha) = x_\beta, \qquad h(x) = \sum h_\alpha(y_\alpha) = y_\beta,
+\]
+从而 $x_\beta = y_\beta$。
+
+现在我们证明：如果 $G$ 是群 $G_\alpha$ 的直和，那么扩张条件成立。给定同态族 $h_\alpha$，我们按如下方式定义 $h(x)$：若 $x = \sum x_\alpha$，则令 $h(x) = \sum h_\alpha(x_\alpha)$。由于这个和是有限的，它是有意义的；又因为 $x$ 的表达式是唯一的，所以 $h$ 是良定义的。容易验证 $h$ 就是所求的同态。唯一性则可由如下事实推出：若 $h$ 是一个在每个 $G_\alpha$ 上都等于 $h_\alpha$ 的同态，则它必然满足上述等式。
+\end{proof}
+
+利用这个引理，关于直和的许多结果都很容易证明：
+
+\begin{mthm}{推论 67.2}
+设 $G = G_1 \oplus G_2$。假设 $G_1$ 是子群 $H_\alpha$（$\alpha \in J$）的直和，$G_2$ 是子群 $H_\beta$（$\beta \in K$）的直和，其中指标集 $J$ 与 $K$ 不交。那么 $G$ 是子群 $H_\gamma$（$\gamma \in J \cup K$）的直和。
+\end{mthm}
+
+\begin{proof}
+若 $h_\alpha : H_\alpha \to H$ 和 $h_\beta : H_\beta \to H$ 是两个同态族，则由前一个引理，它们分别扩张为同态 $h_1 : G_1 \to H$ 和 $h_2 : G_2 \to H$。进而 $h_1$ 和 $h_2$ 扩张为一个同态 $h : G \to H$。
+\end{proof}
+
+例如，这个推论蕴含了
+\[
+(G_1 \oplus G_2) \oplus G_3 = G_1 \oplus G_2 \oplus G_3 = G_1 \oplus (G_2 \oplus G_3).
+\]
+
+\begin{mthm}{推论 67.3}
+如果 $G = G_1 \oplus G_2$，那么 $G / G_2$ 同构于 $G_1$。
+\end{mthm}
+
+\begin{proof}
+令 $H = G_1$，令 $h_1 : G_1 \to H$ 为恒等同态，令 $h_2 : G_2 \to H$ 为平凡同态。设 $h : G \to H$ 是它们到 $G$ 上的扩张。则 $h$ 是满同态，且其核为 $G_2$。
+\end{proof}
+
+在许多情形下，给定一个阿贝尔群族 $\{G_\alpha\}$，我们希望找到一个群 $G$，它包含分别同构于群 $G_\alpha$ 的子群 $G'_\alpha$，并且 $G$ 是这些子群的直和。事实上这总是可以做到的；这引出了所谓\textbf{外直和}（external direct sum）的概念。
+
+\begin{mdef}{定义}
+设 $\{G_\alpha\}_{\alpha \in J}$ 是一个带指标的阿贝尔群族。设 $G$ 是一个阿贝尔群，$i_\alpha : G_\alpha \to G$ 是一个单同态族，使得 $G$ 是群 $i_\alpha(G_\alpha)$ 的直和。那么我们称 $G$ 是群 $G_\alpha$ 相对于单同态 $i_\alpha$ 的\textbf{外直和}（external direct sum）。
+\end{mdef}
+
+当然，群 $G$ 并不是唯一的；我们稍后会证明它在同构意义下是唯一的。下面是构造 $G$ 的一种方法：
+
+\begin{mthm}{定理 67.4}
+给定一个阿贝尔群族 $\{G_\alpha\}_{\alpha \in J}$，存在一个阿贝尔群 $G$ 和一个单同态族 $i_\alpha : G_\alpha \to G$，使得 $G$ 是群 $i_\alpha(G_\alpha)$ 的直和。
+\end{mthm}
+
+\begin{proof}
+首先考虑笛卡尔积
+\[
+\prod_{\alpha \in J} G_\alpha;
+\]
+如果我们通过逐坐标相加来定义两个 $J$-元组的和，它就是一个阿贝尔群。令 $G$ 表示这个笛卡尔积中由所有满足如下条件的元组 $(x_\alpha)_{\alpha \in J}$ 构成的子群：除有限多个 $\alpha$ 外，均有 $x_\alpha = 0_\alpha$（$G_\alpha$ 的单位元）。给定指标 $\beta$，定义 $i_\beta : G_\beta \to G$，令 $i_\beta(x)$ 为这样一个元组：它的第 $\beta$ 个坐标是 $x$，而对所有 $\alpha \neq \beta$，第 $\alpha$ 个坐标是 $0_\alpha$。显然 $i_\beta$ 是单同态。同样显然的是，由于 $G$ 中的每个元素 $\mathbf{x}$ 只有有限多个非零坐标，故 $\mathbf{x}$ 可以唯一地写成来自群 $i_\beta(G_\beta)$ 的元素的有限和。
+\end{proof}
+
+刻画通常直和的扩张条件可以直接转化为外直和的扩张条件：
+
+\begin{mthm}{引理 67.5}
+设 $\{G_\alpha\}_{\alpha \in J}$ 是一个带指标的阿贝尔群族，$G$ 是一个阿贝尔群，$i_\alpha : G_\alpha \to G$ 是一个同态族。如果每个 $i_\alpha$ 都是单同态，并且 $G$ 是群 $i_\alpha(G_\alpha)$ 的直和，那么 $G$ 满足以下扩张条件：
+\begin{quote}\noindent
+$(*)$\quad 给定任意阿贝尔群 $H$ 以及任意同态族 $h_\alpha : G_\alpha \to H$，存在一个同态 $h : G \to H$，使得对每个 $\alpha$ 有 $h \circ i_\alpha = h_\alpha$。
+\end{quote}
+此外，$h$ 是唯一的。反之，假设群 $i_\alpha(G_\alpha)$ 生成 $G$ 且扩张条件 $(*)$ 成立。那么每个 $i_\alpha$ 都是单同态，并且 $G$ 是群 $i_\alpha(G_\alpha)$ 的直和。
+\end{mthm}
+
+\begin{proof}
+唯一需要证明的部分是：如果扩张条件成立，那么每个 $i_\alpha$ 都是单同态。证明如下。给定一个指标 $\beta$，令 $H = G_\beta$，并令 $h_\alpha : G_\alpha \to H$ 在 $\alpha = \beta$ 时为恒等同态，在 $\alpha \neq \beta$ 时为平凡同态。设 $h : G \to H$ 是假设存在的扩张。那么特别地有 $h \circ i_\beta = h_\beta$；由此可知 $i_\beta$ 是单射。
+\end{proof}
+
+一个直接的推论就是直和的唯一性定理：
+
+\begin{mthm}{定理 67.6（直和的唯一性）}
+设 $\{G_\alpha\}_{\alpha \in J}$ 是一个阿贝尔群族。设 $G$ 和 $G'$ 是阿贝尔群，$i_\alpha : G_\alpha \to G$ 和 $i'_\alpha : G_\alpha \to G'$ 是两个单同态族，使得 $G$ 是群 $i_\alpha(G_\alpha)$ 的直和，$G'$ 是群 $i'_\alpha(G_\alpha)$ 的直和。那么存在唯一的同构 $\phi : G \to G'$，使得对每个 $\alpha$ 有 $\phi \circ i_\alpha = i'_\alpha$。
+\end{mthm}
+
+\begin{proof}
+我们（四次！）应用前一个引理。由于 $G$ 是群 $G_\alpha$ 的外直和，且 $\{i'_\alpha\}$ 是一个同态族，故存在唯一的同态 $\phi : G \to G'$，使得对每个 $\alpha$ 有 $\phi \circ i_\alpha = i'_\alpha$。类似地，由于 $G'$ 是群 $G_\alpha$ 的外直和，且 $\{i_\alpha\}$ 是一个同态族，故存在唯一的同态 $\psi : G' \to G$，使得对每个 $\alpha$ 有 $\psi \circ i'_\alpha = i_\alpha$。现在 $\psi \circ \phi : G \to G$ 具有对每个 $\alpha$ 满足 $\psi \circ \phi \circ i_\alpha = i_\alpha$ 的性质；由于 $G$ 上的恒等映射也具有同样的性质，引理中的唯一性部分表明 $\psi \circ \phi$ 必等于 $G$ 上的恒等映射。类似地，$\phi \circ \psi$ 必等于 $G'$ 上的恒等映射。
+\end{proof}
+
+如果 $G$ 是群 $G_\alpha$ 相对于单同态 $i_\alpha$ 的外直和，我们有时会滥用记号，直接写作 $G = \bigoplus G_\alpha$，尽管群 $G_\alpha$ 并不是 $G$ 的子群。也就是说，我们将每个群 $G_\alpha$ 与它在 $i_\alpha$ 下的像等同起来，把 $G$ 当作通常的直和而非外直和来处理。在各种情形下，上下文都会清楚地表明其含义。
+
+现在我们来讨论自由阿贝尔群。
+
+\begin{mdef}{定义}
+设 $G$ 是一个阿贝尔群，$\{a_\alpha\}$ 是 $G$ 中的一个带指标元素族；令 $G_\alpha$ 为 $a_\alpha$ 所生成的 $G$ 的子群。如果群 $G_\alpha$ 生成 $G$，我们也说元素 $a_\alpha$ \textbf{生成}（generate）$G$。如果每个群 $G_\alpha$ 都是无限循环群，并且 $G$ 是群 $G_\alpha$ 的直和，那么称 $G$ 是一个以元素 $\{a_\alpha\}$ 为\textbf{基}（basis）的\textbf{自由阿贝尔群}（free abelian group）。
+\end{mdef}
+
+直和的扩张条件蕴含了如下的自由阿贝尔群扩张条件：
+
+\begin{mthm}{引理 67.7}
+设 $G$ 是一个阿贝尔群，$\{a_\alpha\}_{\alpha \in J}$ 是生成 $G$ 的一个元素族。那么 $G$ 是以 $\{a_\alpha\}$ 为基的自由阿贝尔群，当且仅当对任意阿贝尔群 $H$ 和 $H$ 中的任意元素族 $\{y_\alpha\}$，存在从 $G$ 到 $H$ 的同态 $h$，使得对每个 $\alpha$ 有 $h(a_\alpha) = y_\alpha$。在这种情况下，$h$ 是唯一的。
+\end{mthm}
+
+\begin{proof}
+令 $G_\alpha$ 表示由 $a_\alpha$ 生成的 $G$ 的子群。先设扩张性质成立。我们首先证明每个群 $G_\alpha$ 都是无限循环群。假设对某个指标 $\beta$，元素 $a_\beta$ 生成 $G$ 的一个有限循环子群。那么如果令 $H = \mathbb{Z}$，就不存在把每个 $a_\alpha$ 都映射到数 $1$ 的同态 $h : G \to H$。因为 $a_\beta$ 的阶有限，而 $1$ 的阶不是有限的！要证明 $G$ 是群 $G_\alpha$ 的直和，只需应用引理 67.1 即可。
+
+反之，如果 $G$ 是以 $\{a_\alpha\}$ 为基的自由阿贝尔群，那么给定 $H$ 中的元素 $\{y_\alpha\}$，存在同态 $h_\alpha : G_\alpha \to H$ 使得 $h_\alpha(a_\alpha) = y_\alpha$（因为 $G_\alpha$ 是无限循环群）。此时引理 67.1 适用。
+\end{proof}
+
+\begin{mthm}{定理 67.8}
+如果 $G$ 是以 $\{a_1, \dots, a_n\}$ 为基的自由阿贝尔群，那么 $n$ 由 $G$ 唯一确定。
+\end{mthm}
+
+\begin{proof}
+群 $G$ 同构于 $n$ 重直积 $\mathbb{Z} \times \cdots \times \mathbb{Z}$；子群 $2G$ 对应于直积 $(2\mathbb{Z}) \times \cdots \times (2\mathbb{Z})$。于是商群 $G / 2G$ 与集合 $(\mathbb{Z} / 2\mathbb{Z}) \times \cdots \times (\mathbb{Z} / 2\mathbb{Z})$ 之间存在双射，从而 $G / 2G$ 的基数为 $2^n$。因此 $n$ 由 $G$ 唯一确定。
+\end{proof}
+
+如果 $G$ 是一个具有有限基的自由阿贝尔群，$G$ 的一组基中元素的个数称为 $G$ 的\textbf{秩}（rank）。
+
+\subsection*{习题}
+\begin{enumerate}
+\item 假设 $G = \sum G_\alpha$。证明这个和是直和当且仅当方程
+\[
+x_{\alpha_1} + \cdots + x_{\alpha_n} = 0
+\]
+蕴含每个 $x_{\alpha_i}$ 都等于 $0$。（这里 $x_{\alpha_i} \in G_{\alpha_i}$ 且指标 $\alpha_i$ 互不相同。）
+
+\item 证明如果 $G_1$ 是 $G$ 的子群，则可能不存在 $G$ 的子群 $G_2$ 使得 $G = G_1 \oplus G_2$。［提示：取 $G = \mathbb{Z}$ 且 $G_1 = 2\mathbb{Z}$。］
+
+\item 如果 $G$ 是以 $\{x, y\}$ 为基的自由阿贝尔群，证明 $\{2x + 3y, x - y\}$ 也是 $G$ 的一组基。
+
+\item 阿贝尔群 $G$ 中元素 $a$ 的\textbf{阶}（order）是满足 $ma = 0$ 的最小正整数 $m$（如果存在的话）；否则称 $a$ 的阶为无限。因此 $a$ 的阶等于由 $a$ 生成的子群的阶。
+\begin{enumerate}
+\item[(a)] 证明 $G$ 中所有有限阶元素构成 $G$ 的一个子群，称为它的\textbf{挠子群}（torsion subgroup）。
+\item[(b)] 证明如果 $G$ 是自由阿贝尔群，则它没有有限阶元素。
+\item[(c)] 证明有理数加法群没有有限阶元素，但不是自由阿贝尔群。［提示：如果 $\{a_\alpha\}$ 是一组基，将 $\frac{1}{2} a_\alpha$ 用这组基表示出来。］
+\end{enumerate}
+
+\item 给出一个秩为 $n$ 的自由阿贝尔群 $G$ 的例子，使得它有一个秩为 $n$ 的子群 $H$ 且 $H \neq G$。
+
+\item 证明以下定理：
+
+\textbf{定理.} 如果 $A$ 是秩为 $n$ 的自由阿贝尔群，那么 $A$ 的任意子群 $B$ 都是秩至多为 $n$ 的自由阿贝尔群。
+
+\textbf{证明.} 我们可以假定 $A = \mathbb{Z}^n$，即 $\mathbb{Z}$ 与自身的 $n$ 重笛卡尔积。设 $\pi_i : \mathbb{Z}^n \to \mathbb{Z}$ 是到第 $i$ 个坐标的投射。给定 $m \le n$，令 $B_m$ 由 $B$ 中所有满足对 $i > m$ 有 $\pi_i(\mathbf{x}) = 0$ 的元素 $\mathbf{x}$ 组成。则 $B_m$ 是 $B$ 的子群。
+
+考虑 $\mathbb{Z}$ 的子群 $\pi_m(B_m)$。如果该子群非平凡，选取 $\mathbf{x}_m \in B_m$ 使得 $\pi_m(\mathbf{x}_m)$ 是该子群的一个生成元。否则，令 $\mathbf{x}_m = \mathbf{0}$。
+\begin{enumerate}
+\item[(a)] 证明对每个 $m$，$\{\mathbf{x}_1, \dots, \mathbf{x}_m\}$ 生成 $B_m$。
+\item[(b)] 证明对每个 $m$，$\{\mathbf{x}_1, \dots, \mathbf{x}_m\}$ 中的非零元素构成 $B_m$ 的一组基。
+\item[(c)] 证明 $B_n = B$ 是秩至多为 $n$ 的自由阿贝尔群。
+\end{enumerate}
+\end{enumerate}
+
+\section*{§68\quad 群的自由积}\addcontentsline{toc}{section}{§68\quad 群的自由积}
+
+现在我们考虑未必是阿贝尔群的群 $G$。在这种情形下，我们将 $G$ 写成乘法形式。我们用 $1$ 表示 $G$ 的单位元，用 $x^{-1}$ 表示元素 $x$ 的逆元。记号 $x^n$ 表示 $x$ 与自身的 $n$ 重乘积，$x^{-n}$ 表示 $x^{-1}$ 与自身的 $n$ 重乘积，而 $x^0$ 表示 $1$。
+
+在本节中，我们研究一个对任意群所起的作用类似于直和对阿贝尔群所起的作用的概念。它称为群的\textbf{自由积}（free product）。
+
+设 $G$ 是一个群。如果 $\{G_\alpha\}_{\alpha \in J}$ 是 $G$ 的一个子群族，我们（像前面一样）说这些群\textbf{生成}（generate）$G$，如果 $G$ 中的每个元素 $x$ 都可以写成群 $G_\alpha$ 中元素的有限乘积。这意味着存在群 $G_\alpha$ 中元素的有限序列 $(x_1, \dots, x_n)$，使得 $x = x_1 \cdots x_n$。这样的序列称为群 $G_\alpha$ 中的一个（长度为 $n$ 的）\textbf{字}（word）；称它\textbf{表示}（represent）$G$ 的元素 $x$。
+
+注意，由于缺乏交换律，我们不能重新排列 $x$ 的表达式中的因子，以把属于同一个群 $G_\alpha$ 的因子合并在一起。然而，如果 $x_i$ 和 $x_{i+1}$ 同属于同一个群 $G_\alpha$，我们可以将它们合并在一起，从而得到长度为 $n - 1$ 的字
+\[
+(x_1, \dots, x_{i-1}, x_i x_{i+1}, x_{i+2}, \dots, x_n),
+\]
+它同样表示 $x$。此外，如果某个 $x_i$ 等于 $1$，我们可以将 $x_i$ 从序列中删去，再次得到一个表示 $x$ 的更短的字。
+
+反复应用这些约化操作，一般可以得到一个表示 $x$ 的形如 $(y_1, \dots, y_m)$ 的字，其中没有任何群 $G_\alpha$ 同时包含 $y_i$ 与 $y_{i+1}$，且对所有 $i$ 有 $y_i \neq 1$。这样的字称为\textbf{既约字}（reduced word）。然而，如果 $x$ 是 $G$ 的单位元，上述讨论并不适用。因为在这种情况下，我们可以用诸如 $(a, a^{-1})$ 这样的字来表示 $x$，它依次约化为长度为 $1$ 的字 $(a a^{-1})$，然后就完全消失了！相应地，我们约定将空集视为一个（长度为零的）既约字，它表示 $G$ 的单位元。在这一约定下，若群 $G_\alpha$ 生成 $G$，则确实有 $G$ 的每个元素都可以用群 $G_\alpha$ 中元素的既约字来表示。
+
+注意，如果 $(x_1, \dots, x_n)$ 和 $(y_1, \dots, y_m)$ 分别是表示 $x$ 和 $y$ 的字，那么 $(x_1, \dots, x_n, y_1, \dots, y_m)$ 是表示 $xy$ 的字。不过，即使前两个字是既约字，第三个字也不会是既约字，除非没有任何群 $G_\alpha$ 同时包含 $x_n$ 与 $y_1$。
+
+\begin{mdef}{定义}
+设 $G$ 是一个群，$\{G_\alpha\}_{\alpha \in J}$ 是生成 $G$ 的一个子群族。假设每当 $\alpha \neq \beta$ 时，$G_\alpha \cap G_\beta$ 仅由单位元构成。如果对每个 $x \in G$，在群 $G_\alpha$ 中只有唯一一个既约字表示 $x$，我们就称 $G$ 是群 $G_\alpha$ 的\textbf{自由积}（free product）。在这种情况下，我们记作
+\[
+G = \prod_{\alpha \in J}^* G_\alpha,
+\]
+在有限情形下，记作 $G = G_1 * \cdots * G_n$。
+\end{mdef}
+
+设 $G$ 是群 $G_\alpha$ 的自由积，$(x_1, \dots, x_n)$ 是群 $G_\alpha$ 中满足对所有 $i$ 有 $x_i \neq 1$ 的一个字。那么对每个 $i$，存在唯一的指标 $\alpha_i$ 使得 $x_i \in G_{\alpha_i}$；说这个字是既约字，简言之就是对每个 $i$ 有 $\alpha_i \neq \alpha_{i+1}$。
+
+假设群 $G_\alpha$ 生成 $G$，且对 $\alpha \neq \beta$ 有 $G_\alpha \cap G_\beta = \{1\}$。为使 $G$ 成为这些群的自由积，只需知道 $1$ 用空字表示的唯一性就足够了。因为假设这个较弱的条件成立，并假设 $(x_1, \dots, x_n)$ 和 $(y_1, \dots, y_m)$ 是表示 $G$ 中同一个元素 $x$ 的两个既约字。设 $\alpha_i$ 和 $\beta_i$ 是使得 $x_i \in G_{\alpha_i}$ 且 $y_i \in G_{\beta_i}$ 的指标。因为
+\[
+x_1 \cdots x_n = x = y_1 \cdots y_m,
+\]
+所以字
+\[
+(y_m^{-1}, \dots, y_1^{-1}, x_1, \dots, x_n)
+\]
+表示 $1$。这个字必须能够约化，因此我们必有 $\alpha_1 = \beta_1$；于是这个字约化为字
+\[
+(y_m^{-1}, \dots, y_1^{-1} x_1, \dots, x_n).
+\]
+这个字又必须能够约化，因此必有 $y_1^{-1} x_1 = 1$。从而 $x_1 = y_1$，于是 $1$ 可由字
+\[
+(y_m^{-1}, \dots, y_2^{-1}, x_2, \dots, x_n)
+\]
+表示。这一论证可以类似地继续下去。最终我们得出 $m = n$，并且对所有 $i$ 有 $x_i = y_i$。
+
+\begin{mdef}{例 1}
+考虑集合 $\{0, 1, 2\}$ 到自身的全体双射构成的群 $P$。对 $i = 1, 2$，定义 $P$ 中的元素 $\pi_i$，令 $\pi_i(i) = i - 1$，$\pi_i(i - 1) = i$，且对其他元素有 $\pi_i(j) = j$。则 $\pi_i$ 生成 $P$ 的一个 $2$ 阶子群 $G_i$。如你所可检验，群 $G_1$ 和 $G_2$ 生成 $P$。但 $P$ 不是它们的自由积。例如，既约字 $(\pi_1, \pi_2, \pi_1)$ 和 $(\pi_2, \pi_1, \pi_2)$ 表示 $P$ 中的同一个元素。
+\end{mdef}
+
+自由积满足一个类似于直和所满足的扩张条件：
+
+\begin{mthm}{引理 68.1}
+设 $G$ 是一个群，$\{G_\alpha\}$ 是 $G$ 的一个子群族。如果 $G$ 是群 $G_\alpha$ 的自由积，那么 $G$ 满足以下条件：
+\begin{quote}\noindent
+$(*)$\quad 给定任意群 $H$ 以及任意同态族 $h_\alpha : G_\alpha \to H$，存在一个同态 $h : G \to H$，使得对每个 $\alpha$，$h$ 在 $G_\alpha$ 上的限制等于 $h_\alpha$。
+\end{quote}
+此外，$h$ 是唯一的。
+\end{mthm}
+
+这个引理的逆命题也成立，但证明不像直和那样容易。我们将其推迟到后面再证。
+
+\begin{proof}
+给定 $x \in G$ 且 $x \neq 1$，设 $(x_1, \dots, x_n)$ 是表示 $x$ 的既约字。如果 $h$ 存在，它必须满足等式
+\begin{equation*}
+h(x) = h(x_1) \cdots h(x_n) = h_{\alpha_1}(x_1) \cdots h_{\alpha_n}(x_n), \tag{$*$}
+\end{equation*}
+其中 $\alpha_i$ 是使得 $x_i \in G_{\alpha_i}$ 的指标。因此 $h$ 是唯一的。
+
+为证明 $h$ 存在，当 $x \neq 1$ 时我们用等式 $(*)$ 来定义 $h(x)$，并令 $h(1) = 1$。因为 $x$ 的既约字表示是唯一的，所以 $h$ 是良定义的。我们必须证明它是一个同态。
+
+我们先证明一个预备结果。给定群 $G_\alpha$ 中元素的一个正长度的字 $w = (x_1, \dots, x_n)$，我们定义 $\phi(w)$ 为 $H$ 中由以下等式给出的元素：
+\begin{equation*}
+\phi(w) = h_{\alpha_1}(x_1) \cdots h_{\alpha_n}(x_n), \tag{$**$}
+\end{equation*}
+其中 $\alpha_i$ 是任意使得 $x_i \in G_{\alpha_i}$ 的指标。除非 $x_i = 1$，否则 $\alpha_i$ 是唯一的；因此 $\phi$ 是良定义的。如果 $w$ 是空字，则令 $\phi(w)$ 等于 $H$ 的单位元。我们来证明：如果 $w'$ 是对 $w$ 应用一次我们的约化操作所得到的字，那么 $\phi(w') = \phi(w)$。
+
+首先假设 $w'$ 是通过从字 $w$ 中删去 $x_i = 1$ 得到的。那么等式 $\phi(w') = \phi(w)$ 由 $h_{\alpha_i}(x_i) = 1$ 推出。其次假设 $\alpha_i = \alpha_{i+1}$ 且
+\[
+w' = (x_1, \dots, x_i x_{i+1}, \dots, x_n).
+\]
+由于
+\[
+h_\alpha(x_i) h_\alpha(x_{i+1}) = h_\alpha(x_i x_{i+1}),
+\]
+其中 $\alpha = \alpha_i = \alpha_{i+1}$，由此推出 $\phi(w) = \phi(w')$。
+
+立刻可以推出：如果 $w$ 是群 $G_\alpha$ 中表示 $x$ 的任意字，那么 $h(x) = \phi(w)$。因为按照 $h$ 的定义，该等式对任意既约字 $w$ 成立；而约化过程不改变 $\phi$ 的值。
+
+现在我们证明 $h$ 是同态。设 $w = (x_1, \dots, x_n)$ 和 $w' = (y_1, \dots, y_m)$ 分别是表示 $x$ 和 $y$ 的字。用 $(w, w')$ 表示字 $(x_1, \dots, x_n, y_1, \dots, y_m)$，它表示 $xy$。由等式 $(**)$ 可知 $\phi(w, w') = \phi(w) \phi(w')$。于是 $h(xy) = h(x) h(y)$。
+\end{proof}
+
+现在我们考虑如下问题：给定任意一个群族 $\{G_\alpha\}$，寻找一个群 $G$，它包含分别同构于群 $G_\alpha$ 的子群 $G'_\alpha$，并且 $G$ 是群 $G'_\alpha$ 的自由积。事实上这总是可以做到的；这引出了\textbf{外自由积}（external free product）的概念。
+
+\begin{mdef}{定义}
+设 $\{G_\alpha\}_{\alpha \in J}$ 是一个带指标的群族。设 $G$ 是一个群，$i_\alpha : G_\alpha \to G$ 是一个单同态族，使得 $G$ 是群 $i_\alpha(G_\alpha)$ 的自由积。那么我们称 $G$ 是群 $G_\alpha$ 相对于单同态 $i_\alpha$ 的\textbf{外自由积}（external free product）。
+\end{mdef}
+
+当然，群 $G$ 并不是唯一的；我们稍后会证明它在同构意义下是唯一的。构造 $G$ 比构造外直和要困难得多：
+
+\begin{mthm}{定理 68.2}
+给定一个群族 $\{G_\alpha\}_{\alpha \in J}$，存在一个群 $G$ 和一个单同态族 $i_\alpha : G_\alpha \to G$，使得 $G$ 是群 $i_\alpha(G_\alpha)$ 的自由积。
+\end{mthm}
+
+\begin{proof}
+为方便起见，我们假定群 $G_\alpha$ 作为集合是两两不交的。（如有必要，可以对每个指标 $\alpha$ 将 $G_\alpha$ 替换为 $G_\alpha \times \{\alpha\}$ 来实现这一点。）
+
+于是像前面一样，我们定义群 $G_\alpha$ 中元素的一个（长度为 $n$ 的）\textbf{字}为 $\bigcup G_\alpha$ 中元素的一个 $n$-元组 $w = (x_1, \dots, x_n)$。如果对所有 $i$ 有 $\alpha_i \neq \alpha_{i+1}$（其中 $\alpha_i$ 是使得 $x_i \in G_{\alpha_i}$ 的指标），且对每个 $i$，$x_i$ 不是 $G_{\alpha_i}$ 的单位元，就称它是一个\textbf{既约字}。我们定义空集为唯一的长度为零的既约字。注意，我们并没有事先给定一个包含所有 $G_\alpha$ 作为子群的群 $G$，因此此时不能谈论一个字“表示”$G$ 的某个元素。
+
+令 $W$ 表示群 $G_\alpha$ 中元素的全体既约字组成的集合。令 $P(W)$ 表示所有双射函数 $\pi : W \to W$ 组成的集合。那么 $P(W)$ 本身在函数复合运算下构成一个群。我们将把所求的群 $G$ 作为 $P(W)$ 的一个子群来获得。
+
+\textbf{第 1 步.} 对每个指标 $\alpha$ 和每个 $x \in G_\alpha$，我们定义一个集合映射 $\pi_x : W \to W$。它将满足以下条件：
+\begin{enumerate}
+\item[(1)] 如果 $x = 1_\alpha$（$G_\alpha$ 的单位元），那么 $\pi_x$ 是 $W$ 上的恒等映射。
+\item[(2)] 如果 $x, y \in G_\alpha$ 且 $z = xy$，那么 $\pi_z = \pi_x \circ \pi_y$。
+\end{enumerate}
+
+我们按如下方式进行：设 $x \in G_\alpha$。为记号方便，令 $w = (x_1, \dots, x_n)$ 表示 $W$ 中的一般非空元素，并令 $\alpha_1$ 表示使得 $x_1 \in G_{\alpha_1}$ 的指标。如果 $x \neq 1_\alpha$，按如下方式定义 $\pi_x$：
+\begin{align*}
+\pi_x(\varnothing) &= (x), \tag{i} \\
+\pi_x(w) &= (x, x_1, \dots, x_n) && \text{若 } \alpha_1 \neq \alpha, \tag{ii} \\
+\pi_x(w) &= (x x_1, \dots, x_n) && \text{若 } \alpha_1 = \alpha \text{ 且 } x_1 \neq x^{-1}, \tag{iii} \\
+\pi_x(w) &= (x_2, \dots, x_n) && \text{若 } \alpha_1 = \alpha \text{ 且 } x_1 = x^{-1}. \tag{iv}
+\end{align*}
+如果 $x = 1_\alpha$，定义 $\pi_x$ 为 $W$ 上的恒等映射。
+
+注意，在每种情形下 $\pi_x$ 的值都是一个既约字，即 $W$ 的一个元素。在情形 (i) 和 (ii) 中，$\pi_x$ 的作用增加了字的长度；在情形 (iii) 中它保持长度不变；而在情形 (iv) 中它减少了字的长度。当情形 (iv) 应用于长度为 $1$ 的字 $w$ 时，它将 $w$ 映为空字。
+
+\textbf{第 2 步.} 我们证明：如果 $x, y \in G_\alpha$ 且 $z = xy$，那么 $\pi_z = \pi_x \circ \pi_y$。
+
+如果 $x$ 或 $y$ 等于 $1_\alpha$，结论是平凡的，因为此时 $\pi_x$ 或 $\pi_y$ 是恒等映射。因此我们以下假定 $x \neq 1_\alpha$ 且 $y \neq 1_\alpha$。我们计算 $\pi_z$ 和 $\pi_x \circ \pi_y$ 在既约字 $w$ 上的取值。共有四种情形需要考虑。
+
+(i) 假设 $w$ 是空字。我们有 $\pi_y(\varnothing) = (y)$。如果 $z = 1_\alpha$，那么 $y = x^{-1}$，由 (iv) 得 $\pi_x \pi_y(\varnothing) = \varnothing$，而由于 $\pi_z$ 是恒等映射，$\pi_z(\varnothing)$ 也等于 $\varnothing$。如果 $z \neq 1_\alpha$，那么
+\[
+\pi_x \pi_y(\varnothing) = (xy) = (z) = \pi_z(\varnothing).
+\]
+
+在其余情形中，我们假定 $w = (x_1, \dots, x_n)$，其中 $x_1 \in G_{\alpha_1}$。
+
+(ii) 假设 $\alpha \neq \alpha_1$。那么 $\pi_y(w) = (y, x_1, \dots, x_n)$。如果 $z = 1_\alpha$，那么 $y = x^{-1}$，由 (iv) 得 $\pi_x \pi_y(w) = (x_1, \dots, x_n)$，而由于 $\pi_z$ 是恒等映射，$\pi_z(w)$ 也等于它。如果 $z \neq 1_\alpha$，那么
+\[
+\pi_x \pi_y(w) = (xy, x_1, \dots, x_n) = (z, x_1, \dots, x_n) = \pi_z(w).
+\]
+
+(iii) 假设 $\alpha = \alpha_1$ 且 $y x_1 \neq 1_\alpha$。那么 $\pi_y(w) = (y x_1, x_2, \dots, x_n)$。如果 $x y x_1 = 1_\alpha$，那么 $\pi_x \pi_y(w) = (x_2, \dots, x_n)$，而因为 $z x_1 = x y x_1 = 1_\alpha$，$\pi_z(w)$ 也等于它。如果 $x y x_1 \neq 1_\alpha$，那么
+\[
+\pi_x \pi_y(w) = (x y x_1, x_2, \dots, x_n) = (z x_1, x_2, \dots, x_n) = \pi_z(w).
+\]
+
+(iv) 最后，假设 $\alpha = \alpha_1$ 且 $y x_1 = 1_\alpha$。那么 $\pi_y(w) = (x_2, \dots, x_n)$，当 $n = 1$ 时它是空字。我们计算得
+\[
+\pi_x \pi_y(w) = (x, x_2, \dots, x_n) = (x (y x_1), x_2, \dots, x_n) = (z x_1, x_2, \dots, x_n) = \pi_z(w).
+\]
+
+\textbf{第 3 步.} 映射 $\pi_x$ 是 $P(W)$ 的一个元素，并且由 $i_\alpha(x) = \pi_x$ 定义的映射 $i_\alpha : G_\alpha \to P(W)$ 是一个单同态。
+
+为证明 $\pi_x$ 是双射，注意到如果取 $y = x^{-1}$，则条件 (1) 和 (2) 蕴含 $\pi_y \circ \pi_x$ 和 $\pi_x \circ \pi_y$ 都等于 $W$ 上的恒等映射。因此 $\pi_x$ 属于 $P(W)$。$i_\alpha$ 是同态这一事实是条件 (2) 的直接结果。为证明 $i_\alpha$ 是单同态，注意到若 $x \neq 1_\alpha$，则 $\pi_x(\varnothing) = (x)$，从而 $\pi_x$ 不是 $W$ 上的恒等映射。
+
+\textbf{第 4 步.} 令 $G$ 为 $P(W)$ 中由群 $G'_\alpha = i_\alpha(G_\alpha)$ 生成的子群。我们证明 $G$ 是群 $G'_\alpha$ 的自由积。
+
+首先，我们证明当 $\alpha \neq \beta$ 时，$G'_\alpha \cap G'_\beta$ 仅由单位元构成。设 $x \in G_\alpha$ 且 $y \in G_\beta$；我们假设 $\pi_x$ 和 $\pi_y$ 都不是 $W$ 上的恒等映射，并证明 $\pi_x \neq \pi_y$。但这很容易，因为 $\pi_x(\varnothing) = (x)$ 而 $\pi_y(\varnothing) = (y)$，它们是不同的字。
+
+其次，我们证明群 $G'_\alpha$ 中没有任何非空既约字
+\[
+w' = (\pi_{x_1}, \dots, \pi_{x_n})
+\]
+表示 $G$ 的单位元。设 $\alpha_i$ 是使得 $x_i \in G_{\alpha_i}$ 的指标；那么对每个 $i$ 有 $\alpha_i \neq \alpha_{i+1}$ 且 $x_i \neq 1_{\alpha_i}$。我们计算得
+\[
+\pi_{x_1}(\pi_{x_2}(\cdots(\pi_{x_n}(\varnothing)))) = (x_1, \dots, x_n),
+\]
+因此由 $w'$ 所表示的 $G$ 中的元素不是 $P(W)$ 的单位元。
+\end{proof}
+
+尽管自由积存在性的这一证明无疑是正确的，但它的缺点是没有为我们提供一种方便地理解自由积元素的方式。对许多目的而言这并不重要，因为扩张条件才是应用中所用到的关键性质。尽管如此，有一个更具体的自由积模型总会让人感到更自在。
+
+对于外直和，我们就有这样一个模型。阿贝尔群 $G_\alpha$ 的外直和由笛卡尔积 $\prod G_\alpha$ 中那些除有限多个 $\alpha$ 外均有 $x_\alpha = 0_\alpha$ 的元素 $(x_\alpha)$ 组成。并且每个群 $G_\beta$ 同构于由所有满足对一切 $\alpha \neq \beta$ 有 $x_\alpha = 0_\alpha$ 的 $(x_\alpha)$ 构成的子群 $G'_\beta$。
+
+对于自由积，是否存在类似的简单模型呢？是的。在前一个证明的最后一步中，我们证明了如果 $(\pi_{x_1}, \dots, \pi_{x_n})$ 是群 $G'_\alpha$ 中的一个既约字，那么
+\[
+\pi_{x_1}(\pi_{x_2}(\cdots(\pi_{x_n}(\varnothing)))) = (x_1, \dots, x_n).
+\]
+这个等式表明，如果 $\pi$ 是 $P(W)$ 中属于自由积 $G$ 的任意元素，那么对应关系 $\pi \to \pi(\varnothing)$ 就定义了 $G$ 与集合 $W$ 本身之间的一个双射！此外，如果 $\pi$ 和 $\pi'$ 是 $G$ 中的两个元素，满足
+\[
+\pi(\varnothing) = (x_1, \dots, x_n) \quad \text{和} \quad \pi'(\varnothing) = (y_1, \dots, y_k),
+\]
+那么 $\pi(\pi'(\varnothing))$ 正是取字 $(x_1, \dots, x_n, y_1, \dots, y_k)$ 并对其进行约化所得到的字！
+
+这为我们提供了一种理解群 $G$ 的方式。可以把 $G$ 简单地看作集合 $W$ 本身，其中两个字的乘积是通过将它们并置并对结果进行约化而得到的。单位元对应于空字。而每个群 $G_\beta$ 对应于 $W$ 中由空集以及所有形如 $(x)$（其中 $x \in G_\beta$ 且 $x \neq 1_\beta$）的长度为 $1$ 的字组成的子集。
+
+一个问题立刻随之而来：为什么我们不用这个想法作为自由积的定义呢？它看起来无疑比通过 $W$ 的置换群 $P(W)$ 来构造更简单。答案在于：如果用这个想法作为定义，验证群公理会非常困难；特别是结合律的验证极其繁琐。相比之下，前面关于自由积存在性的证明堪称简洁与优雅的典范！
+
+通常自由积的扩张条件可以直接转化为外自由积的扩张条件：
+
+\begin{mthm}{引理 68.3}
+设 $\{G_\alpha\}$ 是一个群族，$G$ 是一个群，$i_\alpha : G_\alpha \to G$ 是一个同态族。如果每个 $i_\alpha$ 都是单同态，并且 $G$ 是群 $i_\alpha(G_\alpha)$ 的自由积，那么 $G$ 满足以下条件：
+\begin{quote}\noindent
+$(*)$\quad 给定一个群 $H$ 以及一个同态族 $h_\alpha : G_\alpha \to H$，存在一个同态 $h : G \to H$，使得对每个 $\alpha$ 有 $h \circ i_\alpha = h_\alpha$。
+\end{quote}
+此外，$h$ 是唯一的。
+\end{mthm}
+
+一个直接的推论就是自由积的唯一性定理；其证明与直和的相应证明非常相似，留给读者完成。
+
+\begin{mthm}{定理 68.4（自由积的唯一性）}
+设 $\{G_\alpha\}_{\alpha \in J}$ 是一个群族。设 $G$ 和 $G'$ 是群，$i_\alpha : G_\alpha \to G$ 和 $i'_\alpha : G_\alpha \to G'$ 是两个单同态族，使得群族 $\{i_\alpha(G_\alpha)\}$ 和 $\{i'_\alpha(G_\alpha)\}$ 分别生成 $G$ 和 $G'$。如果 $G$ 和 $G'$ 都具有前一个引理所述的扩张性质，那么存在唯一的同构 $\phi : G \to G'$，使得对所有 $\alpha$ 有 $\phi \circ i_\alpha = i'_\alpha$。
+\end{mthm}
+
+现在，我们终于可以证明扩张条件刻画了自由积，从而证明引理 68.1 和 68.3 的逆命题。
+
+\begin{mthm}{引理 68.5}
+设 $\{G_\alpha\}_{\alpha \in J}$ 是一个群族，$G$ 是一个群，$i_\alpha : G_\alpha \to G$ 是一个同态族。如果引理 68.3 的扩张条件成立，那么每个 $i_\alpha$ 都是单同态，并且 $G$ 是群 $i_\alpha(G_\alpha)$ 的自由积。
+\end{mthm}
+
+\begin{proof}
+我们首先证明每个 $i_\alpha$ 都是单同态。给定指标 $\beta$，令 $H = G_\beta$。令 $h_\alpha : G_\alpha \to H$ 在 $\alpha = \beta$ 时为恒等同态，在 $\alpha \neq \beta$ 时为平凡同态。设 $h : G \to H$ 是由扩张条件给出的同态。那么 $h \circ i_\beta = h_\beta$，从而 $i_\beta$ 是单射。
+
+由定理 68.2，存在一个群 $G'$ 和一个单同态族 $i'_\alpha : G_\alpha \to G'$，使得 $G'$ 是群 $i'_\alpha(G_\alpha)$ 的自由积。$G$ 和 $G'$ 都具有引理 68.3 的扩张性质。前一个定理于是表明存在一个同构 $\phi : G \to G'$，使得 $\phi \circ i_\alpha = i'_\alpha$。由此立刻得出 $G$ 是群 $i_\alpha(G_\alpha)$ 的自由积。
+\end{proof}
+
+现在我们证明类似于推论 67.2 和 67.3 的两个结果。
+
+\begin{mthm}{推论 68.6}
+设 $G = G_1 * G_2$，其中 $G_1$ 是子群族 $\{H_\alpha\}_{\alpha \in J}$ 的自由积，$G_2$ 是子群族 $\{H_\beta\}_{\beta \in K}$ 的自由积。如果指标集 $J$ 和 $K$ 不交，那么 $G$ 是子群族 $\{H_\gamma\}_{\gamma \in J \cup K}$ 的自由积。
+\end{mthm}
+
+\begin{proof}
+证明几乎是推论 67.2 证明的翻版。
+\end{proof}
+
+这一结果特别蕴含了
+\[
+G_1 * G_2 * G_3 = G_1 * (G_2 * G_3) = (G_1 * G_2) * G_3.
+\]
+
+为了叙述下一个定理，我们需要回顾群论中的一些术语。如果 $x$ 和 $y$ 是群 $G$ 中的元素，当存在某个 $c \in G$ 使得 $y = c x c^{-1}$ 时，我们称 $y$ 与 $x$ \textbf{共轭}（conjugate）。$G$ 的一个\textbf{正规子群}（normal subgroup）是指包含其所有元素的一切共轭元的子群。
+
+如果 $S$ 是 $G$ 的一个子集，我们可以考虑 $G$ 中所有包含 $S$ 的正规子群的交 $N$。容易看出 $N$ 本身也是 $G$ 的正规子群；称它为 $G$ 中包含 $S$ 的\textbf{最小正规子群}（least normal subgroup）。
+
+\begin{mthm}{定理 68.7}
+设 $G = G_1 * G_2$。设 $N_i$ 是 $G_i$ 的正规子群（$i = 1, 2$）。如果 $N$ 是 $G$ 中包含 $N_1$ 和 $N_2$ 的最小正规子群，那么
+\[
+G / N \cong (G_1 / N_1) * (G_2 / N_2).
+\]
+\end{mthm}
+
+\begin{proof}
+包含同态与投射同态的复合
+\[
+G_1 \longrightarrow G_1 * G_2 \longrightarrow (G_1 * G_2) / N
+\]
+将 $N_1$ 映为单位元，因此它诱导了一个同态
+\[
+i_1 : G_1 / N_1 \longrightarrow (G_1 * G_2) / N.
+\]
+类似地，包含同态与投射同态的复合诱导了一个同态
+\[
+i_2 : G_2 / N_2 \longrightarrow (G_1 * G_2) / N.
+\]
+我们证明引理 68.5 的扩张条件对 $i_1$ 和 $i_2$ 成立；由此可知 $i_1$ 和 $i_2$ 都是单同态，并且 $(G_1 * G_2) / N$ 是 $G_1 / N_1$ 和 $G_2 / N_2$ 相对于这两个单同态的外自由积。
+
+为此，设 $h_1 : G_1 / N_1 \to H$ 和 $h_2 : G_2 / N_2 \to H$ 是任意两个同态。$G_1 * G_2$ 的扩张条件表明，存在从 $G_1 * G_2$ 到 $H$ 的一个同态，对 $i = 1, 2$，它在 $G_i$ 上等于投射映射与 $h_i$ 的复合
+\[
+G_i \longrightarrow G_i / N_i \longrightarrow H.
+\]
+这个同态将 $N_1$ 和 $N_2$ 的元素都映为单位元，因此它的核包含 $N$。于是它诱导了一个同态 $h : (G_1 * G_2) / N \to H$，满足条件 $h_1 = h \circ i_1$ 和 $h_2 = h \circ i_2$。
+\end{proof}
+
+\begin{mthm}{推论 68.8}
+如果 $N$ 是 $G_1 * G_2$ 中包含 $G_1$ 的最小正规子群，那么
+\[
+(G_1 * G_2) / N \cong G_2.
+\]
+\end{mthm}
+
+“最小正规子群”这一概念在我们接下来的讨论中会频繁出现。显然，如果 $N$ 是 $G$ 中包含子集 $S$ 的最小正规子群，那么 $N$ 包含 $S$ 以及 $S$ 中元素的所有共轭元。为供后用，我们现在验证这些元素实际上生成 $N$。
+
+\begin{mthm}{引理 68.9}
+设 $S$ 是群 $G$ 的一个子集。如果 $N$ 是 $G$ 中包含 $S$ 的最小正规子群，那么 $N$ 由 $S$ 中元素的所有共轭元生成。
+\end{mthm}
+
+\begin{proof}
+令 $N'$ 为 $G$ 中由 $S$ 中元素的所有共轭元生成的子群。我们知道 $N' \subset N$；为验证反向包含，只需证明 $N'$ 在 $G$ 中是正规的。给定 $x \in N'$ 和 $c \in G$，我们来证明 $c x c^{-1} \in N'$。
+
+我们可以将 $x$ 写成 $x = x_1 x_2 \cdots x_n$ 的形式，其中每个 $x_i$ 都与 $S$ 中的某个元素 $s_i$ 共轭。那么 $c x_i c^{-1}$ 也与 $s_i$ 共轭。因为
+\[
+c x c^{-1} = (c x_1 c^{-1})(c x_2 c^{-1}) \cdots (c x_n c^{-1}),
+\]
+所以 $c x c^{-1}$ 是 $S$ 中元素的共轭元的乘积，从而 $c x c^{-1} \in N'$，得证。
+\end{proof}
+
+\subsection*{习题}
+\begin{enumerate}
+\item 检验例 1 中的细节。
+
+\item 设 $G = G_1 * G_2$，其中 $G_1$ 和 $G_2$ 是非平凡群。
+\begin{enumerate}
+\item[(a)] 证明 $G$ 不是阿贝尔群。
+\item[(b)] 对 $x \in G$，定义 $x$ 的\textbf{长度}（length）为 $G_1$ 和 $G_2$ 的元素中表示 $x$ 的唯一既约字的长度。证明如果 $x$ 的长度为偶数（至少为 $2$），那么 $x$ 不具有有限阶。证明如果 $x$ 的长度为奇数，那么 $x$ 与一个长度更短的元素共轭。
+\item[(c)] 证明 $G$ 中仅有的有限阶元素是 $G_1$ 和 $G_2$ 中的有限阶元素以及它们的共轭元。
+\end{enumerate}
+
+\item 设 $G = G_1 * G_2$。给定 $c \in G$，令 $c G_1 c^{-1}$ 表示所有形如 $c x c^{-1}$（$x \in G_1$）的元素构成的集合。它是 $G$ 的一个子群；证明它与 $G_2$ 的交仅由单位元构成。
+
+\item 证明定理 68.4。
+\end{enumerate}
+
+\section*{§69\quad 自由群}\addcontentsline{toc}{section}{§69\quad 自由群}
+
+设 $G$ 是一个群，$\{a_\alpha\}$（$\alpha \in J$）是 $G$ 中的一个元素族。如果 $G$ 中的每个元素都可以写成元素 $a_\alpha$ 的幂的乘积，我们就说元素 $\{a_\alpha\}$ \textbf{生成}（generate）$G$。如果元素族 $\{a_\alpha\}$ 是有限的，我们就说 $G$ 是\textbf{有限生成的}（finitely generated）。
+
+\begin{mdef}{定义}
+设 $\{a_\alpha\}$ 是群 $G$ 中的一个元素族。假设每个 $a_\alpha$ 都生成 $G$ 的一个无限循环子群 $G_\alpha$。如果 $G$ 是群族 $\{G_\alpha\}$ 的自由积，那么称 $G$ 是一个\textbf{自由群}（free group），并称元素族 $\{a_\alpha\}$ 是 $G$ 的一组\textbf{自由生成元系}（system of free generators）。
+\end{mdef}
+
+在这种情况下，对 $G$ 中的每个元素 $x$，在群 $G_\alpha$ 的元素中存在唯一的既约字表示 $x$。这就是说，如果 $x \neq 1$，那么 $x$ 可以唯一地写成如下形式：
+\[
+x = (a_{\alpha_1})^{n_1} \cdots (a_{\alpha_k})^{n_k},
+\]
+其中对每个 $i$ 有 $\alpha_i \neq \alpha_{i+1}$ 且 $n_i \neq 0$。（当然，$n_i$ 可以是负数。）
+
+自由群由如下的扩张性质所刻画：
+
+\begin{mthm}{引理 69.1}
+设 $G$ 是一个群，$\{a_\alpha\}_{\alpha \in J}$ 是 $G$ 中的一个元素族。如果 $G$ 是以 $\{a_\alpha\}$ 为自由生成元系的自由群，那么 $G$ 满足以下条件：
+\begin{quote}\noindent
+$(*)$\quad 给定任意群 $H$ 以及 $H$ 中的任意元素族 $\{y_\alpha\}$，存在一个同态 $h : G \to H$，使得对每个 $\alpha$ 有 $h(a_\alpha) = y_\alpha$。
+\end{quote}
+此外，$h$ 是唯一的。反之，如果扩张条件 $(*)$ 成立，那么 $G$ 是以 $\{a_\alpha\}$ 为自由生成元系的自由群。
+\end{mthm}
+
+\begin{proof}
+如果 $G$ 是自由群，那么对每个 $\alpha$，由 $a_\alpha$ 生成的群 $G_\alpha$ 是无限循环群，因此存在同态 $h_\alpha : G_\alpha \to H$ 使得 $h_\alpha(a_\alpha) = y_\alpha$。此时引理 68.1 适用。为证逆命题，固定一个指标 $\beta$。由假设，存在一个同态 $h : G \to \mathbb{Z}$，使得 $h(a_\beta) = 1$，且对所有 $\alpha \neq \beta$ 有 $h(a_\alpha) = 0$。由此可知群 $G_\beta$ 是无限循环群。此时引理 68.5 适用。
+\end{proof}
+
+上一节的结果（特别是推论 68.6）蕴含如下定理：
+
+\begin{mthm}{定理 69.2}
+设 $G = G_1 * G_2$，其中 $G_1$ 和 $G_2$ 分别是具有自由生成元系 $\{a_\alpha\}_{\alpha \in J}$ 和 $\{a_\alpha\}_{\alpha \in K}$ 的自由群。如果 $J$ 和 $K$ 不交，那么 $G$ 是以 $\{a_\alpha\}_{\alpha \in J \cup K}$ 为自由生成元系的自由群。
+\end{mthm}
+
+\begin{mdef}{定义}
+设 $\{a_\alpha\}_{\alpha \in J}$ 是任意一个带指标族。令 $G_\alpha$ 表示所有形如 $a_\alpha^n$（$n \in \mathbb{Z}$）的符号组成的集合。我们通过定义
+\[
+a_\alpha^n \cdot a_\alpha^m = a_\alpha^{n+m}
+\]
+使 $G_\alpha$ 成为一个群。于是 $a_\alpha^0$ 是 $G_\alpha$ 的单位元，$a_\alpha^{-n}$ 是 $a_\alpha^n$ 的逆元。我们将 $a_\alpha^1$ 简记为 $a_\alpha$。群族 $\{G_\alpha\}$ 的外自由积称为元素 $a_\alpha$ 上的\textbf{自由群}（free group on the elements $a_\alpha$）。
+\end{mdef}
+
+如果 $G$ 是元素 $a_\alpha$ 上的自由群，我们通常会滥用记号，将群 $G_\alpha$ 中的元素与它们在构造外自由积时所涉及的单同态 $i_\alpha : G_\alpha \to G$ 下的像等同起来。于是每个 $a_\alpha$ 都被视为 $G$ 中的元素，并且元素族 $\{a_\alpha\}$ 构成 $G$ 的一组自由生成元系。
+
+自由群与自由阿贝尔群之间有着重要的联系。为了描述这一联系，我们需要回顾代数学中换位子群的概念。
+
+\begin{mdef}{定义}
+设 $G$ 是一个群。若 $x, y \in G$，我们用 $[x, y]$ 表示 $G$ 中的元素
+\[
+[x, y] = x y x^{-1} y^{-1};
+\]
+它称为 $x$ 和 $y$ 的\textbf{换位子}（commutator）。$G$ 中由所有换位子的集合生成的子群称为 $G$ 的\textbf{换位子群}（commutator subgroup），记作 $[G, G]$。
+\end{mdef}
+
+下面的结果可能已经很熟悉了；为了完整性，我们给出证明：
+
+\begin{mthm}{引理 69.3}
+给定群 $G$，子群 $[G, G]$ 是 $G$ 的正规子群，且商群 $G / [G, G]$ 是阿贝尔群。如果 $h : G \to H$ 是从 $G$ 到一个阿贝尔群 $H$ 的任意同态，那么 $h$ 的核包含 $[G, G]$，因此 $h$ 诱导一个同态 $k : G / [G, G] \to H$。
+\end{mthm}
+
+\begin{proof}
+\textbf{第 1 步.} 首先我们证明任意换位子的共轭元都在 $[G, G]$ 中。我们计算如下：
+\begin{align*}
+g [x, y] g^{-1} &= g (x y x^{-1} y^{-1}) g^{-1} \\
+&= (g x y x^{-1}) (1) (y^{-1} g^{-1}) \\
+&= (g x y x^{-1}) (g^{-1} y^{-1} y g) (y^{-1} g^{-1}) \\
+&= ((gx) y (gx)^{-1} y^{-1}) (y g y^{-1} g^{-1}) \\
+&= [gx, y] \cdot [y, g],
+\end{align*}
+它在 $[G, G]$ 中，得证。
+
+\textbf{第 2 步.} 我们证明 $[G, G]$ 是 $G$ 的正规子群。设 $z$ 是 $[G, G]$ 中的任意元素；我们来证明 $z$ 的任意共轭元 $g z g^{-1}$ 也在 $[G, G]$ 中。元素 $z$ 是若干换位子及其逆元的乘积。因为
+\[
+[x, y]^{-1} = (x y x^{-1} y^{-1})^{-1} = [y, x],
+\]
+所以 $z$ 实际上等于若干换位子的乘积。设 $z = z_1 \cdots z_n$，其中每个 $z_i$ 都是换位子。那么
+\[
+g z g^{-1} = (g z_1 g^{-1}) (g z_2 g^{-1}) \cdots (g z_n g^{-1}),
+\]
+由第 1 步可知这是 $[G, G]$ 中元素的乘积，因此属于 $[G, G]$。
+
+\textbf{第 3 步.} 我们证明 $G / [G, G]$ 是阿贝尔群。令 $G' = [G, G]$；我们要证明
+\[
+(a G')(b G') = (b G')(a G'),
+\]
+即 $a b G' = b a G'$。这等价于等式
+\[
+a^{-1} b^{-1} a b G' = G',
+\]
+而该等式由 $a^{-1} b^{-1} a b = [a^{-1}, b^{-1}]$ 是 $G'$ 的元素这一事实推出。
+
+\textbf{第 4 步.} 为了完成证明，注意到因为 $H$ 是阿贝尔群，$h$ 将每个换位子都映为 $H$ 的单位元。因此 $h$ 的核包含 $[G, G]$，从而 $h$ 诱导了所求的同态 $k$。
+\end{proof}
+
+\begin{mthm}{定理 69.4}
+如果 $G$ 是以 $a_\alpha$ 为自由生成元的自由群，那么 $G / [G, G]$ 是以 $[a_\alpha]$ 为基的自由阿贝尔群，其中 $[a_\alpha]$ 表示 $a_\alpha$ 在 $G / [G, G]$ 中的陪集。
+\end{mthm}
+
+\begin{proof}
+我们应用引理 67.7。给定阿贝尔群 $H$ 中的任意元素族 $\{y_\alpha\}$，存在同态 $h : G \to H$ 使得对每个 $\alpha$ 有 $h(a_\alpha) = y_\alpha$。因为 $H$ 是阿贝尔群，$h$ 的核包含 $[G, G]$；因此 $h$ 诱导了一个同态 $k : G / [G, G] \to H$，它将 $[a_\alpha]$ 映为 $y_\alpha$。
+\end{proof}
+
+\begin{mthm}{推论 69.5}
+如果 $G$ 是具有 $n$ 个自由生成元的自由群，那么 $G$ 的任意自由生成元系都含有 $n$ 个元素。
+\end{mthm}
+
+\begin{proof}
+自由阿贝尔群 $G / [G, G]$ 的秩为 $n$。
+\end{proof}
+
+自由群的性质在许多方面与自由阿贝尔群相似。例如，如果 $H$ 是自由阿贝尔群 $G$ 的子群，那么 $H$ 本身也是自由阿贝尔群。（$G$ 具有有限秩情形的证明纲要见 §67 习题 6；一般情形的证明是类似的。）对于自由群，类似的结果也成立，但证明要困难得多。我们将在第14章基于覆叠空间理论给出一个证明。
+
+在另一些方面，自由群又与自由阿贝尔群截然不同。给定一个秩为 $n$ 的自由阿贝尔群，其任意子群的秩至多为 $n$；但对自由群而言，类似的结论不成立。如果 $G$ 是一个具有 $n$ 个自由生成元的自由群，那么 $G$ 的某个子群的自由生成元系的基数可能大于 $n$；它甚至可能是无限的！我们稍后将探讨这种情形。
+
+\subsection*{生成元与关系}
+
+群论中的一个基本问题是：对两个给定的群，判定它们是否同构。对于自由阿贝尔群，这个问题已经解决；两个这样的群同构当且仅当它们的基具有相同的基数。类似地，两个自由群同构当且仅当它们的自由生成元系具有相同的基数。（我们已经证明了有限基数情形下的这些事实。）
+
+然而，对于任意群，答案就没有这么简单了。只有在有限生成阿贝尔群的情形下，才有清晰明确的答案。
+
+如果 $G$ 是有限生成的阿贝尔群，那么有一个基本定理指出：$G$ 是两个子群的直和，$G = H \oplus T$，其中 $H$ 是有限秩自由阿贝尔群，$T$ 是 $G$ 中所有有限阶元素构成的子群。（我们称 $T$ 为 $G$ 的\textbf{挠子群}。）$H$ 的秩由 $G$ 唯一确定，因为它等于 $G$ 模去其挠子群所得商群的秩。这个数常称为 $G$ 的\textbf{贝蒂数}（betti number）。此外，子群 $T$ 本身也是一个直和；它是有限多个阶为素数幂的有限循环群的直和。这些群的阶由 $T$（从而由 $G$）唯一确定，称为 $G$ 的\textbf{初等因子}（elementary divisors）。因此，只要指明 $G$ 的贝蒂数和初等因子，就完全确定了 $G$ 的同构类。
+
+如果 $G$ 不是阿贝尔群，情况就远没有这么令人满意了，即使 $G$ 是有限生成的也是如此。我们能给出什么信息来确定 $G$ 呢？我们所能做的最好方式如下：
+
+给定 $G$，假设我们给定了 $G$ 的一个生成元族 $\{a_\alpha\}_{\alpha \in J}$。设 $F$ 是元素 $\{a_\alpha\}$ 上的自由群。那么将这些元素映到 $G$ 中的明显映射 $h(a_\alpha) = a_\alpha$ 扩张为一个满同态 $h : F \to G$。如果 $N$ 等于 $h$ 的核，那么 $F / N \cong G$。因此，指定 $G$ 的一种方法就是给出 $G$ 的一个生成元族 $\{a_\alpha\}$，并以某种方式指定子群 $N$。$N$ 中的每个元素称为 $F$ 上的一个\textbf{关系}（relation），而 $N$ 称为\textbf{关系子群}（relations subgroup）。我们可以通过给出 $N$ 的一组生成元来指定 $N$。但由于 $N$ 在 $F$ 中是正规的，我们也可以用更小的集合来指定 $N$。具体而言，我们可以通过给出 $F$ 中的一个元素族 $\{r_\beta\}$ 来指定 $N$，使得这些元素及其共轭元生成 $N$，也就是说，$N$ 是 $F$ 中包含元素 $r_\beta$ 的最小正规子群。在这种情况下，我们称元素族 $\{r_\beta\}$ 是 $G$ 的一个\textbf{完备关系系}（complete set of relations）。
+
+$N$ 中的每个元素都属于 $F$，因此它当然可以唯一地表示为生成元 $\{a_\alpha\}$ 的幂构成的既约字。当我们谈论 $G$ 的生成元上的一个关系时，有时指的是这个既约字，而不是它所代表的 $N$ 中的元素。上下文会清楚地表明其含义。
+
+\begin{mdef}{定义}
+如果 $G$ 是一个群，$G$ 的一个\textbf{表示}（presentation）由 $G$ 的一个生成元族 $\{a_\alpha\}$ 以及 $G$ 的一个完备关系系 $\{r_\beta\}$ 组成，其中每个 $r_\beta$ 都是集合 $\{a_\alpha\}$ 上的自由群中的元素。如果族 $\{a_\alpha\}$ 是有限的，$G$ 当然就是有限生成的。如果族 $\{a_\alpha\}$ 和 $\{r_\beta\}$ 都是有限的，那么称 $G$ 是\textbf{有限表示的}（finitely presented），并称这两个族构成 $G$ 的一个\textbf{有限表示}（finite presentation）。
+\end{mdef}
+
+这种指定 $G$ 的方法远非令人满意。$G$ 的一个表示确实在同构意义下唯一地确定了 $G$；但两个完全不同的表示可能导出同构的群。此外，即使在有限表示的情形下，也不存在有效算法能从两个不同的表示判定它们所确定的群是否同构。这一结果称为群的“同构问题的不可解性”（unsolvability of the isomorphism problem）。
+
+尽管不尽人意，但这已是我们所能做到的最好程度了！
+
+\subsection*{习题}
+\begin{enumerate}
+\item 如果 $G = G_1 * G_2$，证明
+\[
+G / [G, G] \cong (G_1 / [G_1, G_1]) \oplus (G_2 / [G_2, G_2]).
+\]
+［提示：利用直和与自由积的扩张条件，定义互为逆映射的同态
+\[
+G / [G, G] \rightleftarrows (G_1 / [G_1, G_1]) \oplus (G_2 / [G_2, G_2]).\text{］}
+\]
+
+\item 将习题 1 的结果推广到任意自由积。
+
+\item 证明以下定理：
+
+\textbf{定理.} 设 $G = G_1 * G_2$，其中 $G_1$ 和 $G_2$ 分别是阶为 $m$ 和 $n$ 的循环群。那么 $m$ 和 $n$ 由 $G$ 唯一确定。
+
+\textbf{证明.}
+\begin{enumerate}
+\item[(a)] 证明 $G / [G, G]$ 的阶为 $mn$。
+\item[(b)] 确定使得 $G$ 中存在阶为 $k$ 的元素的最大整数 $k$。（见 §68 习题 2。）
+\item[(c)] 证明该定理。
+\end{enumerate}
+
+\item 证明如果 $G = G_1 \oplus G_2$，其中 $G_1$ 和 $G_2$ 分别是阶为 $m$ 和 $n$ 的循环群，那么一般而言 $m$ 和 $n$ 不由 $G$ 唯一确定。［提示：如果 $m$ 和 $n$ 互素，证明 $G$ 是阶为 $mn$ 的循环群。］
+\end{enumerate}

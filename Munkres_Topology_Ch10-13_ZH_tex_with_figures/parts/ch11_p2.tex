@@ -1,0 +1,599 @@
+\section*{§70\quad Seifert-van Kampen 定理}\addcontentsline{toc}{section}{§70\quad Seifert-van Kampen 定理}
+
+我们现在回到确定空间 $X$ 的基本群的问题，其中 $X$ 写成两个开子集 $U$ 和 $V$ 的并，且它们的交是道路连通的。我们在 §59 中证明了：如果 $x_0 \in U \cap V$，则由包含映射诱导的同态下，两个群 $\pi_1(U, x_0)$ 和 $\pi_1(V, x_0)$ 在 $\pi_1(X, x_0)$ 中的像生成后者。在本节中，我们将证明 $\pi_1(X, x_0)$ 实际上完全由这两个群、群 $\pi_1(U \cap V, x_0)$ 以及由包含映射诱导的这些群之间的各种同态所决定。这是关于基本群的一个基本结果。它将使我们能够计算许多空间的基本群，包括紧致 2-流形的基本群。
+
+\begin{mthm}{定理 70.1（Seifert-van Kampen 定理）}
+设 $X = U \cup V$，其中 $U$ 和 $V$ 在 $X$ 中开；假设 $U$、$V$ 以及 $U \cap V$ 都是道路连通的；设 $x_0 \in U \cap V$。设 $H$ 是一个群，且设
+\[
+\phi_1 : \pi_1(U, x_0) \longrightarrow H \quad \text{与} \quad \phi_2 : \pi_1(V, x_0) \longrightarrow H
+\]
+是同态。设 $i_1, i_2, j_1, j_2$ 是如下交换图中所示的、均由包含映射诱导的同态：
+\[
+\begin{array}{ccccc}
+ & & \pi_1(U, x_0) & & \\
+ & \overset{i_1}{\nearrow} & \Big\downarrow j_1 & \overset{\phi_1}{\searrow} & \\
+\pi_1(U \cap V, x_0) & \longrightarrow & \pi_1(X, x_0) & \overset{\Phi}{\dashrightarrow} & H \\
+ & \underset{i_2}{\searrow} & \Big\uparrow j_2 & \underset{\phi_2}{\nearrow} & \\
+ & & \pi_1(V, x_0) & &
+\end{array}
+\]
+如果 $\phi_1 \circ i_1 = \phi_2 \circ i_2$，则存在唯一的同态 $\Phi : \pi_1(X, x_0) \to H$，使得 $\Phi \circ j_1 = \phi_1$ 且 $\Phi \circ j_2 = \phi_2$。
+\end{mthm}
+
+这个定理说明，如果 $\phi_1$ 和 $\phi_2$ 是任意两个“在 $U \cap V$ 上相容”的同态，那么它们就诱导出一个从 $\pi_1(X, x_0)$ 到 $H$ 的同态。
+
+\begin{proof}
+唯一性是容易的。定理 59.1 告诉我们，$\pi_1(X, x_0)$ 由 $j_1$ 和 $j_2$ 的像生成。$\Phi$ 在生成元 $j_1(g_1)$ 上的值必须等于 $\phi_1(g_1)$，它在 $j_2(g_2)$ 上的值必须等于 $\phi_2(g_2)$。因此 $\Phi$ 完全由 $\phi_1$ 和 $\phi_2$ 决定。
+
+证明 $\Phi$ 的存在性则是另一回事！
+
+为方便起见，我们引入以下记号：给定 $X$ 中的一条道路 $f$，我们用 $[f]$ 表示它在 $X$ 中的道路同伦类。如果 $f$ 恰好落在 $U$ 中，则用 $[f]_U$ 表示它在 $U$ 中的道路同伦类。记号 $[f]_V$ 和 $[f]_{U \cap V}$ 类似定义。
+
+\textbf{步骤 1.} 我们首先定义一个集合映射 $\rho$，它给每一条落在 $U$ 或 $V$ 中、以 $x_0$ 为基点的闭路 $f$ 指派群 $H$ 中的一个元素。我们定义
+\begin{align*}
+\rho(f) &= \phi_1([f]_U) \quad \text{若 } f \text{ 落在 } U \text{ 中}, \\
+\rho(f) &= \phi_2([f]_V) \quad \text{若 } f \text{ 落在 } V \text{ 中}.
+\end{align*}
+那么 $\rho$ 是良定义的，因为如果 $f$ 同时落在 $U$ 和 $V$ 中，则
+\[
+\phi_1([f]_U) = \phi_1 i_1([f]_{U \cap V}) \quad \text{且} \quad \phi_2([f]_V) = \phi_2 i_2([f]_{U \cap V}),
+\]
+根据假设，这两个 $H$ 中的元素相等。集合映射 $\rho$ 满足以下条件：
+\begin{enumerate}
+\item[(1)] 如果 $[f]_U = [g]_U$，或者如果 $[f]_V = [g]_V$，那么 $\rho(f) = \rho(g)$。
+\item[(2)] 如果 $f$ 和 $g$ 都落在 $U$ 中，或者都落在 $V$ 中，那么 $\rho(f * g) = \rho(f) \cdot \rho(g)$。
+\end{enumerate}
+第一条由定义直接成立，第二条因为 $\phi_1$ 和 $\phi_2$ 是同态而成立。
+
+\textbf{步骤 2.} 现在我们将 $\rho$ 延拓为一个集合映射 $\sigma$，它给每一条落在 $U$ 或 $V$ 中的道路 $f$ 指派 $H$ 中的一个元素，使得映射 $\sigma$ 满足步骤 1 的条件 (1)，并且当 $f * g$ 有定义时满足条件 (2)。
+
+首先，对 $X$ 中的每个点 $x$，按如下方式选取一条从 $x_0$ 到 $x$ 的道路 $\alpha_x$：如果 $x = x_0$，令 $\alpha_x$ 为 $x_0$ 处的常值道路；如果 $x \in U \cap V$，令 $\alpha_x$ 为 $U \cap V$ 中的一条道路；如果 $x$ 属于 $U$ 或 $V$ 但不属于 $U \cap V$，则分别令 $\alpha_x$ 为 $U$ 或 $V$ 中的一条道路。
+
+然后，对 $U$ 或 $V$ 中的任意道路 $f$，我们通过下式分别在 $U$ 或 $V$ 中定义一条以 $x_0$ 为基点的闭路 $L(f)$：
+\[
+L(f) = \alpha_x * (f * \bar{\alpha}_y),
+\]
+其中 $x$ 是 $f$ 的起点，$y$ 是 $f$ 的终点。参见原书图 70.1。最后，我们定义
+\[
+\sigma(f) = \rho(L(f)).
+\]
+
+\mfig{70.1}{figures/fig_70_1.png}
+
+首先，我们证明 $\sigma$ 是 $\rho$ 的延拓。如果 $f$ 是落在 $U$ 或 $V$ 中以 $x_0$ 为基点的闭路，则
+\[
+L(f) = e_{x_0} * (f * e_{x_0}),
+\]
+因为 $\alpha_{x_0}$ 是 $x_0$ 处的常值道路。于是 $L(f)$ 在 $U$ 或 $V$ 中与 $f$ 道路同伦，从而由 $\rho$ 的条件 (1) 可得 $\rho(L(f)) = \rho(f)$。故 $\sigma(f) = \rho(f)$。
+
+为验证条件 (1)，设 $f$ 和 $g$ 是在 $U$ 中或在 $V$ 中道路同伦的两条道路。那么闭路 $L(f)$ 和 $L(g)$ 在 $U$ 中或在 $V$ 中也是道路同伦的，因此 $\rho$ 的条件 (1) 适用。为验证条件 (2)，设 $f$ 和 $g$ 是同在 $U$ 中或同在 $V$ 中的任意道路，使得 $f(1) = g(0)$。我们有
+\[
+L(f) * L(g) = (\alpha_x * (f * \bar{\alpha}_y)) * (\alpha_y * (g * \bar{\alpha}_z)),
+\]
+其中 $x, y, z$ 为相应的点；这条闭路在 $U$ 或 $V$ 中道路同伦于 $L(f * g)$。于是，由 $\rho$ 的条件 (1) 和 (2) 得
+\[
+\rho(L(f * g)) = \rho(L(f) * L(g)) = \rho(L(f)) \cdot \rho(L(g)).
+\]
+故 $\sigma(f * g) = \sigma(f) \cdot \sigma(g)$。
+
+\textbf{步骤 3.} 最后，我们将 $\sigma$ 延拓为一个集合映射 $\tau$，它给 $X$ 中的任意道路 $f$ 指派 $H$ 中的一个元素。它将满足以下条件：
+\begin{enumerate}
+\item[(1)] 如果 $[f] = [g]$，那么 $\tau(f) = \tau(g)$。
+\item[(2)] 如果 $f * g$ 有定义，那么 $\tau(f * g) = \tau(f) \cdot \tau(g)$。
+\end{enumerate}
+
+给定 $f$，选取 $[0, 1]$ 的一个分划 $s_0 < \cdots < s_n$，使得 $f$ 将每个子区间 $[s_{i-1}, s_i]$ 映入 $U$ 或 $V$ 中。令 $f_i$ 表示将 $[0, 1]$ 正线性地映满 $[s_{i-1}, s_i]$ 后再复合 $f$ 所得的道路。于是 $f_i$ 是 $U$ 或 $V$ 中的一条道路，且
+\[
+[f] = [f_1] * \cdots * [f_n].
+\]
+如果 $\tau$ 要成为 $\sigma$ 的延拓并满足 (1) 和 (2)，我们必须有
+\begin{equation*}
+\tau(f) = \sigma(f_1) \cdot \sigma(f_2) \cdots \sigma(f_n). \tag{$*$}
+\end{equation*}
+因此，我们就用此式作为 $\tau$ 的定义。
+
+我们证明这一定义不依赖于分划的选取。只需证明如果在分划中再添入单个分点 $p$，$\tau(f)$ 的值保持不变。设 $i$ 是满足 $s_{i-1} < p < s_i$ 的下标。如果我们用这一新分划来计算 $\tau(f)$，公式 ($*$) 中唯一的变化是因子 $\sigma(f_i)$ 消失，并被乘积 $\sigma(f'_i) \cdot \sigma(f''_i)$ 所取代，其中 $f'_i$ 和 $f''_i$ 分别等于从 $[0, 1]$ 到 $[s_{i-1}, p]$ 以及到 $[p, s_i]$ 的正线性映射后再复合 $f$。但 $f_i$ 在 $U$ 或 $V$ 中与 $f'_i * f''_i$ 道路同伦，因此由 $\sigma$ 的条件 (1) 和 (2) 可得 $\sigma(f_i) = \sigma(f'_i) \cdot \sigma(f''_i)$。于是 $\tau$ 是良定义的。
+
+由此立得 $\tau$ 是 $\sigma$ 的延拓。因为如果 $f$ 已经落在 $U$ 或 $V$ 中，我们可以取 $[0, 1]$ 的平凡分划来定义 $\tau(f)$；根据定义就有 $\tau(f) = \sigma(f)$。
+
+\textbf{步骤 4.} 我们证明集合映射 $\tau$ 满足条件 (1)。证明的这一部分需要一些细致处理。
+
+我们首先在一个特殊情形下验证该条件。设 $f$ 和 $g$ 是 $X$ 中从 $x$ 到 $y$ 的道路，设 $F$ 是它们之间的一个道路同伦。让我们加上附加假设：存在 $[0, 1]$ 的一个分划 $s_0, \dots, s_n$，使得 $F$ 将每个矩形 $R_i = [s_{i-1}, s_i] \times I$ 映入 $U$ 或 $V$ 中。我们证明在这种情形下有 $\tau(f) = \tau(g)$。
+
+给定 $i$，考虑将 $[0, 1]$ 正线性地映满 $[s_{i-1}, s_i]$ 后再分别复合 $f$ 或 $g$ 所得的道路，将这两条道路分别记作 $f_i$ 和 $g_i$。$F$ 在矩形 $R_i$ 上的限制给出了 $f_i$ 与 $g_i$ 之间在 $U$ 或 $V$ 中进行的一个同伦，但它不是道路同伦，因为道路的端点在同伦过程中可能移动。让我们考虑这些端点在同伦过程中所描绘的道路。定义 $\beta_i$ 为道路 $\beta_i(t) = F(s_i, t)$。则 $\beta_i$ 是 $X$ 中从 $f(s_i)$ 到 $g(s_i)$ 的道路。道路 $\beta_0$ 和 $\beta_n$ 分别是 $x$ 和 $y$ 处的常值道路。参见原书图 70.2。我们证明对每个 $i$，
+\[
+f_i * \beta_i \simeq_p \beta_{i-1} * g_i,
+\]
+且该道路同伦在 $U$ 或 $V$ 中进行。
+
+\mfig{70.2}{figures/fig_70_2.png}
+
+在矩形 $R_i$ 中，取沿 $R_i$ 的底边和右边、从 $s_{i-1} \times 0$ 到 $s_i \times 0$ 再到 $s_i \times 1$ 的折线道路；若将该道路与映射 $F$ 复合，便得到道路 $f_i * \beta_i$。类似地，如果取沿 $R_i$ 的左边和顶边的折线道路并与 $F$ 复合，便得到道路 $\beta_{i-1} * g_i$。因为 $R_i$ 是凸的，在 $R_i$ 中存在这两条折线道路之间的一个道路同伦；将其与 $F$ 复合，便得到 $f_i * \beta_i$ 与 $\beta_{i-1} * g_i$ 之间在 $U$ 或 $V$ 中进行的道路同伦，此即所求。
+
+由 $\sigma$ 的条件 (1) 和 (2) 推出
+\[
+\sigma(f_i) \cdot \sigma(\beta_i) = \sigma(\beta_{i-1}) \cdot \sigma(g_i),
+\]
+从而
+\begin{equation*}
+\sigma(f_i) = \sigma(\beta_{i-1}) \cdot \sigma(g_i) \cdot \sigma(\beta_i)^{-1}. \tag{$**$}
+\end{equation*}
+同样，由于 $\beta_0$ 和 $\beta_n$ 是常值道路，有 $\sigma(\beta_0) = \sigma(\beta_n) = 1$。（因为 $\beta_0 * \beta_0 = \beta_0$ 蕴涵 $\sigma(\beta_0) \cdot \sigma(\beta_0) = \sigma(\beta_0)$。）
+
+我们现在计算如下：
+\[
+\tau(f) = \sigma(f_1) \cdot \sigma(f_2) \cdots \sigma(f_n).
+\]
+将 ($**$) 代入此式并化简，得到等式
+\[
+\tau(f) = \sigma(g_1) \cdot \sigma(g_2) \cdots \sigma(g_n) = \tau(g).
+\]
+这样，我们就在特殊情形下证明了条件 (1)。
+
+现在我们在一般情形下证明条件 (1)。给定 $f$ 和 $g$ 以及它们之间的道路同伦 $F$，选取 $[0, 1]$ 的分划 $s_0, \dots, s_n$ 和 $t_0, \dots, t_m$，使得 $F$ 将每个子矩形 $[s_{i-1}, s_i] \times [t_{j-1}, t_j]$ 映入 $U$ 或 $V$ 中。令 $f_j$ 为道路 $f_j(s) = F(s, t_j)$；于是 $f_0 = f$ 且 $f_m = g$。每一对道路 $f_{j-1}$ 和 $f_j$ 都满足上述特殊情形的要求，从而对每个 $j$ 有 $\tau(f_{j-1}) = \tau(f_j)$。由此推出 $\tau(f) = \tau(g)$，此即所求。
+
+\textbf{步骤 5.} 现在我们证明集合映射 $\tau$ 满足条件 (2)。给定 $X$ 中的道路 $f * g$，选取 $[0, 1]$ 的一个包含 $1/2$ 作为分点的分划 $s_0 < \cdots < s_n$，使得 $f * g$ 将每个子区间映入 $U$ 或 $V$ 中。设 $k$ 是满足 $s_k = 1/2$ 的下标。
+
+对 $i = 1, \dots, k$，从 $[0, 1]$ 到 $[s_{i-1}, s_i]$ 的正线性映射复合 $f * g$，与从 $[0, 1]$ 到 $[2s_{i-1}, 2s_i]$ 的正线性映射复合 $f$ 相同；将此映射记为 $f_i$。类似地，对 $i = k+1, \dots, n$，从 $[0, 1]$ 到 $[s_{i-1}, s_i]$ 的正线性映射复合 $f * g$，与从 $[0, 1]$ 到 $[2s_{i-1} - 1, 2s_i - 1]$ 的正线性映射复合 $g$ 相同；将此映射记为 $g_{i-k}$。对道路 $f * g$ 的定义域使用分划 $s_0, \dots, s_n$，我们有
+\[
+\tau(f * g) = \sigma(f_1) \cdots \sigma(f_k) \cdot \sigma(g_1) \cdots \sigma(g_{n-k}).
+\]
+对道路 $f$ 使用分划 $2s_0, \dots, 2s_k$，我们有
+\[
+\tau(f) = \sigma(f_1) \cdots \sigma(f_k).
+\]
+对道路 $g$ 使用分划 $2s_k - 1, \dots, 2s_n - 1$，我们有
+\[
+\tau(g) = \sigma(g_1) \cdots \sigma(g_{n-k}).
+\]
+因此 (2) 平凡成立。
+
+\textbf{步骤 6.} 定理由此得证。对 $X$ 中每条以 $x_0$ 为基点的闭路 $f$，定义
+\[
+\Phi([f]) = \tau(f).
+\]
+条件 (1) 和 (2) 表明 $\Phi$ 是一个良定义的同态。
+
+让我们验证 $\Phi \circ j_1 = \phi_1$。如果 $f$ 是 $U$ 中的一条闭路，那么
+\[
+\Phi(j_1([f]_U)) = \Phi([f]) = \tau(f) = \rho(f) = \phi_1([f]_U),
+\]
+此即所求。$\Phi \circ j_2 = \phi_2$ 的证明类似。
+\end{proof}
+
+上述定理是 Seifert-van Kampen 定理的现代形式。我们现在转向经典形式，它涉及两个群的自由积。回忆一下，如果 $G$ 是外自由积 $G = G_1 * G_2$，为记号简便，我们常常将 $G_1$ 和 $G_2$ 视为 $G$ 的子群。
+
+\begin{mthm}{定理 70.2（Seifert-van Kampen 定理，经典形式）}
+假设上述定理的条件成立。设
+\[
+j : \pi_1(U, x_0) * \pi_1(V, x_0) \longrightarrow \pi_1(X, x_0)
+\]
+是自由积上延拓由包含映射诱导的同态 $j_1$ 和 $j_2$ 的同态。则 $j$ 是满射，且其核是自由积中包含所有由形如
+\[
+(i_1(g)^{-1}, i_2(g)) \qquad (g \in \pi_1(U \cap V, x_0))
+\]
+的字所表示的元素的最小正规子群 $N$。
+\end{mthm}
+
+换言之，$j$ 的核由自由积中所有形如 $i_1(g)^{-1} i_2(g)$ 的元素及其共轭元生成。
+
+\begin{proof}
+$\pi_1(X, x_0)$ 由 $j_1$ 和 $j_2$ 的像生成这一事实蕴涵 $j$ 是满射。
+
+我们证明 $N \subset \ker j$。由于 $\ker j$ 是正规子群，只需证明对每个 $g \in \pi_1(U \cap V, x_0)$，元素 $i_1(g)^{-1} i_2(g)$ 属于 $\ker j$。设 $i : U \cap V \to X$ 是包含映射，则
+\[
+j i_1(g) = j_1 i_1(g) = i_*(g) = j_2 i_2(g) = j i_2(g).
+\]
+因此 $i_1(g)^{-1} i_2(g)$ 属于 $j$ 的核。
+
+由此可知，$j$ 诱导出一个满同态
+\[
+k : \pi_1(U, x_0) * \pi_1(V, x_0) / N \longrightarrow \pi_1(X, x_0).
+\]
+我们通过证明 $k$ 是单射来证明 $N$ 等于 $\ker j$。只需证明 $k$ 有一个左逆。
+
+用 $H$ 表示群 $\pi_1(U, x_0) * \pi_1(V, x_0) / N$。令 $\phi_1 : \pi_1(U, x_0) \to H$ 等于 $\pi_1(U, x_0)$ 到自由积的包含映射复合自由积到其关于 $N$ 的商群的投射。类似地定义 $\phi_2 : \pi_1(V, x_0) \to H$。考虑如下交换图：
+\[
+\begin{array}{ccccc}
+ & & \pi_1(U, x_0) & & \\
+ & \overset{i_1}{\nearrow} & \Big\downarrow j_1 & \overset{\phi_1}{\searrow} & \\
+\pi_1(U \cap V, x_0) & \xrightarrow{\;i_*\;} & \pi_1(X, x_0) & \begin{array}{c} \overset{k}{\longleftarrow} \\[-4pt] \underset{\Phi}{\dashrightarrow} \end{array} & H \\
+ & \underset{i_2}{\searrow} & \Big\uparrow j_2 & \underset{\phi_2}{\nearrow} & \\
+ & & \pi_1(V, x_0) & &
+\end{array}
+\]
+容易看出 $\phi_1 \circ i_1 = \phi_2 \circ i_2$。因为若 $g \in \pi_1(U \cap V, x_0)$，则 $\phi_1(i_1(g))$ 是 $H$ 中的陪集 $i_1(g)N$，而 $\phi_2(i_2(g))$ 是陪集 $i_2(g)N$。由于 $i_1(g)^{-1} i_2(g) \in N$，这两个陪集相等。
+
+由定理 70.1 推出，存在一个同态 $\Phi : \pi_1(X, x_0) \to H$，使得 $\Phi \circ j_1 = \phi_1$ 且 $\Phi \circ j_2 = \phi_2$。我们证明 $\Phi$ 是 $k$ 的左逆。只需证明 $\Phi \circ k$ 在 $H$ 的任意生成元上均为恒等映射，即在任意形如 $gN$ 的陪集上均为恒等映射，其中 $g$ 属于 $\pi_1(U, x_0)$ 或 $\pi_1(V, x_0)$。但若 $g \in \pi_1(U, x_0)$，我们有
+\[
+k(gN) = j(g) = j_1(g),
+\]
+从而
+\[
+\Phi(k(gN)) = \Phi(j_1(g)) = \phi_1(g) = gN,
+\]
+此即所求。当 $g \in \pi_1(V, x_0)$ 时，有类似的论证。
+\end{proof}
+
+\begin{mthm}{推论 70.3}
+假设 Seifert-van Kampen 定理的条件成立。如果 $U \cap V$ 是单连通的，那么存在同构
+\[
+k : \pi_1(U, x_0) * \pi_1(V, x_0) \longrightarrow \pi_1(X, x_0).
+\]
+\end{mthm}
+
+\begin{mthm}{推论 70.4}
+假设 Seifert-van Kampen 定理的条件成立。如果 $V$ 是单连通的，那么存在同构
+\[
+k : \pi_1(U, x_0) / N \longrightarrow \pi_1(X, x_0),
+\]
+其中 $N$ 是 $\pi_1(U, x_0)$ 中包含同态
+\[
+i_1 : \pi_1(U \cap V, x_0) \longrightarrow \pi_1(U, x_0)
+\]
+的像的最小正规子群。
+\end{mthm}
+
+\begin{mdef}{例 1}
+设 $X$ 是一个 $\theta$-空间。则 $X$ 是一个 Hausdorff 空间，它是三条弧 $A, B, C$ 的并，其中任意两条弧恰好相交于它们的端点 $p$ 和 $q$。我们之前证明过 $X$ 的基本群不是交换群。这里我们证明这个群实际上是两个生成元上的自由群。
+
+设 $a$ 是 $A$ 的一个内点，设 $b$ 是 $B$ 的一个内点。将 $X$ 写成开集 $U = X - a$ 与 $V = X - b$ 的并。参见原书图 70.3。空间 $U \cap V = X - a - b$ 是单连通的，因为它是可缩的。此外，$U$ 和 $V$ 都具有无限循环的基本群，因为 $U$ 具有 $B \cup C$ 的伦型，而 $V$ 具有 $A \cup C$ 的伦型。因此，$X$ 的基本群是两个无限循环群的自由积，也就是说，它是两个生成元上的自由群。
+\end{mdef}
+
+\mfig{70.3}{figures/fig_70_3.png}
+
+\subsection*{习题}
+
+在以下习题中，均假设 Seifert-van Kampen 定理的条件成立。
+
+\begin{enumerate}
+\item 设由包含映射 $i : U \cap V \to X$ 诱导的同态 $i_*$ 是平凡的。
+  \begin{enumerate}
+  \item[(a)] 证明 $j_1$ 和 $j_2$ 诱导出一个满同态
+  \[
+  h : (\pi_1(U, x_0) / N_1) * (\pi_1(V, x_0) / N_2) \longrightarrow \pi_1(X, x_0),
+  \]
+  其中 $N_1$ 是 $\pi_1(U, x_0)$ 中包含 $\operatorname{image} i_1$ 的最小正规子群，$N_2$ 是 $\pi_1(V, x_0)$ 中包含 $\operatorname{image} i_2$ 的最小正规子群。
+  \item[(b)] 证明 $h$ 是一个同构。[提示：利用定理 70.1 为 $h$ 定义一个左逆。]
+  \end{enumerate}
+
+\item 设 $i_2$ 是满射。
+  \begin{enumerate}
+  \item[(a)] 证明 $j_1$ 诱导出一个满同态
+  \[
+  h : \pi_1(U, x_0) / M \longrightarrow \pi_1(X, x_0),
+  \]
+  其中 $M$ 是 $\pi_1(U, x_0)$ 中包含 $i_1(\ker i_2)$ 的最小正规子群。[提示：证明 $j_1$ 是满射。]
+  \item[(b)] 证明 $h$ 是一个同构。[提示：令 $H = \pi_1(U, x_0) / M$。令 $\phi_1 : \pi_1(U, x_0) \to H$ 为投射映射。利用 $\pi_1(U \cap V, x_0) / \ker i_2$ 与 $\pi_1(V, x_0)$ 同构这一事实，定义一个同态 $\phi_2 : \pi_1(V, x_0) \to H$。再利用定理 70.1 为 $h$ 定义一个左逆。]
+  \end{enumerate}
+
+\item
+  \begin{enumerate}
+  \item[(a)] 证明如果 $G_1$ 和 $G_2$ 都有有限表现，那么 $G_1 * G_2$ 也有有限表现。
+  \item[(b)] 证明如果 $\pi_1(U \cap V, x_0)$ 是有限生成的，且 $\pi_1(U, x_0)$ 和 $\pi_1(V, x_0)$ 都有有限表现，那么 $\pi_1(X, x_0)$ 有有限表现。[提示：如果 $N'$ 是 $\pi_1(U, x_0) * \pi_1(V, x_0)$ 的一个正规子群，且包含元素 $i_1(g_i)^{-1} i_2(g_i)$（其中 $g_i$ 遍历 $\pi_1(U \cap V, x_0)$ 的一组生成元），则对任意 $g$，$N'$ 都包含 $i_1(g)^{-1} i_2(g)$。]
+  \end{enumerate}
+\end{enumerate}
+
+
+\section*{§71\quad 圆周的楔和的基本群}\addcontentsline{toc}{section}{§71\quad 圆周的楔和的基本群}
+
+在本节中，我们定义什么是圆周的楔和，并计算它的基本群。
+
+\begin{mdef}{定义}
+设 $X$ 是一个 Hausdorff 空间，它是子空间 $S_1, \dots, S_n$ 的并，每个 $S_i$ 都同胚于单位圆周 $S^1$。假设存在 $X$ 的一个点 $p$，使得每当 $i \neq j$ 时有 $S_i \cap S_j = \{p\}$。则称 $X$ 为圆周 $S_1, \dots, S_n$ 的\textbf{楔和}（wedge）。
+\end{mdef}
+
+注意，每个空间 $S_i$ 因为是紧致的，所以在 $X$ 中是闭的。还应注意，$X$ 可以嵌入平面中；如果 $C_i$ 表示 $\mathbb{R}^2$ 中以 $(i, 0)$ 为圆心、半径为 $i$ 的圆周，那么 $X$ 同胚于 $C_1 \cup \cdots \cup C_n$。
+
+\begin{mthm}{定理 71.1}
+设 $X$ 是圆周 $S_1, \dots, S_n$ 的楔和；设 $p$ 是这些圆周的公共点。则 $\pi_1(X, p)$ 是一个自由群。如果 $f_i$ 是 $S_i$ 中表示 $\pi_1(S_i, p)$ 的一个生成元的闭路，那么闭路 $f_1, \dots, f_n$ 表示 $\pi_1(X, p)$ 的一组自由生成元。
+\end{mthm}
+
+\begin{proof}
+当 $n = 1$ 时结论显然。我们对 $n$ 进行归纳。证明类似于上一节例 1 中给出的证明。
+
+设 $X$ 是圆周 $S_1, \dots, S_n$ 的楔和，$p$ 是这些圆周的公共点。对每个 $i$，选取 $S_i$ 中不同于 $p$ 的一点 $q_i$。令 $W_i = S_i - q_i$，并令
+\[
+U = S_1 \cup W_2 \cup \cdots \cup W_n \quad \text{与} \quad V = W_1 \cup S_2 \cup \cdots \cup S_n.
+\]
+于是 $U \cap V = W_1 \cup \cdots \cup W_n$。参见原书图 71.1。空间 $U$、$V$ 和 $U \cap V$ 中的每一个都是道路连通的，因为它们都是具有公共点的道路连通空间的并。
+
+\mfig{71.1}{figures/fig_71_1.png}
+
+空间 $W_i$ 同胚于一个开区间，因此它以点 $p$ 为形变收缩核；设 $F_i : W_i \times I \to W_i$ 为该形变收缩。这些映射 $F_i$ 拼合在一起定义了一个映射 $F : (U \cap V) \times I \to U \cap V$，它是 $U \cap V$ 到 $p$ 的形变收缩。（为了证明 $F$ 连续，我们注意到因为 $S_i$ 是 $X$ 的闭子空间，空间 $W_i = S_i - q_i$ 是 $U \cap V$ 的闭子空间，从而 $W_i \times I$ 是 $(U \cap V) \times I$ 的闭子空间。于是粘贴引理适用。）由此可知 $U \cap V$ 是单连通的，从而 $\pi_1(X, p)$ 是群 $\pi_1(U, p)$ 和 $\pi_1(V, p)$ 关于由包含映射诱导的单同态的自由积。
+
+类似的论证表明，$S_1$ 是 $U$ 的形变收缩核，而 $S_2 \cup \cdots \cup S_n$ 是 $V$ 的形变收缩核。由此推出 $\pi_1(U, p)$ 是无限循环群，且闭路 $f_1$ 表示一个生成元。同时由归纳假设推出，$\pi_1(V, p)$ 是一个自由群，且闭路 $f_2, \dots, f_n$ 表示一组自由生成元。我们的定理现在由定理 69.2 得证。
+\end{proof}
+
+我们将这一结果推广到由无穷多个具有一个公共点的圆周并成的空间 $X$。在这里，我们必须小心处理 $X$ 的拓扑。
+
+\begin{mdef}{定义}
+设 $X$ 是一个空间，它是子空间 $X_\alpha$（$\alpha \in J$）的并。称 $X$ 的拓扑与子空间族 $X_\alpha$ \textbf{相容}（coherent），如果当 $X$ 的子集 $C$ 对每个 $\alpha$ 满足 $C \cap X_\alpha$ 在 $X_\alpha$ 中闭时，$C$ 就在 $X$ 中闭。一个等价的条件是：如果一个集合与每个 $X_\alpha$ 的交在 $X_\alpha$ 中开，那么该集合在 $X$ 中开。
+\end{mdef}
+
+如果 $X$ 是有限个闭子空间 $X_1, \dots, X_n$ 的并，那么 $X$ 的拓扑自动与这些子空间相容，因为如果 $C \cap X_i$ 在 $X_i$ 中闭，它就在 $X$ 中闭，而 $C$ 是有限个集合 $C \cap X_i$ 的并。
+
+\begin{mdef}{定义}
+设 $X$ 是一个空间，它是子空间 $S_\alpha$（$\alpha \in J$）的并，其中每个 $S_\alpha$ 都同胚于单位圆周。假设存在 $X$ 的一个点 $p$，使得每当 $\alpha \neq \beta$ 时有 $S_\alpha \cap S_\beta = \{p\}$。如果 $X$ 的拓扑与子空间族 $S_\alpha$ 相容，则称 $X$ 为圆周族 $S_\alpha$ 的\textbf{楔和}。
+\end{mdef}
+
+在有限情形下，定义中使用的是 Hausdorff 条件而不是相容性条件；在那种情形下相容性条件可以推出来。在无穷情形下，这不再成立，因此我们将相容性条件作为定义的一部分。我们本可以把 Hausdorff 条件也包含进去，但这不再必要，因为它可以由相容性条件推出来：
+
+\begin{mthm}{引理 71.2}
+设 $X$ 是圆周族 $S_\alpha$（$\alpha \in J$）的楔和。则 $X$ 是正规的。此外，$X$ 的任何紧致子空间都包含在有限个圆周 $S_\alpha$ 的并中。
+\end{mthm}
+
+\begin{proof}
+显然单点集在 $X$ 中是闭的。设 $A$ 和 $B$ 是 $X$ 中不相交的闭子集；不妨设 $B$ 不包含 $p$。选取 $S_\alpha$ 中不相交的子集 $U_\alpha$ 和 $V_\alpha$，它们在 $S_\alpha$ 中开，且分别包含 $\{p\} \cup (A \cap S_\alpha)$ 和 $B \cap S_\alpha$。令 $U = \bigcup U_\alpha$ 且 $V = \bigcup V_\alpha$；则 $U$ 和 $V$ 不相交。因为所有集合 $U_\alpha$ 都包含 $p$，所以 $U \cap S_\alpha = U_\alpha$；因为没有一个集合 $V_\alpha$ 包含 $p$，所以 $V \cap S_\alpha = V_\alpha$。故 $U$ 和 $V$ 在 $X$ 中开，此即所求。因此 $X$ 是正规的。
+
+现在设 $C$ 是 $X$ 的一个紧致子空间。对每个可能的 $\alpha$，选取 $C \cap (S_\alpha - p)$ 中的一点 $x_\alpha$。集合 $D = \{x_\alpha\}$ 在 $X$ 中是闭的，因为它与每个空间 $S_\alpha$ 的交或是单点集或是空集。出于同样的原因，$D$ 的每个子集在 $X$ 中都是闭的。于是 $D$ 是 $X$ 中包含于 $C$ 的一个闭离散子空间；由于 $C$ 是极限点紧的，$D$ 必须是有限的。
+\end{proof}
+
+\begin{mthm}{定理 71.3}
+设 $X$ 是圆周族 $S_\alpha$（$\alpha \in J$）的楔和；设 $p$ 是这些圆周的公共点。则 $\pi_1(X, p)$ 是一个自由群。如果 $f_\alpha$ 是 $S_\alpha$ 中表示 $\pi_1(S_\alpha, p)$ 的一个生成元的闭路，那么闭路族 $\{f_\alpha\}$ 表示 $\pi_1(X, p)$ 的一组自由生成元。
+\end{mthm}
+
+\begin{proof}
+设 $i_\alpha : \pi_1(S_\alpha, p) \to \pi_1(X, p)$ 是由包含映射诱导的同态；设 $G_\alpha$ 是 $i_\alpha$ 的像。
+
+注意，如果 $f$ 是 $X$ 中任意一条以 $p$ 为基点的闭路，则 $f$ 的像集是紧致的，因此 $f$ 落在某有限个子空间 $S_\alpha$ 的并中。此外，如果 $f$ 和 $g$ 是在 $X$ 中道路同伦的两条闭路，那么它们实际上在某有限个子空间 $S_\alpha$ 的并中道路同伦。
+
+由此可知，群族 $\{G_\alpha\}$ 生成 $\pi_1(X, p)$。因为若 $f$ 是 $X$ 中的一条闭路，则对某有限指标集，$f$ 落在 $S_{\alpha_1} \cup \cdots \cup S_{\alpha_n}$ 中；于是定理 71.1 蕴涵 $[f]$ 是群 $G_{\alpha_1}, \dots, G_{\alpha_n}$ 中元素的乘积。类似地，由此可知 $i_\beta$ 是一个单同态。因为若 $f$ 是 $S_\beta$ 中的一条闭路，它在 $X$ 中道路同伦于常值闭路，那么 $f$ 在某有限个空间 $S_\alpha$ 的并中道路同伦于常值闭路，从而定理 71.1 蕴涵 $f$ 在 $S_\beta$ 中道路同伦于常值闭路。
+
+最后，假设存在群族 $G_\alpha$ 中元素构成的一个非空既约字
+\[
+w = (g_{\alpha_1}, \dots, g_{\alpha_n})
+\]
+表示 $\pi_1(X, p)$ 的单位元。设 $f$ 是 $X$ 中一条其道路同伦类由 $w$ 表示的闭路。于是 $f$ 在 $X$ 中道路同伦于常值闭路，从而它在某有限个子空间 $S_\alpha$ 的并中道路同伦于常值闭路。这与定理 71.1 矛盾。
+\end{proof}
+
+上述定理依赖于 $X$ 的拓扑与子空间族 $S_\alpha$ 相容这一事实。考虑下面的例子：
+
+\begin{mdef}{例 1}
+设 $C_n$ 是 $\mathbb{R}^2$ 中以点 $(1/n, 0)$ 为圆心、半径为 $1/n$ 的圆周。设 $X$ 是 $\mathbb{R}^2$ 中由这些圆周的并构成的子空间；于是 $X$ 是可数无穷多个圆周的并，其中每两个圆周都相交于原点 $p$。然而，$X$ 并不是圆周族 $C_n$ 的楔和；为方便起见，我们称 $X$ 为\textbf{无穷耳环}（infinite earring）。
+
+可以直接验证 $X$ 不具有与子空间族 $C_n$ 相容的拓扑：正 $x$-轴与 $X$ 的交恰好包含每个圆周 $C_n$ 中的一个点，但它在 $X$ 中不是闭的。另一种做法是，对每个 $n$，设 $f_n$ 是 $C_n$ 中表示 $\pi_1(C_n, p)$ 的一个生成元的闭路；我们证明 $\pi_1(X, p)$ 不是以 $\{[f_n]\}$ 为一组自由生成元的自由群。事实上，我们证明元素 $[f_i]$ 甚至不能生成群 $\pi_1(X, p)$。
+
+考虑按如下方式定义的 $X$ 中的闭路 $g$：对每个 $n$，在区间 $[1/(n+1), 1/n]$ 上定义 $g$ 为从该区间到 $[0, 1]$ 的正线性映射后再复合 $f_n$。这就确定了 $g$ 在 $(0, 1]$ 上的值；再定义 $g(0) = p$。因为 $X$ 具有从 $\mathbb{R}^2$ 导出的子空间拓扑，容易看出 $g$ 是连续的。参见原书图 71.2。我们证明，对给定的 $n$，元素 $[g]$ 不属于 $\pi_1(X, p)$ 中由 $[f_1], \dots, [f_n]$ 生成的子群 $G_n$。
+
+选取 $N > n$，并考虑映射 $h : X \to C_N$，其定义为：当 $x \in C_N$ 时 $h(x) = x$，否则 $h(x) = p$。则 $h$ 是连续的，且诱导同态 $h_* : \pi_1(X, p) \to \pi_1(C_N, p)$ 将 $G_n$ 中的每个元素映为单位元。另一方面，$h \circ g$ 是 $C_N$ 中的闭路，它在 $[1/(N+1), 1/N]$ 之外为常值，而在此区间上等于从该区间到 $[0, 1]$ 的正线性映射再复合 $f_N$。因此，$h_*([g]) = [f_N]$，它生成 $\pi_1(C_N, p)$！从而 $[g] \notin G_n$。
+\end{mdef}
+
+\mfig{71.2}{figures/fig_71_2.png}
+
+在前面的定理中，我们计算了作为无穷多个圆周的楔和的空间的基本群。为供后文使用，我们现在证明这样的空间确实存在！（我们将在第 14 章用到这一结果。）
+
+\begin{mthm}{*引理 71.4}
+给定一个指标集 $J$，存在一个空间 $X$，它是圆周族 $S_\alpha$（$\alpha \in J$）的楔和。
+\end{mthm}
+
+\begin{proof}
+赋予集合 $J$ 离散拓扑，令 $E$ 为积空间 $S^1 \times J$。选取一点 $b_0 \in S^1$，令 $X$ 为将 $E$ 中的闭集 $P = b_0 \times J$ 缩并为一点 $p$ 所得到的商空间。设 $\pi : E \to X$ 为商映射；令 $S_\alpha = \pi(S^1 \times \alpha)$。我们证明每个 $S_\alpha$ 都同胚于 $S^1$，且 $X$ 是圆周族 $S_\alpha$ 的楔和。
+
+注意，如果 $C$ 在 $S^1 \times \alpha$ 中是闭的，那么 $\pi(C)$ 在 $X$ 中是闭的。因为当点 $b_0 \times \alpha$ 不属于 $C$ 时有 $\pi^{-1}\pi(C) = C$，否则有 $\pi^{-1}\pi(C) = C \cup P$。无论哪种情形，$\pi^{-1}\pi(C)$ 都在 $S^1 \times J$ 中是闭的，因此 $\pi(C)$ 在 $X$ 中是闭的。
+
+由此推出，$S_\alpha$ 本身在 $X$ 中是闭的（因为 $S^1 \times \alpha$ 在 $S^1 \times J$ 中是闭的），且 $\pi$ 将 $S^1 \times \alpha$ 同胚地映到 $S_\alpha$ 上。将此同胚记为 $\pi_\alpha$。
+
+为证明 $X$ 的拓扑与子空间族 $S_\alpha$ 相容，设 $D \subset X$，并假设对每个 $\alpha$，$D \cap S_\alpha$ 在 $S_\alpha$ 中闭。我们有
+\[
+\pi^{-1}(D) \cap (S^1 \times \alpha) = \pi_\alpha^{-1}(D \cap S_\alpha);
+\]
+由于 $\pi_\alpha$ 连续，后者在 $S^1 \times \alpha$ 中是闭的。于是 $\pi^{-1}(D)$ 在 $S^1 \times J$ 中是闭的，从而根据商拓扑的定义，$D$ 在 $X$ 中是闭的。
+\end{proof}
+
+\subsection*{习题}
+
+\begin{enumerate}
+\item 设 $X$ 是一个空间，它是子空间 $S_1, \dots, S_n$ 的并，每个 $S_i$ 都同胚于单位圆周。假设存在 $X$ 的一点 $p$，使得对 $i \neq j$ 有 $S_i \cap S_j = \{p\}$。
+  \begin{enumerate}
+  \item[(a)] 证明 $X$ 是 Hausdorff 空间当且仅当每个空间 $S_i$ 在 $X$ 中都是闭的。
+  \item[(b)] 证明 $X$ 是 Hausdorff 空间当且仅当 $X$ 的拓扑与子空间族 $S_i$ 相容。
+  \item[(c)] 举例说明 $X$ 未必是 Hausdorff 空间。[提示：参见 §36 的习题 5。]
+  \end{enumerate}
+
+\item 设 $X$ 是闭子空间 $X_1, \dots, X_n$ 的并；假设存在 $X$ 的一点 $p$，使得对 $i \neq j$ 有 $X_i \cap X_j = \{p\}$。这时我们称 $X$ 为空间 $X_1, \dots, X_n$ 的\textbf{楔和}，并记作 $X = X_1 \vee \cdots \vee X_n$。证明：如果对每个 $i$，点 $p$ 都是 $X_i$ 中某个开集 $W_i$ 的形变收缩核，那么 $\pi_1(X, p)$ 是群 $\pi_1(X_i, p)$ 关于由包含映射诱导的单同态的外自由积。
+
+\item 如果 $X$ 同胚于 $S^1$ 而 $Y$ 同胚于 $S^2$，关于 $X \vee Y$ 的基本群你能说些什么？
+
+\item 证明如果 $X$ 是无穷多个圆周的楔和，那么 $X$ 不满足第一可数性公理。
+
+\item 设 $S_n$ 是 $\mathbb{R}^2$ 中以点 $(n, 0)$ 为圆心、半径为 $n$ 的圆周。设 $Y$ 是 $\mathbb{R}^2$ 中由这些圆周的并构成的子空间；设 $p$ 是它们的公共点。
+  \begin{enumerate}
+  \item[(a)] 证明 $Y$ 既不同胚于可数无穷多个圆周的楔和 $X$，也不同胚于例 1 中的圆周束（即无穷耳环）。
+  \item[(b)] 然而，证明 $\pi_1(Y, p)$ 是一个自由群，以 $\{[f_n]\}$ 为一组自由生成元，其中 $f_n$ 是表示 $\pi_1(S_n, p)$ 的一个生成元的闭路。
+  \end{enumerate}
+\end{enumerate}
+
+
+\section*{§72\quad 粘附一个二维胞腔}\addcontentsline{toc}{section}{§72\quad 粘附一个二维胞腔}
+
+我们已经用两种方法计算了环面 $T = S^1 \times S^1$ 的基本群。一种方法涉及考虑标准覆叠映射 $p \times p : \mathbb{R} \times \mathbb{R} \to S^1 \times S^1$ 并利用提升对应。另一种方法涉及关于积空间的基本群的一个基本定理。现在我们将用再一种方法来计算环面的基本群。
+
+如果将覆叠映射 $p \times p$ 限制到单位正方形上，就得到一个商映射 $\pi : I^2 \to T$。它将 $\operatorname{Bd} I^2$ 映满子空间 $A = (S^1 \times b_0) \cup (b_0 \times S^1)$（它是两个圆周的楔和），并将 $I^2$ 的其余部分双射地映到 $T - A$ 上。因此，可以把 $T$ 看作是将正方形 $I^2$ 的边粘贴到空间 $A$ 上而得到的空间。
+
+通过把平面上多边形区域的边粘贴到另一个空间上来构造空间的过程非常有用。我们在这里展示如何计算这样一个空间的基本群。其应用将非常广泛且富有成果。
+
+\begin{mthm}{定理 72.1}
+设 $X$ 是一个 Hausdorff 空间；设 $A$ 是 $X$ 的一个闭的道路连通子空间。假设存在连续映射 $h : B^2 \to X$，它将 $\operatorname{Int} B^2$ 双射地映到 $X - A$ 上，并将 $S^1 = \operatorname{Bd} B^2$ 映入 $A$ 中。设 $p \in S^1$ 且设 $a = h(p)$；设 $k : (S^1, p) \to (A, a)$ 是通过限制 $h$ 得到的映射。则由包含映射诱导的同态
+\[
+i_* : \pi_1(A, a) \longrightarrow \pi_1(X, a)
+\]
+是满射，且其核是 $\pi_1(A, a)$ 中包含 $k_* : \pi_1(S^1, p) \to \pi_1(A, a)$ 的像的最小正规子群。
+\end{mthm}
+
+我们有时说，$X$ 的基本群是通过从 $A$ 的基本群中“消去”（killing off）类 $k_*[f]$ 而得到的，其中 $[f]$ 生成 $\pi_1(S^1, p)$。
+
+\begin{proof}
+\textbf{步骤 1.} 原点 $\mathbf{0}$ 是 $B^2$ 的中心点；设 $x_0$ 是 $X$ 中的点 $h(\mathbf{0})$。令 $U$ 为 $X$ 中的开集 $U = X - x_0$，我们证明 $A$ 是 $U$ 的形变收缩核。参见原书图 72.1。
+
+\mfig{72.1}{figures/fig_72_1.png}
+
+令 $C = h(B^2)$，并令 $\pi : B^2 \to C$ 为限制 $h$ 的值域所得到的映射。考虑映射
+\[
+\pi \times \operatorname{id} : B^2 \times I \longrightarrow C \times I;
+\]
+它是一个闭映射，因为 $B^2 \times I$ 是紧致的而 $C \times I$ 是 Hausdorff 的；因此它是一个商映射。它的限制
+\[
+\pi' : (B^2 - \mathbf{0}) \times I \longrightarrow (C - x_0) \times I
+\]
+也是一个商映射，因为它的定义域在 $B^2 \times I$ 中是开的，且关于 $\pi \times \operatorname{id}$ 是饱和的。存在一个从 $B^2 - \mathbf{0}$ 到 $S^1$ 的形变收缩；它通过商映射 $\pi'$ 诱导出一个从 $C - x_0$ 到 $\pi(S^1)$ 的形变收缩。我们通过令 $A$ 中的每个点在形变过程中保持不动，将这一形变收缩延拓到整个 $U \times I$ 上。于是 $A$ 是 $U$ 的形变收缩核。
+
+由此推出，$A$ 到 $U$ 的包含映射诱导出基本群的一个同构。于是我们的定理归结为证明以下论断：
+
+设 $f$ 是一条其类生成 $\pi_1(S^1, p)$ 的闭路。则 $U$ 到 $X$ 的包含映射诱导出一个满同态
+\[
+\pi_1(U, a) \longrightarrow \pi_1(X, a),
+\]
+其核是包含闭路 $g = h \circ f$ 的类的最小正规子群。
+
+\textbf{步骤 2.} 为了证明这一结论，先考虑关于不属于 $A$ 的基点 $b$、由包含映射诱导的同态 $\pi_1(U, b) \to \pi_1(X, b)$ 会更为方便。
+
+设 $b$ 是 $U - A$ 中的任意一点。将 $X$ 写成开集 $U$ 与 $V = X - A = \pi(\operatorname{Int} B^2)$ 的并。由于 $U$ 以 $A$ 为形变收缩核，所以 $U$ 是道路连通的。因为 $\pi$ 是商映射，它在 $\operatorname{Int} B^2$ 上的限制也是商映射，从而是一个同胚；因此 $V$ 是单连通的。集合 $U \cap V = V - x_0$ 同胚于 $\operatorname{Int} B^2 - \mathbf{0}$，因此它是道路连通的，且其基本群是无限循环群。由于 $b$ 是 $U \cap V$ 中的一点，推论 70.4 蕴涵由包含映射诱导的同态
+\[
+\pi_1(U, b) \longrightarrow \pi_1(X, b)
+\]
+是满射，且其核是包含无限循环群 $\pi_1(U \cap V, b)$ 的像的最小正规子群。
+
+\textbf{步骤 3.} 现在我们将基点改回 $a$，从而完成定理的证明。
+
+设 $q$ 是 $B^2$ 中从 $\mathbf{0}$ 到 $p$ 的线段的中点，设 $b = h(q)$；则 $b$ 是 $U \cap V$ 中的一点。设 $f_0$ 是 $\operatorname{Int} B^2 - \mathbf{0}$ 中以 $q$ 为基点、表示该空间基本群的一个生成元的闭路；则 $g_0 = h \circ f_0$ 是 $U \cap V$ 中以 $b$ 为基点、表示 $U \cap V$ 的基本群的一个生成元的闭路。参见原书图 72.2。
+
+步骤 2 告诉我们，由包含映射诱导的同态 $\pi_1(U, b) \to \pi_1(X, b)$ 是满射，且其核是包含闭路 $g_0 = h \circ f_0$ 的类的最小正规子群。为了得到基点为 $a$ 时的类似结论，我们进行如下推理：
+
+设 $\gamma$ 是 $B^2$ 中从 $q$ 到 $p$ 的直线道路；设 $\delta$ 是 $U$ 中从 $b$ 到 $a$ 的道路 $\delta = h \circ \gamma$。由道路 $\delta$ 诱导的同构（两者我们都记作 $\hat{\delta}$）与由包含映射诱导的同态在如下交换图中交换：
+\[
+\begin{array}{ccc}
+\pi_1(U, b) & \longrightarrow & \pi_1(X, b) \\
+\hat{\delta}\Big\downarrow & & \Big\downarrow\hat{\delta} \\
+\pi_1(U, a) & \longrightarrow & \pi_1(X, a)
+\end{array}
+\]
+因此，由包含映射诱导的从 $\pi_1(U, a)$ 到 $\pi_1(X, a)$ 的同态是满射，且其核是包含元素 $\hat{\delta}([g_0])$ 的最小正规子群。
+
+\mfig{72.2}{figures/fig_72_2.png}
+
+闭路 $f_0$ 表示 $\operatorname{Int} B^2 - \mathbf{0}$ 以 $q$ 为基点的基本群的一个生成元。于是闭路 $\bar{\gamma} * (f_0 * \gamma)$ 表示 $B^2 - \mathbf{0}$ 以 $p$ 为基点的基本群的一个生成元。因此，它要么道路同伦于 $f$，要么道路同伦于 $f$ 的逆道路；不妨设是前者。将该道路同伦与映射 $h$ 复合，便看出 $\bar{\delta} * (g_0 * \delta)$ 在 $U$ 中道路同伦于 $g$。于是 $\hat{\delta}([g_0]) = [g]$，定理得证。
+\end{proof}
+
+在这个定理中，单位球 $B^2$ 并没有什么特别之处。如果我们用任意同胚于 $B^2$ 的空间 $B$ 来代替 $B^2$，并用 $\operatorname{Bd} B$ 表示在该同胚下对应于 $S^1$ 的子空间，同样的结果成立。这样的空间 $B$ 称为一个\textbf{2-胞腔}（或\textbf{二维胞腔}）。本定理中的空间 $X$ 被视为是通过向 $A$“粘附一个 2-胞腔”而得到的。我们以后将更形式地处理这种情形。
+
+\subsection*{习题}
+
+\begin{enumerate}
+\item 设 $X$ 是一个 Hausdorff 空间；设 $A$ 是一个闭的道路连通子空间。假设 $h : B^n \to X$ 是一个连续映射，它将 $S^{n-1}$ 映入 $A$ 中，并将 $\operatorname{Int} B^n$ 双射地映到 $X - A$ 上。设 $a$ 是 $h(S^{n-1})$ 中的一点。如果 $n > 2$，关于由包含映射诱导的从 $\pi_1(A, a)$ 到 $\pi_1(X, a)$ 的同态你能说些什么？
+
+\item 设 $X$ 是由正规的道路连通空间 $A$ 与单位球 $B^2$ 的不交并借助连续映射 $f : S^1 \to A$ 所形成的粘附空间。（参见 §35 的习题 8。）证明 $X$ 满足定理 72.1 的假设。你在哪里用到了 $A$ 是正规的这一事实？
+
+\item 设 $G$ 是一个群；设 $x$ 是 $G$ 的一个元素；设 $N$ 是 $G$ 中包含 $x$ 的最小正规子群。证明：如果存在一个正规的道路连通空间，其基本群同构于 $G$，那么存在一个正规的道路连通空间，其基本群同构于 $G / N$。
+\end{enumerate}
+
+
+\section*{§73\quad 环面与傻瓜帽的基本群}\addcontentsline{toc}{section}{§73\quad 环面与傻瓜帽的基本群}
+
+我们现在应用上一节的结果来计算两个基本群，其中一个我们已经知道，另一个我们还不知道。其中涉及的技巧在后文中将十分重要。
+
+\begin{mthm}{定理 73.1}
+环面的基本群具有一个由两个生成元 $\alpha, \beta$ 和单个关系 $\alpha \beta \alpha^{-1} \beta^{-1}$ 组成的群的表现。
+\end{mthm}
+
+\begin{proof}
+设 $X = S^1 \times S^1$ 为环面，并设 $h : I^2 \to X$ 是通过限制标准覆叠映射 $p \times p : \mathbb{R} \times \mathbb{R} \to S^1 \times S^1$ 得到的映射。设 $p$ 是 $\operatorname{Bd} I^2$ 中的点 $(0, 0)$，设 $a = h(p)$，且设 $A = h(\operatorname{Bd} I^2)$。则定理 72.1 的假设满足。
+
+空间 $A$ 是两个圆周的楔和，因此 $A$ 的基本群是自由群。事实上，如果令 $a_0$ 为 $\operatorname{Bd} I^2$ 中的道路 $a_0(t) = (t, 0)$，令 $b_0$ 为道路 $b_0(t) = (0, t)$，那么道路 $\alpha = h \circ a_0$ 和 $\beta = h \circ b_0$ 是 $A$ 中的闭路，使得 $[\alpha]$ 和 $[\beta]$ 构成 $\pi_1(A, a)$ 的一组自由生成元。参见原书图 73.1。
+
+\mfig{73.1}{figures/fig_73_1.png}
+
+现在令 $a_1$ 和 $b_1$ 分别为 $\operatorname{Bd} I^2$ 中的道路 $a_1(t) = (t, 1)$ 和 $b_1(t) = (1, t)$。考虑由下式定义的 $\operatorname{Bd} I^2$ 中的闭路 $f$：
+\[
+f = a_0 * (b_1 * (\bar{a}_1 * \bar{b}_0)).
+\]
+则 $f$ 表示 $\pi_1(\operatorname{Bd} I^2, p)$ 的一个生成元；且闭路 $g = h \circ f$ 等于乘积 $\alpha * (\beta * (\bar{\alpha} * \bar{\beta}))$。定理 72.1 告诉我们，$\pi_1(X, a)$ 是以 $[\alpha]$ 和 $[\beta]$ 为自由生成元的自由群关于包含元素 $[\alpha][\beta][\alpha]^{-1}[\beta]^{-1}$ 的最小正规子群的商群。
+\end{proof}
+
+\begin{mthm}{推论 73.2}
+环面的基本群是秩为 $2$ 的自由交换群。
+\end{mthm}
+
+\begin{proof}
+设 $G$ 是生成元 $\alpha, \beta$ 上的自由群；设 $N$ 是包含元素 $\alpha \beta \alpha^{-1} \beta^{-1}$ 的最小正规子群。因为这个元素是一个换位子，$N$ 包含于 $G$ 的换位子群 $[G, G]$ 中。另一方面，$G/N$ 是交换群；因为它由陪集 $\alpha N$ 和 $\beta N$ 生成，而 $G/N$ 中的这两个元素可交换。因此 $N$ 包含 $G$ 的换位子群。
+
+由定理 69.4 推出，$G/N$ 是秩为 $2$ 的自由交换群。
+\end{proof}
+
+\begin{mdef}{定义}
+设 $n$ 是一个满足 $n > 1$ 的正整数。设 $r : S^1 \to S^1$ 是旋转角 $2\pi/n$ 的旋转，它将点 $(\cos\theta, \sin\theta)$ 映为点 $(\cos(\theta + 2\pi/n), \sin(\theta + 2\pi/n))$。由单位球 $B^2$ 通过把 $S^1$ 的每个点 $x$ 与点 $r(x), r^2(x), \dots, r^{n-1}(x)$ 粘合而构成商空间 $X$。我们将证明 $X$ 是一个紧致 Hausdorff 空间；我们称它为 \textbf{$n$-重傻瓜帽}（$n$-fold dunce cap）。
+\end{mdef}
+
+设 $\pi : B^2 \to X$ 是商映射；我们证明 $\pi$ 是一个闭映射。为此，必须证明如果 $C$ 是 $B^2$ 的闭集，则 $\pi^{-1}\pi(C)$ 在 $B^2$ 中也是闭的；这样根据商拓扑的定义即可推出 $\pi(C)$ 在 $X$ 中是闭的。令 $C_0 = C \cap S^1$；它在 $B^2$ 中是闭的。集合 $\pi^{-1}\pi(C)$ 等于 $C$ 与集合 $r(C_0), r^2(C_0), \dots, r^{n-1}(C_0)$ 的并，由于 $r$ 是同胚，这些集合在 $B^2$ 中都是闭的。故 $\pi^{-1}\pi(C)$ 在 $B^2$ 中是闭的，此即所求。
+
+因为 $\pi$ 连续，所以 $X$ 是紧致的。$X$ 是 Hausdorff 空间这一事实是下面引理的推论，该引理曾在 §31 中作为习题给出。
+
+\begin{mthm}{引理 73.3}
+设 $\pi : E \to X$ 是一个闭商映射。如果 $E$ 是正规的，那么 $X$ 也是正规的。
+\end{mthm}
+
+\begin{proof}
+假设 $E$ 是正规的。因为单点集在 $E$ 中是闭的，所以单点集在 $X$ 中是闭的。现在设 $A$ 和 $B$ 是 $X$ 中不相交的闭集。则 $\pi^{-1}(A)$ 和 $\pi^{-1}(B)$ 是 $E$ 中不相交的闭集。选取 $E$ 中分别包含 $\pi^{-1}(A)$ 和 $\pi^{-1}(B)$ 的不相交开集 $U$ 和 $V$。人们很可能会想当然地认为 $\pi(U)$ 和 $\pi(V)$ 就是我们要找的分别包含 $A$ 和 $B$ 的开集。但它们不是。因为它们未必是开的（$\pi$ 未必是开映射），而且它们未必不相交！参见原书图 73.2。
+
+\mfig{73.2}{figures/fig_73_2.png}
+
+因此我们按如下方式进行：令 $C = E - U$ 且令 $D = E - V$。因为 $C$ 和 $D$ 是 $E$ 的闭集，所以集合 $\pi(C)$ 和 $\pi(D)$ 在 $X$ 中是闭的。因为 $C$ 不包含 $\pi^{-1}(A)$ 的任何点，集合 $\pi(C)$ 与 $A$ 不相交。于是 $U_0 = X - \pi(C)$ 是 $X$ 中包含 $A$ 的开集。类似地，$V_0 = X - \pi(D)$ 是 $X$ 中包含 $B$ 的开集。此外，$U_0$ 和 $V_0$ 不相交。因为如果 $x \in U_0$，则 $\pi^{-1}(x)$ 与 $C$ 不相交，从而包含于 $U$ 中。类似地，如果 $x \in V_0$，则 $\pi^{-1}(x)$ 包含于 $V$ 中。由于 $U$ 和 $V$ 不相交，故 $U_0$ 和 $V_0$ 也不相交。
+\end{proof}
+
+让我们注意，2-重傻瓜帽是我们以前见过的空间；它同胚于射影平面 $P^2$。为验证这一事实，回忆一下 $P^2$ 被定义为将 $S^2$ 中每个点 $x$ 与 $-x$ 粘合所得到的商空间。设 $p : S^2 \to P^2$ 为商映射。取 $B^2$ 与 $S^2$ 上半球之间的标准同胚 $i$，它由等式
+\[
+i(x, y) = \bigl(x, y, (1 - x^2 - y^2)^{1/2}\bigr)
+\]
+给出，并将其与映射 $p$ 复合。我们得到一个连续、闭的满射 $\pi : B^2 \to P^2$。它在 $\operatorname{Int} B^2$ 上是单射，且对每个 $x \in S^1$，它将 $x$ 和 $-x$ 映为同一点。因此它诱导出 2-重傻瓜帽与 $P^2$ 之间的一个同胚。
+
+$n$-重傻瓜帽的基本群正如你根据我们对 $P^2$ 的计算所预料的那样。
+
+\begin{mthm}{定理 73.4}
+$n$-重傻瓜帽的基本群是 $n$ 阶循环群。
+\end{mthm}
+
+\begin{proof}
+设 $h : B^2 \to X$ 是商映射，其中 $X$ 是 $n$-重傻瓜帽。令 $A = h(S^1)$。设 $p = (1, 0) \in S^1$ 并设 $a = h(p)$。于是 $h$ 将 $S^1$ 上从 $p$ 到 $r(p)$ 的弧 $C$ 映满 $A$；它把 $C$ 的两个端点粘合在一起，除此之外是单射。因此，$A$ 同胚于一个圆周，从而它的基本群是无限循环群。事实上，如果 $\gamma$ 是 $S^1$ 中从 $p$ 到 $r(p)$ 的道路
+\[
+\gamma(t) = (\cos(2\pi t/n), \sin(2\pi t/n)),
+\]
+那么 $\alpha = h \circ \gamma$ 表示 $\pi_1(A, a)$ 的一个生成元。参见原书图 73.3。
+
+\mfig{73.3}{figures/fig_73_3.png}
+
+现在闭路
+\[
+f = \gamma * \bigl((r \circ \gamma) * \bigl((r^2 \circ \gamma) * \cdots * (r^{n-1} \circ \gamma)\bigr)\bigr)
+\]
+的类生成 $\pi_1(S^1, p)$。由于对所有 $x$ 和 $m$ 都有 $h(r^m(x)) = h(x)$，闭路 $h \circ f$ 等于 $n$ 重乘积 $\alpha * (\alpha * (\cdots * \alpha))$。定理由此得证。
+\end{proof}
+
+\subsection*{习题}
+
+\begin{enumerate}
+\item 找出基本群同构于下列各群的空间。（这里 $\mathbb{Z}/n$ 表示模 $n$ 整数加法群。）
+  \begin{enumerate}
+  \item[(a)] $\mathbb{Z}/n \times \mathbb{Z}/m$。
+  \item[(b)] $\mathbb{Z}/n_1 \times \mathbb{Z}/n_2 \times \cdots \times \mathbb{Z}/n_k$。
+  \item[(c)] $\mathbb{Z}/n * \mathbb{Z}/m$。（参见 §71 的习题 2。）
+  \item[(d)] $\mathbb{Z}/n_1 * \mathbb{Z}/n_2 * \cdots * \mathbb{Z}/n_k$。
+  \end{enumerate}
+
+\item 证明如下定理：
+
+\textbf{定理.} 如果 $G$ 是一个有限表现群，那么存在一个紧致 Hausdorff 空间 $X$，其基本群同构于 $G$。
+
+\textit{证明.} 设 $G$ 有一个由 $n$ 个生成元和 $m$ 个关系组成的群的表现。设 $A$ 是 $n$ 个圆周的楔和；由 $A$ 与单位球的 $m$ 个副本 $B_1, \dots, B_m$ 的并，借助连续映射 $f : \bigcup \operatorname{Bd} B_i \to A$ 构成粘附空间 $X$。
+  \begin{enumerate}
+  \item[(a)] 证明 $X$ 是 Hausdorff 空间。
+  \item[(b)] 证明 $m = 1$ 时的定理。
+  \item[(c)] 利用下一道习题中给出的代数结果，对 $m$ 进行归纳。
+  \end{enumerate}
+本题所概述的构造是代数拓扑中的一个标准构造；空间 $X$ 称为一个\textbf{二维 CW 复形}。
+
+\item \textbf{引理.} 设 $f : G \to H$ 和 $g : H \to K$ 是同态；假设 $f$ 是满射。如果 $x_0 \in G$，且 $\ker g$ 是 $H$ 中包含 $f(x_0)$ 的最小正规子群，那么 $\ker(g \circ f)$ 是 $G$ 中包含 $\ker f$ 与 $x_0$ 的最小正规子群 $N$。
+
+\textit{证明.} 证明 $f(N)$ 是正规子群；由此推出 $\ker(g \circ f) = f^{-1}(\ker g) \subset f^{-1} f(N) = N$。
+
+\item 证明习题 2 中构造的空间实际上是可度量化的。[提示：商映射是一个完备映射。]
+\end{enumerate}

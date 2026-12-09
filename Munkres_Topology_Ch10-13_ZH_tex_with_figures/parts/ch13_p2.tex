@@ -1,0 +1,403 @@
+\section*{$^*$§81\quad 覆叠变换}\addcontentsline{toc}{section}{$^*$§81\quad 覆叠变换}
+
+给定一个覆叠映射 $p : E \to B$，考虑该覆叠空间与其自身的所有等价构成的集合是很有趣的。这样的一个等价称为一个\textbf{覆叠变换}（covering transformation）。覆叠变换的复合与逆仍是覆叠变换，因此这个集合构成一个群；它称为\textbf{覆叠变换群}（group of covering transformations），记作 $\mathcal{C}(E, p, B)$。
+
+在本节中，我们始终假定 $p : E \to B$ 是一个满足 $p(e_0) = b_0$ 的覆叠映射，并令 $H_0 = p_*(\pi_1(E, e_0))$。我们将证明群 $\mathcal{C}(E, p, B)$ 完全由群 $\pi_1(B, b_0)$ 及其子群 $H_0$ 所决定。具体而言，我们将证明：若 $N(H_0)$ 是 $\pi_1(B, b_0)$ 中包含 $H_0$ 作为正规子群的最大子群，则 $\mathcal{C}(E, p, B)$ 与 $N(H_0)/H_0$ 同构。
+
+我们正式定义 $N(H_0)$ 如下：
+
+\begin{mdef}{定义}
+若 $H$ 是群 $G$ 的一个子群，则 $H$ 在 $G$ 中的\textbf{正规化子}（normalizer）是由方程
+\[
+N(H) = \{ g \mid gHg^{-1} = H \}
+\]
+所定义的 $G$ 的子集。
+\end{mdef}
+
+容易看出 $N(H)$ 是 $G$ 的一个子群。由定义可知，它包含 $H$ 作为正规子群，并且是 $G$ 中具有此性质的最大子群。
+
+群 $N(H_0)/H_0$ 与 $\mathcal{C}(E, p, B)$ 之间的对应是通过使用 §54 中的提升对应以及 §79 中所证明的关于等价存在性的结果来建立的。我们作如下定义：
+
+\begin{mdef}{定义}
+给定满足 $p(e_0) = b_0$ 的 $p : E \to B$，令 $F$ 为集合 $F = p^{-1}(b_0)$。\footnote{原书此处误印为 $F = p^{-1}(e_0)$。}设
+\[
+\Phi : \pi_1(B, b_0)/H_0 \to F
+\]
+为定理 54.6 中的提升对应；它是一个双射。再定义一个对应
+\[
+\Psi : \mathcal{C}(E, p, B) \to F,
+\]
+对每个覆叠变换 $h : E \to E$ 令 $\Psi(h) = h(e_0)$。由于 $h$ 在 $e_0$ 处的值一旦确定，$h$ 就被唯一确定，因此对应 $\Psi$ 是单射。
+\end{mdef}
+
+\begin{mthm}{引理 81.1}
+映射 $\Psi$ 的像等于 $\pi_1(B, b_0)/H_0$ 的子群 $N(H_0)/H_0$ 在 $\Phi$ 下的像。
+\end{mthm}
+
+\begin{proof}
+回忆提升对应 $\phi : \pi_1(B, b_0) \to F$ 的定义如下：给定 $B$ 中以 $b_0$ 为基点的闭路 $\alpha$，设 $\gamma$ 是它在 $E$ 中始于 $e_0$ 的提升；令 $e_1 = \gamma(1)$，并定义 $\phi([\alpha]) = e_1$。为证明本引理，我们需要证明：存在覆叠变换 $h : E \to E$ 使得 $h(e_0) = e_1$，当且仅当 $[\alpha] \in N(H_0)$。
+
+这是容易的。引理 79.1 告诉我们，$h$ 存在当且仅当 $H_0 = H_1$，其中 $H_1 = p_*(\pi_1(E, e_1))$。而引理 79.3 告诉我们 $[\alpha] * H_1 * [\alpha]^{-1} = H_0$。因此，$h$ 存在当且仅当 $[\alpha] * H_0 * [\alpha]^{-1} = H_0$，这正是说 $[\alpha] \in N(H_0)$。
+\end{proof}
+
+\begin{mthm}{定理 81.2}
+双射
+\[
+\Phi^{-1} \circ \Psi : \mathcal{C}(E, p, B) \to N(H_0)/H_0
+\]
+是一个群同构。
+\end{mthm}
+
+\begin{proof}
+我们只需证明 $\Phi^{-1} \circ \Psi$ 是一个同态。设 $h, k : E \to E$ 是覆叠变换。令 $h(e_0) = e_1$ 且 $k(e_0) = e_2$；由定义有
+\[
+\Psi(h) = e_1 \quad \text{且} \quad \Psi(k) = e_2.
+\]
+在 $E$ 中分别选取从 $e_0$ 到 $e_1$ 和 $e_2$ 的道路 $\gamma$ 和 $\delta$。若 $\alpha = p \circ \gamma$ 且 $\beta = p \circ \delta$，则由定义有
+\[
+\Phi([\alpha]H_0) = e_1 \quad \text{且} \quad \Phi([\beta]H_0) = e_2.
+\]
+令 $e_3 = h(k(e_0))$；则 $\Psi(h \circ k) = e_3$。我们证明
+\[
+\Phi([\alpha * \beta]H_0) = e_3,
+\]
+从而完成证明。
+
+由于 $\delta$ 是从 $e_0$ 到 $e_2$ 的道路，道路 $h \circ \delta$ 是从 $h(e_0) = e_1$ 到 $h(e_2) = h(k(e_0)) = e_3$ 的道路。见图 81.1。于是乘积 $\gamma * (h \circ \delta)$ 有定义，且是从 $e_0$ 到 $e_3$ 的道路。它是 $\alpha * \beta$ 的一个提升，因为 $p \circ \gamma = \alpha$ 且 $p \circ h \circ \delta = p \circ \delta = \beta$。因此 $\Phi([\alpha * \beta]H_0) = e_3$，证毕。
+\end{proof}
+
+\mfig{81.1}{figures/fig_81_1.png}
+
+\begin{mthm}{推论 81.3}
+群 $H_0$ 是 $\pi_1(B, b_0)$ 的正规子群，当且仅当对于 $p^{-1}(b_0)$ 中的任意两点 $e_1$ 和 $e_2$，都存在一个覆叠变换 $h : E \to E$ 使得 $h(e_1) = e_2$。在此情形下，存在同构
+\[
+\Phi^{-1} \circ \Psi : \mathcal{C}(E, p, B) \to \pi_1(B, b_0)/H_0.
+\]
+\end{mthm}
+
+\begin{mthm}{推论 81.4}
+设 $p : E \to B$ 是一个覆叠映射。若 $E$ 是单连通的，则 $\mathcal{C}(E, p, B) \cong \pi_1(B, b_0)$。
+\end{mthm}
+
+如果 $H_0$ 是 $\pi_1(B, b_0)$ 的正规子群，则称 $p : E \to B$ 为\textbf{正则覆叠映射}（regular covering map）。（这是常见术语被过度使用的又一个例子。“正规”与“正则”这两个词之前都已经被用来表示完全不同的概念了！）
+
+\begin{mdef}{例 1}
+因为圆周的基本群是阿贝尔群，所以 $S^1$ 的每一个覆叠都是正则的。例如，如果 $p : \mathbb{R} \to S^1$ 是标准覆叠映射，则其覆叠变换为同胚 $x \mapsto x + n$。这类变换构成的群与 $\mathbb{Z}$ 同构。
+\end{mdef}
+
+\begin{mdef}{例 2}
+作为另一端极端的例子，考虑图 81.2 所示的 8字形空间的覆叠空间。（我们在 §60 中已经讨论过这个覆叠。$x$ 轴绕在圆周 $A$ 上，$y$ 轴绕在 $B$ 上。圆周 $A_i$ 和 $B_i$ 分别同胚地映到 $A$ 和 $B$ 上。）在这个例子中，我们来证明群 $\mathcal{C}(E, p, B)$ 是平凡群。
+
+一般地，若 $h : E \to E$ 是一个覆叠变换，则底空间中任何在 $E$ 中以 $e_0$ 为起点提升为闭路的闭路，当其提升以 $h(e_0)$ 为起点时也必然提升为闭路。在当前情形下，生成 $A$ 的基本群的闭路，当提升以 $e_0$ 为起点时提升为非闭路，而当它以 $p^{-1}(b_0)$ 中位于 $y$ 轴上的任何其他点为起点时则提升为闭路。类似地，生成 $B$ 的基本群的闭路，当以 $e_0$ 为起点时提升为非闭路，而当以 $p^{-1}(b_0)$ 中位于 $x$ 轴上的任何其他点为起点时则提升为闭路。由此推出 $h(e_0) = e_0$，从而 $h$ 是恒等映射。
+\end{mdef}
+
+\mfig{81.2}{figures/fig_81_2.png}
+
+有一种构造覆叠空间的方法会自动导出一个正则覆叠；而且事实上每一个正则覆叠空间都可以用这种方法构造出来。它涉及到群 $G$ 在空间 $X$ 上的作用。
+
+\begin{mdef}{定义}
+设 $X$ 是一个空间，且设 $G$ 是 $X$ 到其自身的同胚群的一个子群。\textbf{轨道空间}（orbit space）$X/G$ 定义为通过等价关系 $x \sim g(x)$（对所有 $x \in X$ 与所有 $g \in G$）从 $X$ 得到的商空间。$x$ 的等价类称为 $x$ 的\textbf{轨道}（orbit）。
+\end{mdef}
+
+\begin{mdef}{定义}
+如果 $G$ 是 $X$ 的一个同胚群，称 $G$ 在 $X$ 上的作用是\textbf{真不连续的}（properly discontinuous），如果对每个 $x \in X$，存在 $x$ 的一个邻域 $U$，使得只要 $g \neq e$，$g(U)$ 就与 $U$ 不相交。（此处 $e$ 是 $G$ 的单位元。）
+\end{mdef}
+
+由此推出，只要 $g_0 \neq g_1$，$g_0(U)$ 与 $g_1(U)$ 就不相交，否则 $U$ 与 $g_0^{-1}g_1(U)$ 就会相交。
+
+\begin{mthm}{定理 81.5}
+设 $X$ 是道路连通且局部道路连通的；设 $G$ 是 $X$ 的一个同胚群。商映射 $\pi : X \to X/G$ 是一个覆叠映射，当且仅当 $G$ 的作用是真不连续的。在此情形下，覆叠映射 $\pi$ 是正则的，并且 $G$ 是它的覆叠变换群。
+\end{mthm}
+
+\begin{proof}
+我们先证明 $\pi$ 是一个开映射。若 $U$ 在 $X$ 中是开的，则 $\pi^{-1}\pi(U)$ 是 $X$ 中开集 $g(U)$（$g \in G$）的并。因此 $\pi^{-1}\pi(U)$ 在 $X$ 中是开的，从而由商拓扑的定义，$\pi(U)$ 在 $X/G$ 中是开的。故 $\pi$ 是开映射。
+
+\textit{第 1 步。} 我们假定 $G$ 的作用是真不连续的，并证明 $\pi$ 是覆叠映射。给定 $x \in X$，取 $x$ 的一个邻域 $U$，使得只要 $g_0 \neq g_1$，$g_0(U)$ 与 $g_1(U)$ 就不相交。则 $\pi(U)$ 被 $\pi$ 均匀覆叠。事实上，$\pi^{-1}\pi(U)$ 等于两两不相交的开集 $g(U)$（$g \in G$）的并，其中每一个至多包含每条轨道的一个点。因此，将 $\pi$ 限制于 $g(U)$ 所得的映射 $g(U) \to \pi(U)$ 是双射；由于它连续且是开映射，故是一个同胚。于是集合 $g(U)$（$g \in G$）构成了 $\pi^{-1}\pi(U)$ 的一个片划分。
+
+\textit{第 2 步。} 现在我们假定 $\pi$ 是覆叠映射，并证明 $G$ 的作用是真不连续的。给定 $x \in X$，取 $\pi(x)$ 的一个被 $\pi$ 均匀覆叠的邻域 $V$。将 $\pi^{-1}(V)$ 划分为片；设 $U_\alpha$ 是包含 $x$ 的那个片。给定 $g \in G$ 且 $g \neq e$，集合 $g(U_\alpha)$ 必与 $U_\alpha$ 不相交，否则 $U_\alpha$ 中会有两个点属于同一轨道，从而 $\pi$ 在 $U_\alpha$ 上的限制就不是单射了。由此可见 $G$ 的作用是真不连续的。
+
+\textit{第 3 步。} 我们证明：若 $\pi$ 是覆叠映射，则 $G$ 是它的覆叠变换群，且 $\pi$ 是正则的。显然任何 $g \in G$ 都是一个覆叠变换，因为 $g(x)$ 的轨道等于 $x$ 的轨道，所以 $\pi \circ g = \pi$。另一方面，设 $h$ 是一个覆叠变换，不妨设 $h(x_1) = x_2$。因为 $\pi \circ h = \pi$，点 $x_1$ 与 $x_2$ 在 $\pi$ 下映到同一点；因此存在元素 $g \in G$ 使得 $g(x_1) = x_2$。定理 79.2 的唯一性部分即蕴含 $h = g$。
+
+由此推出 $\pi$ 是正则的。事实上，对于位于同一轨道中的任意两点 $x_1$ 与 $x_2$，存在元素 $g \in G$ 使得 $g(x_1) = x_2$。于是推论 81.3 适用。
+\end{proof}
+
+\begin{mthm}{定理 81.6}
+若 $p : X \to B$ 是一个正则覆叠映射，且 $G$ 是它的覆叠变换群，则存在一个同胚 $k : X/G \to B$ 使得 $p = k \circ \pi$，其中 $\pi : X \to X/G$ 是投影映射。
+\[
+\begin{CD}
+X @= X \\
+@V{\pi}VV @VV{p}V \\
+X/G @>{k}>> B
+\end{CD}
+\]
+\end{mthm}
+
+\begin{proof}
+若 $g$ 是一个覆叠变换，则由定义有 $p(g(x)) = p(x)$。因此 $p$ 在每条轨道上为常值，从而诱导出商空间 $X/G$ 到 $B$ 的一个连续映射 $k$。另一方面，$p$ 是连续的满开映射，故是一个商映射。因为 $p$ 是正则的，$p^{-1}(b)$ 中的任意两点在 $G$ 的作用下都属于同一轨道。因此，$\pi$ 诱导出一个连续映射 $B \to X/G$，它正是 $k$ 的逆映射。
+\end{proof}
+
+\begin{mdef}{例 3}
+设 $X$ 是圆柱面 $S^1 \times I$；设 $h : X \to X$ 是同胚 $h(x, t) = (-x, t)$；设 $k : X \to X$ 是同胚 $k(x, t) = (-x, 1-t)$。群 $G_1 = \{e, h\}$ 和 $G_2 = \{e, k\}$ 都同构于模 2 整数群；它们都在 $X$ 上真不连续地作用。但是 $X/G_1$ 与 $X$ 同胚，而 $X/G_2$ 与莫比乌斯带同胚，这一点你可以自行验证。见图 81.3。
+\end{mdef}
+
+\mfig{81.3}{figures/fig_81_3.png}
+
+\subsection*{习题}
+
+\begin{enumerate}
+\item
+\begin{enumerate}
+\item[(a)] 找出环面 $T$ 的一个 2 阶同胚群 $G$，使得 $T/G$ 与环面同胚。
+\item[(b)] 找出 $T$ 的一个 2 阶同胚群 $G$，使得 $T/G$ 与克莱因瓶同胚。
+\end{enumerate}
+
+\item 设 $X = A \vee B$ 是两个圆周的楔和。
+\begin{enumerate}
+\item[(a)] 设 $E$ 是图 81.4 所示的空间；设 $p : E \to X$ 将每条弧 $A_1$ 与 $A_2$ 绕在 $A$ 上，并将 $B_1$ 与 $B_2$ 同胚地映到 $B$ 上。证明 $p$ 是一个正则覆叠映射。
+\item[(b)] 确定图 81.5 所示的 $X$ 的覆叠的覆叠变换群。这个覆叠是正则的吗？
+
+\mfig{81.4}{figures/fig_81_4.png}
+\mfig{81.5}{figures/fig_81_5.png}
+
+\item[(c)] 对图 81.6 所示的覆叠重复 (b)。
+\item[(d)] 对图 81.7 所示的覆叠重复 (b)。
+
+\mfig{81.6}{figures/fig_81_6.png}
+\mfig{81.7}{figures/fig_81_7.png}
+\end{enumerate}
+
+\item 设 $p : X \to B$ 是一个覆叠映射（不必正则）；设 $G$ 是它的覆叠变换群。
+\begin{enumerate}
+\item[(a)] 证明 $G$ 在 $X$ 上的作用是真不连续的。
+\item[(b)] 设 $\pi : X \to X/G$ 是投影映射。证明存在一个覆叠映射 $k : X/G \to B$ 使得 $k \circ \pi = p$。
+\[
+\begin{array}{ccc}
+X & & \\
+\scriptstyle p \Big\downarrow & \overset{\scriptstyle \pi}{\searrow} & X/G \\
+B & \underset{\scriptstyle k}{\swarrow} &
+\end{array}
+\]
+\end{enumerate}
+
+\item 设 $G$ 是 $X$ 的一个同胚群。如果 $G$ 中除单位元 $e$ 以外没有元素具有不动点，则称 $G$ 在 $X$ 上的作用是\textbf{无不动点的}（fixed-point free）。证明：如果 $X$ 是豪斯多夫空间，并且 $G$ 是 $X$ 的一个有限同胚群且其作用是无不动点的，那么 $G$ 的作用是真不连续的。
+
+\item 将 $S^3$ 视为满足方程 $|z_1|^2 + |z_2|^2 = 1$ 的所有复数对 $(z_1, z_2)$ 构成的空间。给定互素的正整数 $n$ 和 $k$，由方程
+\[
+h(z_1, z_2) = (z_1 e^{2\pi i/n},\, z_2 e^{2\pi i k/n})
+\]
+定义 $h : S^3 \to S^3$。
+\begin{enumerate}
+\item[(a)] 证明 $h$ 生成 $S^3$ 的同胚群的一个 $n$ 阶循环子群 $G$，并且 $G$ 中只有单位元有不动点。轨道空间 $S^3/G$ 称为\textbf{透镜空间}（lens space）$L(n, k)$。
+\item[(b)] 证明如果 $L(n, k)$ 与 $L(n', k')$ 同胚，则 $n = n'$。［有一个定理断言：$L(n, k)$ 与 $L(n', k')$ 同胚当且仅当 $n = n'$ 并且要么 $k \equiv k' \pmod{n}$，要么 $kk' \equiv 1 \pmod{n}$。其证明绝非平凡。］
+\item[(c)] 证明 $L(n, k)$ 是一个紧致 $3$-流形。
+\end{enumerate}
+
+\item 证明以下定理：
+
+\begin{quote}
+\textbf{定理。} 设 $X$ 是一个局部紧豪斯多夫空间；设 $G$ 是 $X$ 的一个同胚群，使得 $G$ 的作用是无不动点的。假定对于 $X$ 的每个紧致子空间 $C$，只有有限多个 $G$ 中的元素 $g$ 使得交集 $C \cap g(C)$ 非空。则 $G$ 的作用是真不连续的，且 $X/G$ 是局部紧豪斯多夫空间。
+\end{quote}
+
+\textit{证明。}
+\begin{enumerate}
+\item[(a)] 对 $X$ 的每个紧致子空间 $C$，证明集合 $g(C)$（$g \in G$）的并在 $X$ 中是闭集。［提示：如果 $U$ 是 $x$ 的一个使得 $\bar{U}$ 紧致的邻域，则 $\bar{U} \cup C$ 只与有限多个 $g$ 对应的 $g(\bar{U} \cup C)$ 相交。］
+\item[(b)] 证明 $X/G$ 是豪斯多夫空间。
+\item[(c)] 证明 $G$ 的作用是真不连续的。
+\item[(d)] 证明 $X/G$ 是局部紧的。
+\end{enumerate}
+\end{enumerate}
+
+\section*{§82\quad 覆叠空间的存在性}\addcontentsline{toc}{section}{§82\quad 覆叠空间的存在性}
+
+我们已经证明，对应于每一个覆叠映射 $p : E \to B$，都有 $\pi_1(B, b_0)$ 的一个子群共轭类，并且两个这样的覆叠映射等价当且仅当它们对应于同一个共轭类。由此，我们得到了一个从 $B$ 的覆叠的等价类到 $\pi_1(B, b_0)$ 的子群共轭类的单射对应。现在我们提出这样的问题：这个对应是否是满射？也就是说，对于 $\pi_1(B, b_0)$ 的每一个子群共轭类，是否存在 $B$ 的一个覆叠与这个类相对应？
+
+一般而言，这个问题的答案是“否”。在 §80 中，我们给出了一个道路连通、局部道路连通的空间 $B$ 的例子，它没有单连通的覆叠空间，也就是说，没有对应于平凡子群的共轭类的覆叠空间。这个例子依赖于引理 80.4，该引理给出了任何具有单连通覆叠空间的空间所必须满足的一个条件。现在我们正式引入这一条件。
+
+\begin{mdef}{定义}
+称空间 $B$ 是\textbf{半局部单连通的}（semilocally simply connected），如果对每个 $b \in B$，存在 $b$ 的一个邻域 $U$，使得由包含映射诱导的同态
+\[
+i_* : \pi_1(U, b) \to \pi_1(B, b)
+\]
+是平凡的。
+\end{mdef}
+
+注意，如果 $U$ 满足这个条件，那么 $b$ 的任何更小的邻域也满足这个条件，从而 $b$ 具有“任意小”的满足该条件的邻域。还要注意，这个条件弱于真正的局部单连通性——后者要求在 $b$ 的每一个邻域内都存在一个本身是单连通的 $b$ 的邻域 $U$。
+
+$B$ 的半局部单连通性，是对于 $\pi_1(B, b_0)$ 的每一个子群共轭类都存在相应的 $B$ 的覆叠空间的充分必要条件。必要性已在引理 80.4 中证明；充分性将在本节中证明。
+
+\begin{mthm}{定理 82.1}
+设 $B$ 是道路连通、局部道路连通且半局部单连通的。设 $b_0 \in B$。给定 $\pi_1(B, b_0)$ 的一个子群 $H$，存在一个覆叠映射 $p : E \to B$ 以及一点 $e_0 \in p^{-1}(b_0)$，使得
+\[
+p_*(\pi_1(E, e_0)) = H.
+\]
+\end{mthm}
+
+\begin{proof}
+\textit{第 1 步。$E$ 的构造。} 构造 $E$ 的步骤令人联想到复分析中构造黎曼曲面的步骤。令 $\mathcal{P}$ 表示 $B$ 中所有始于 $b_0$ 的道路构成的集合。在 $\mathcal{P}$ 上定义一个等价关系：令 $\alpha \sim \beta$ 当且仅当 $\alpha$ 与 $\beta$ 终于 $B$ 的同一点，并且
+\[
+[\alpha * \bar{\beta}] \in H.
+\]
+容易看出这个关系是一个等价关系。我们将道路 $\alpha$ 的等价类记作 $\alpha^{\#}$。
+
+令 $E$ 表示这些等价类的全体，并由方程
+\[
+p(\alpha^{\#}) = \alpha(1)
+\]
+定义 $p : E \to B$。因为 $B$ 是道路连通的，所以 $p$ 是满射。我们将赋予 $E$ 一种拓扑，使得 $p$ 成为覆叠映射。
+
+我们首先注意到两个事实：
+\begin{enumerate}
+\item[(1)] 若 $[\alpha] = [\beta]$，则 $\alpha^{\#} = \beta^{\#}$。
+\item[(2)] 若 $\alpha^{\#} = \beta^{\#}$，则对 $B$ 中任何始于 $\alpha(1)$ 的道路 $\delta$，有 $(\alpha * \delta)^{\#} = (\beta * \delta)^{\#}$。
+\end{enumerate}
+第一点可由如下事实推出：若 $[\alpha] = [\beta]$，则 $[\alpha * \bar{\beta}]$ 是单位元，它属于 $H$。第二点可由如下事实推出：$\alpha * \delta$ 与 $\beta * \delta$ 终于 $B$ 的同一点，且
+\[
+[(\alpha * \delta) * \overline{(\beta * \delta)}] = [(\alpha * \delta) * (\bar{\delta} * \bar{\beta})] = [\alpha * \bar{\beta}],
+\]
+由假设它属于 $H$。
+
+\textit{第 2 步。赋予 $E$ 拓扑。} 赋予 $E$ 拓扑的一种方法是给 $\mathcal{P}$ 赋予紧致开拓扑（见第 7 章），再给 $E$ 赋予相应的商拓扑。但我们也可以直接按如下方式赋予 $E$ 拓扑：
+
+设 $\alpha$ 是 $\mathcal{P}$ 的任意元素，设 $U$ 是 $\alpha(1)$ 的任意道路连通邻域。定义
+\[
+B(U, \alpha) = \{ (\alpha * \delta)^{\#} \mid \delta \text{ 是 } U \text{ 中始于 } \alpha(1) \text{ 的道路} \}.
+\]
+注意 $\alpha^{\#}$ 是 $B(U, \alpha)$ 的一个元素，因为若令 $b = \alpha(1)$，则 $\alpha^{\#} = (\alpha * e_b)^{\#}$，由定义该元素属于 $B(U, \alpha)$。我们断言，集合族 $B(U, \alpha)$ 构成 $E$ 上一个拓扑的基。
+
+首先，我们证明：如果 $\beta^{\#} \in B(U, \alpha)$，那么 $\alpha^{\#} \in B(U, \beta)$ 且 $B(U, \alpha) = B(U, \beta)$。若 $\beta^{\#} \in B(U, \alpha)$，则对 $U$ 中某条道路 $\delta$ 有 $\beta^{\#} = (\alpha * \delta)^{\#}$。于是
+\begin{align*}
+(\beta * \bar{\delta})^{\#} &= ((\alpha * \delta) * \bar{\delta})^{\#} &&\text{（由 (2)）} \\
+&= \alpha^{\#} &&\text{（由 (1)）},
+\end{align*}
+故由定义有 $\alpha^{\#} \in B(U, \beta)$。见图 82.1。我们先证明 $B(U, \beta) \subset B(U, \alpha)$。注意 $B(U, \beta)$ 的一般元素形如 $(\beta * \gamma)^{\#}$，其中 $\gamma$ 是 $U$ 中的道路。于是注意到
+\begin{align*}
+(\beta * \gamma)^{\#} &= ((\alpha * \delta) * \gamma)^{\#} \\
+&= (\alpha * (\delta * \gamma))^{\#},
+\end{align*}
+由定义它属于 $B(U, \alpha)$。由对称性同样得到包含关系 $B(U, \alpha) \subset B(U, \beta)$。
+
+\mfig{82.1}{figures/fig_82_1.png}
+
+现在我们证明集合族 $B(U, \alpha)$ 构成一个基。如果 $\beta^{\#}$ 属于交集 $B(U_1, \alpha_1) \cap B(U_2, \alpha_2)$，我们只需选取包含于 $U_1 \cap U_2$ 中的 $\beta(1)$ 的一个道路连通邻域 $V$。包含关系
+\[
+B(V, \beta) \subset B(U_1, \beta) \cap B(U_2, \beta)
+\]
+直接由这些集合的定义推出，而该式右边由刚才证明的结果等于 $B(U_1, \alpha_1) \cap B(U_2, \alpha_2)$。
+
+\textit{第 3 步。映射 $p$ 连续且是开映射。} 容易看出 $p$ 是开映射，因为基元素 $B(U, \alpha)$ 的像就是 $B$ 中的开子集 $U$：给定 $x \in U$，我们在 $U$ 中取一条从 $\alpha(1)$ 到 $x$ 的道路 $\delta$；则 $(\alpha * \delta)^{\#}$ 属于 $B(U, \alpha)$，且 $p((\alpha * \delta)^{\#}) = x$。
+
+为证明 $p$ 连续，取 $E$ 中的一个元素 $\alpha^{\#}$ 以及 $p(\alpha^{\#})$ 的一个邻域 $W$。取位于 $W$ 中的点 $p(\alpha^{\#}) = \alpha(1)$ 的一个道路连通邻域 $U$。则 $B(U, \alpha)$ 是 $\alpha^{\#}$ 的一个邻域，且 $p$ 将其映入 $W$。因此 $p$ 在 $\alpha^{\#}$ 处连续。
+
+\textit{第 4 步。$B$ 的每一点都有一个被 $p$ 均匀覆叠的邻域。} 给定 $b_1 \in B$，选取 $b_1$ 的一个道路连通邻域 $U$，使其进一步满足由包含映射诱导的同态 $\pi_1(U, b_1) \to \pi_1(B, b_1)$ 是平凡的。我们断言 $U$ 被 $p$ 均匀覆叠。
+
+第一，我们证明当 $\alpha$ 取遍 $B$ 中所有从 $b_0$ 到 $b_1$ 的道路时，$p^{-1}(U)$ 等于集合 $B(U, \alpha)$ 的并。由于 $p$ 将每个集合 $B(U, \alpha)$ 满射到 $U$，显然 $p^{-1}(U)$ 包含这个并。另一方面，若 $\beta^{\#}$ 属于 $p^{-1}(U)$，则 $\beta(1) \in U$。在 $U$ 中选取一条从 $b_1$ 到 $\beta(1)$ 的道路 $\delta$，并令 $\alpha$ 为从 $b_0$ 到 $b_1$ 的道路 $\beta * \bar{\delta}$。于是 $[\beta] = [\alpha * \delta]$，从而 $\beta^{\#} = (\alpha * \delta)^{\#}$，它属于 $B(U, \alpha)$。因此 $p^{-1}(U)$ 包含于集合 $B(U, \alpha)$ 的并中。
+
+第二，注意到不同的集合 $B(U, \alpha)$ 彼此不相交。因为如果 $\beta^{\#}$ 属于 $B(U, \alpha_1) \cap B(U, \alpha_2)$，则由第 2 步有 $B(U, \alpha_1) = B(U, \beta) = B(U, \alpha_2)$。
+
+第三，我们证明 $p$ 定义了 $B(U, \alpha)$ 与 $U$ 之间的一个双射。由此可见 $p|_{B(U, \alpha)}$ 是同胚，因为它既是双射又是连续开映射。我们已经知道 $p$ 将 $B(U, \alpha)$ 满射到 $U$。为证明单射性，假定
+\[
+p((\alpha * \delta_1)^{\#}) = p((\alpha * \delta_2)^{\#}),
+\]
+其中 $\delta_1$ 与 $\delta_2$ 是 $U$ 中的道路。则 $\delta_1(1) = \delta_2(1)$。因为由包含映射诱导的同态 $\pi_1(U, b_1) \to \pi_1(B, b_1)$ 是平凡的，$\delta_1 * \bar{\delta}_2$ 在 $B$ 中道路同伦于常值闭路。于是 $[\alpha * \delta_1] = [\alpha * \delta_2]$，从而 $(\alpha * \delta_1)^{\#} = (\alpha * \delta_2)^{\#}$，证毕。
+
+由此推出，$p : E \to B$ 在前几章的意义下是一个覆叠映射。为证明它在本章的意义下也是覆叠映射，我们必须证明 $E$ 是道路连通的。这一点我们马上就会做到。
+
+\textit{第 5 步。$B$ 中道路的提升。} 令 $e_0$ 表示在 $b_0$ 处的常值道路的等价类；由定义有 $p(e_0) = b_0$。给定 $B$ 中一条始于 $b_0$ 的道路 $\alpha$，我们计算它提升为 $E$ 中始于 $e_0$ 的道路，并证明这个提升终于 $\alpha^{\#}$。
+
+首先，给定 $c \in [0, 1]$，令 $\alpha_c : I \to B$ 表示由方程
+\[
+\alpha_c(t) = \alpha(tc) \qquad (0 \le t \le 1)
+\]
+定义的道路。于是 $\alpha_c$ 是 $\alpha$ 从 $\alpha(0)$ 到 $\alpha(c)$ 的那“一段”。特别地，$\alpha_0$ 是在 $b_0$ 处的常值道路，而 $\alpha_1$ 是道路 $\alpha$ 本身。我们由方程
+\[
+\tilde{\alpha}(c) = (\alpha_c)^{\#}
+\]
+定义 $\tilde{\alpha} : I \to E$，并证明 $\tilde{\alpha}$ 连续。于是 $\tilde{\alpha}$ 是 $\alpha$ 的一个提升，因为 $p(\tilde{\alpha}(c)) = \alpha_c(1) = \alpha(c)$；此外，$\tilde{\alpha}$ 始于 $(\alpha_0)^{\#} = e_0$ 且终于 $(\alpha_1)^{\#} = \alpha^{\#}$。
+
+为验证连续性，我们引入如下记号。给定 $0 \le c < d \le 1$，令 $\delta_{c, d}$ 表示先将 $I$ 正线性映到 $[c, d]$ 再复合 $\alpha$ 所得的道路。注意道路 $\alpha_d$ 与 $\alpha_c * \delta_{c, d}$ 是道路同伦的，因为其中一条不过是另一条的重新参数化。见图 82.2。
+
+\mfig{82.2}{figures/fig_82_2.png}
+
+现在我们验证 $\tilde{\alpha}$ 在 $[0, 1]$ 的点 $c$ 处的连续性。设 $W$ 是 $E$ 中包含点 $\tilde{\alpha}(c)$ 的一个基元素。则对 $\alpha(c)$ 的某个道路连通邻域 $U$，有 $W = B(U, \alpha_c)$。选取 $\epsilon > 0$，使得只要 $|c - t| < \epsilon$，点 $\alpha(t)$ 就位于 $U$ 中。我们证明：若 $d$ 是 $[0, 1]$ 中满足 $|c - d| < \epsilon$ 的点，则 $\tilde{\alpha}(d) \in W$；这就证明了 $\tilde{\alpha}$ 在 $c$ 处的连续性。
+
+于是假定 $|c - d| < \epsilon$。先看 $d > c$ 的情形。令 $\delta = \delta_{c, d}$；由于 $[\alpha_d] = [\alpha_c * \delta]$，我们有
+\[
+\tilde{\alpha}(d) = (\alpha_d)^{\#} = (\alpha_c * \delta)^{\#}.
+\]
+因为 $\delta$ 位于 $U$ 中，故有 $\tilde{\alpha}(d) \in B(U, \alpha_c)$，符合要求。若 $d < c$，令 $\delta = \delta_{d, c}$ 并类似处理即可。
+
+\textit{第 6 步。映射 $p : E \to B$ 是一个覆叠映射。} 我们只需验证 $E$ 是道路连通的，而这是容易的。因为若 $\alpha^{\#}$ 是 $E$ 中的任意一点，则道路 $\alpha$ 的提升 $\tilde{\alpha}$ 就是 $E$ 中从 $e_0$ 到 $\alpha^{\#}$ 的一条道路。
+
+\textit{第 7 步。最后，$H = p_*(\pi_1(E, e_0))$。} 设 $\alpha$ 是 $B$ 中以 $b_0$ 为基点的闭路。设 $\tilde{\alpha}$ 是它在 $E$ 中始于 $e_0$ 的提升。定理 54.6 告诉我们，$[\alpha] \in p_*(\pi_1(E, e_0))$ 当且仅当 $\tilde{\alpha}$ 是 $E$ 中的闭路。而 $\tilde{\alpha}$ 的终点是点 $\alpha^{\#}$，并且 $\alpha^{\#} = e_0$ 当且仅当 $\alpha$ 等价于 $b_0$ 处的常值道路，亦即当且仅当 $[\alpha * \bar{e}_{b_0}] \in H$。这恰好在 $[\alpha] \in H$ 时成立。
+\end{proof}
+
+\begin{mthm}{推论 82.2}
+空间 $B$ 具有万有覆叠空间，当且仅当 $B$ 是道路连通、局部道路连通且半局部单连通的。
+\end{mthm}
+
+\subsection*{习题}
+
+\begin{enumerate}
+\item 证明单连通空间是半局部单连通的。
+\item 设 $X$ 是 $\mathbb{R}^2$ 中的无穷耳环空间。（见 §80 的例 1。）设 $C(X)$ 是 $\mathbb{R}^3$ 中由连接 $X \times 0$ 中的点与点 $p = (0, 0, 1)$ 的所有线段之并构成的子空间。它称为 $X$ 上的\textbf{锥}（cone）。证明 $C(X)$ 是单连通的，但在原点处不是局部单连通的。
+\end{enumerate}
+
+\section*{$^*$补充习题：拓扑性质与 $\pi_1$}\addcontentsline{toc}{section}{$^*$补充习题：拓扑性质与 $\pi_1$}
+
+前一节的结果告诉我们，对 $B$ 的覆叠空间进行分类的恰当假设是 $B$ 为道路连通、局部道路连通且半局部单连通的。我们现在展示，它们也是研究 $B$ 的各种拓扑性质与 $B$ 的基本群之间关系的正确假设。
+
+\begin{enumerate}
+\item 设 $X$ 是一个空间；设 $\mathcal{A}$ 是 $X$ 的一个开覆盖。在什么条件下存在 $X$ 的一个加细 $\mathcal{A}$ 的开覆盖 $\mathcal{B}$，使得对 $\mathcal{B}$ 中每一对交集非空的元素 $B, B'$，并集 $B \cup B'$ 都包含于 $\mathcal{A}$ 的某个元素中？
+\begin{enumerate}
+\item[(a)] 证明如果 $X$ 是可度量化空间，则存在这样的覆盖 $\mathcal{B}$。［提示：选取 $\epsilon(x)$ 使得 $B(x, 3\epsilon(x))$ 包含于 $\mathcal{A}$ 的某个元素中。令 $\mathcal{B}$ 由开集 $B(x, \epsilon(x))$ 组成。］
+\item[(b)] 证明如果 $X$ 是紧致豪斯多夫空间，则存在这样的覆盖。［提示：设 $A_1, \dots, A_n$ 是 $\mathcal{A}$ 的一个覆盖 $X$ 的有限子族。选取 $X$ 的一个开覆盖 $C_1, \dots, C_n$，使得对每个 $i$ 有 $\bar{C}_i \subset A_i$。对 $\{1, \dots, n\}$ 的每个非空子集 $J$，考虑集合
+\[
+B_J = \bigcap_{j \in J} A_j - \bigcup_{j \notin J} \bar{C}_j. \text{］}
+\]
+\end{enumerate}
+
+\item 证明以下定理：
+
+\begin{quote}
+\textbf{定理。} 设 $X$ 是一个道路连通、局部道路连通且半局部单连通的空间。如果 $X$ 是具有可数基的正则空间，那么 $\pi_1(X, x_0)$ 是可数的。
+\end{quote}
+
+\textit{证明。} 设 $\mathcal{A}$ 是 $X$ 的一个由道路连通开集 $A$ 构成的覆盖，使得对每个 $A \in \mathcal{A}$ 与每个 $a \in A$，由包含映射诱导的同态 $\pi_1(A, a) \to \pi_1(X, a)$ 是平凡的。设 $\mathcal{B}$ 是 $X$ 的一个由非空道路连通集构成的、满足习题 1 条件的可数开覆盖。对每个 $B \in \mathcal{B}$ 选取一点 $p(B) \in B$。对 $\mathcal{B}$ 中每一对满足 $B \cap B' \neq \varnothing$ 的元素 $B, B'$，在 $B \cup B'$ 中选取一条从 $p(B)$ 到 $p(B')$ 的道路 $g(B, B')$。我们称道路 $g(B, B')$ 为\textit{选定道路}（select path）。
+
+设 $B_0$ 是 $\mathcal{B}$ 中的一个固定元素；令 $x_0 = p(B_0)$。按如下步骤证明：如果 $f$ 是 $X$ 中以 $x_0$ 为基点的闭路，那么 $f$ 道路同伦于若干条选定道路的乘积：
+\begin{enumerate}
+\item[(a)] 证明存在 $[0, 1]$ 的一个分划
+\[
+0 = t_0 < \dots < t_n = 1,
+\]
+使得 $f$ 将 $[t_{n-1}, t_n]$ 映入 $B_0$，并且对每个 $i = 1, \dots, n-1$，$f$ 将 $[t_{i-1}, t_i]$ 映入 $\mathcal{B}$ 的一个元素 $B_i$ 中。令 $B_n = B_0$。
+\item[(b)] 设 $f_i$ 是先将 $[0, 1]$ 正线性映到 $[t_{i-1}, t_i]$ 再复合 $f$ 所得的道路。令 $g_i = g(B_{i-1}, B_i)$。在 $B_i$ 中选取一条从 $f(t_i)$ 到 $p(B_i)$ 的道路 $\alpha_i$；若 $i = 0$ 或 $n$，则令 $\alpha_i$ 是在 $x_0$ 处的常值道路。证明
+\[
+[f_i] * [\alpha_i] = [\alpha_{i-1}] * [g_i].
+\]
+\item[(c)] 证明 $[f] = [g_1] * \dots * [g_n]$。
+\end{enumerate}
+
+\item 设 $p : E \to X$ 是一个满足 $\pi_1(X, x_0)$ 可数的覆叠映射。证明如果 $X$ 是具有可数基的正则空间，那么 $E$ 也是。［提示：设 $\mathcal{B}$ 是 $X$ 的一个由道路连通集构成的可数基。令 $\mathcal{C}$ 为所有 $p^{-1}(B)$（$B \in \mathcal{B}$）的道路连通分支构成的集合族。比较 §53 的习题 6。］
+
+\item 证明以下定理：
+
+\begin{quote}
+\textbf{定理。} 设 $X$ 是一个道路连通、局部道路连通且半局部单连通的空间。如果 $X$ 是紧致豪斯多夫空间，那么 $\pi_1(X, x_0)$ 是有限生成的，因而是可数的。
+\end{quote}
+
+\textit{证明。} 重复习题 2 中概述的证明，并选取 $\mathcal{B}$ 为有限覆盖。如前所述，我们有方程
+\[
+[f] = [g_1] * \dots * [g_n].
+\]
+对每个 $x \in X$，选取一条从 $x_0$ 到 $x$ 的道路 $\beta_x$；令 $\beta_{x_0}$ 为常值道路。若 $g = g(B, B')$，定义
+\[
+L(g) = \beta_x * (g * \bar{\beta}_y),
+\]
+其中 $x = p(B)$ 且 $y = p(B')$。证明
+\[
+[f] = [L(g_1)] * \dots * [L(g_n)].
+\]
+
+\item 设 $X$ 是无穷耳环空间（见 §80 的例 1）。证明 $X$ 是一个具有可数基的紧致豪斯多夫空间，而其基本群是不可数的。［提示：设 $r_n : X \to C_n$ 是一个收缩映射。给定由 $0$ 和 $1$ 组成的序列 $a_1, a_2, \dots$，证明存在 $X$ 中的一条闭路 $f$，使得对每个 $n$，元素 $(r_n)_*[f]$ 平凡当且仅当 $a_n = 0$。］
+\end{enumerate}

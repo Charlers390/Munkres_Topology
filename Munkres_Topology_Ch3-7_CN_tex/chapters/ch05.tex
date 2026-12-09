@@ -1,0 +1,302 @@
+\chapter{吉洪诺夫定理}
+
+现在我们回到第 3 章遗留的一个问题。我们将证明\textbf{吉洪诺夫定理}（Tychonoff theorem），它断言任意多个紧空间的乘积是紧的。证明用到了佐恩引理（Zorn's lemma，见 §11）；习题中还勾勒了另一个基于良序定理的证明。
+
+吉洪诺夫定理对分析学家极为有用（对几何学家而言用处略小）。我们将在 §38 中应用它来构造完全正则空间的斯通--切赫紧化，并在 §47 中应用它来证明阿斯科利定理的一般形式。
+
+%% ============================================================================
+\msection{37}{吉洪诺夫定理}
+
+与乌雷松引理一样，吉洪诺夫定理也是我们所说的“深刻”定理。它的证明包含的不是一个而是若干个独创性思想，绝非显而易见。在进入正式证明之前，我们先较详细地讨论证明中的核心思想。
+
+在第 3 章中，我们证明了两个紧空间的乘积 $X \times Y$ 是紧的。对那个证明而言，紧致性的开覆盖表述相当令人满意：给定 $X \times Y$ 由基元素构成的开覆盖，我们用有限多个元素覆盖每个切片 $x \times Y$，并由此构造出 $X \times Y$ 的有限覆盖。要把这种方法推广到任意多个紧空间的乘积则相当棘手，必须对指标集进行良序化并使用超限归纳法（见习题 5）。另一种途径是放弃开覆盖，转而利用紧致性的闭集表述并结合佐恩引理来处理这一问题。
+
+为了看清这一思路如何运作，先考虑最简单的情形：两个紧空间的乘积 $X_1 \times X_2$。设 $\mathcal{A}$ 是 $X_1 \times X_2$ 中具有有限交性质的闭子集族。考虑投影映射 $\pi_1 : X_1 \times X_2 \to X_1$。$X_1$ 的子集族 $\{\pi_1(A) \mid A \in \mathcal{A}\}$ 也具有有限交性质，它们的闭包族 $\{\overline{\pi_1(A)}\}$ 同样如此。$X_1$ 的紧致性保证了所有集合 $\overline{\pi_1(A)}$ 的交集非空。选取属于此交集的一点 $x_1$；类似地，选取属于所有集合 $\overline{\pi_2(A)}$ 的一点 $x_2$。我们很自然地希望得出点 $x_1 \times x_2$ 属于 $\bigcap_{A \in \mathcal{A}} A$，那样定理就证完了。
+
+但遗憾的是这并不成立。考虑如下例子：取 $X_1 = X_2 = [0, 1]$，令族 $\mathcal{A}$ 由所有以点 $p = (\frac{1}{3}, \frac{1}{3})$ 和 $q = (\frac{1}{2}, \frac{2}{3})$ 为焦点的椭圆所围成的闭椭圆区域组成。显然 $\mathcal{A}$ 具有有限交性质。现在我们在 $\bigcap \{\pi_1(A) \mid A \in \mathcal{A}\}$ 中任取一点 $x_1$：区间 $[\frac{1}{3}, \frac{1}{2}]$ 中的任何点都可以，譬如取 $x_1 = \frac{1}{2}$。类似地，在 $\bigcap \{\pi_2(A) \mid A \in \mathcal{A}\}$ 中任取一点 $x_2$：区间 $[\frac{1}{3}, \frac{2}{3}]$ 中的任何点都可以，譬如取 $x_2 = \frac{1}{2}$。这是一个糟糕的选择，因为点 $x_1 \times x_2 = \frac{1}{2} \times \frac{1}{2}$ 并不属于所有集合 $A$ 的交（交集是线段 $pq$）。
+
+\mfig[0.44]{fig_37_1}{图 37.1}
+
+“啊哈！”你会说，“你选坏了。如果在选了 $x_1 = \frac{1}{2}$ 之后你选 $x_2 = \frac{2}{3}$，你就能找到 $\bigcap_{A \in \mathcal{A}} A$ 中的点了。”我们这个试探性证明的症结在于：它在选取 $x_1$ 和 $x_2$ 时给了我们太大的自由度，以至于允许我们做出“坏”选择而不是“好”选择。
+
+怎样修改证明才能避免这一困难呢？
+
+这个问题引出了证明的第二个核心思想：也许如果我们把集族 $\mathcal{A}$ 扩大（当然要保持有限交性质），这种扩大就会对 $x_1$ 和 $x_2$ 的选择施加足够强的限制，迫使我们做出“正确”的选择。举例来说，在前面的例子中，假设我们把族 $\mathcal{A}$ 扩大为族 $\mathcal{D}$，它由所有以 $p = (\frac{1}{3}, \frac{1}{3})$ 为一个焦点、以线段 $pq$ 上任意一点为另一焦点的椭圆所围成的闭椭圆区域组成。新族 $\mathcal{D}$ 仍然具有有限交性质；但如果你试图在 $\bigcap_{D \in \mathcal{D}} \pi_1(D)$ 中选取 $x_1$，唯一可能的选择就是 $x_1 = \frac{1}{3}$。类似地，$x_2$ 唯一可能的选择也是 $\frac{1}{3}$。而 $\frac{1}{3} \times \frac{1}{3}$ 确实属于每个集合 $D$，从而属于每个集合 $A$。换句话说，将族 $\mathcal{A}$ 扩大为族 $\mathcal{D}$ 迫使我们做出了恰当的选择。
+
+\mfig[0.44]{fig_37_2}{图 37.2}
+
+当然，在这个例子中我们是精心挑选了 $\mathcal{D}$ 才让证明得以成立的。在一般情况下，我们怎么指望能正确地选出 $\mathcal{D}$ 呢？这就引出了证明的第三个核心思想：为什么不干脆选取一个“尽可能大”的族 $\mathcal{D}$——使得没有任何严格更大的族仍具有有限交性质——然后看看这样的 $\mathcal{D}$ 是否奏效？这样的族 $\mathcal{D}$ 是否存在绝非显而易见，为了证明其存在性，我们必须求助于佐恩引理。但一旦证明了 $\mathcal{D}$ 的存在性，我们实际上就能证明 $\mathcal{D}$ 足够大，足以迫使我们做出正确的选择。
+
+最后一点说明：在上述讨论中，假定族 $\mathcal{A}$ 的元素是闭集其实是无关紧要的。因为即使 $A \in \mathcal{A}$ 是闭集，$\pi_1(A)$ 未必是闭集，所以我们本来就必须取其闭包才能应用紧致性的闭集表述。因此，我们不妨直接从 $X$ 的任意一族具有有限交性质的子集出发，去证明它们闭包的交集非空。这种做法实际上更加方便。
+
+\begin{mthm}{引理 37.1}
+设 $X$ 是一个集合，$\mathcal{A}$ 是 $X$ 的一族具有有限交性质的子集。则存在 $X$ 的一族子集 $\mathcal{D}$，满足 $\mathcal{D}$ 包含 $\mathcal{A}$、$\mathcal{D}$ 具有有限交性质，且 $X$ 的任何真包含 $\mathcal{D}$ 的子集族都不具有此性质。
+\end{mthm}
+
+满足本引理结论的族 $\mathcal{D}$ 通常称为\textbf{关于有限交性质极大的}（maximal with respect to the finite intersection property）。
+
+\begin{mproof}
+不出所料，我们使用佐恩引理来构造 $\mathcal{D}$。佐恩引理断言：给定一个严格偏序集 $\mathbb{A}$，如果它的每个全序子集都有上界，则 $\mathbb{A}$ 本身有极大元。
+
+我们将要对其应用佐恩引理的集合 $\mathbb{A}$ 既不是 $X$ 的子集，甚至也不是 $X$ 的子集族，而是一个以其元素为“$X$ 的子集族”的集合。在本证明中，我们把元素为 $X$ 的子集族的集合称为“超族”（superset），并用空心字母表示。记号总结如下：
+\begin{itemize}
+\item $c$ 是 $X$ 的一个元素；
+\item $C$ 是 $X$ 的一个子集；
+\item $\mathcal{C}$ 是 $X$ 的一族子集；
+\item $\mathbb{C}$ 是一个超族，其元素是 $X$ 的子集族。
+\end{itemize}
+
+按假设，我们有 $X$ 的一族具有有限交性质的子集 $\mathcal{A}$。设 $\mathbb{A}$ 是由所有满足 $\mathcal{B} \supset \mathcal{A}$ 且具有有限交性质的 $X$ 之子集族 $\mathcal{B}$ 组成的超族。我们以真包含关系 $\subsetneq$ 作为 $\mathbb{A}$ 上的严格偏序。为证本引理，只需证明 $\mathbb{A}$ 有极大元 $\mathcal{D}$。
+
+为应用佐恩引理，我们必须证明：若 $\mathbb{B}$ 是 $\mathbb{A}$ 中关于真包含关系全序的子超族，则 $\mathbb{B}$ 在 $\mathbb{A}$ 中有上界。事实上，我们将证明属于 $\mathbb{B}$ 的所有族的并
+\[
+\mathcal{C} = \bigcup_{\mathcal{B} \in \mathbb{B}} \mathcal{B}
+\]
+是 $\mathbb{A}$ 中的一个元素，于是它就是 $\mathbb{B}$ 所求的上界。
+
+为证 $\mathcal{C} \in \mathbb{A}$，需证 $\mathcal{C} \supset \mathcal{A}$ 且 $\mathcal{C}$ 具有有限交性质。显然 $\mathcal{C}$ 包含 $\mathcal{A}$，因为 $\mathbb{B}$ 的每个元素都包含 $\mathcal{A}$。为证 $\mathcal{C}$ 具有有限交性质，设 $C_1, \ldots, C_n$ 是 $\mathcal{C}$ 中的元素。因 $\mathcal{C}$ 是 $\mathbb{B}$ 中元素的并，对每个 $i$ 存在 $\mathcal{B}_i \in \mathbb{B}$ 使得 $C_i \in \mathcal{B}_i$。子超族 $\{\mathcal{B}_1, \ldots, \mathcal{B}_n\}$ 包含于 $\mathbb{B}$，故关于真包含关系全序；又因它是有限的，故有最大元，即存在指标 $k$ 使得对 $i = 1, \ldots, n$ 都有 $\mathcal{B}_i \subset \mathcal{B}_k$。于是所有集合 $C_1, \ldots, C_n$ 都是 $\mathcal{B}_k$ 的元素。因为 $\mathcal{B}_k$ 具有有限交性质，集合 $C_1, \ldots, C_n$ 的交非空，证毕。
+\end{mproof}
+
+\begin{mthm}{引理 37.2}
+设 $X$ 是一个集合，$\mathcal{D}$ 是 $X$ 的关于有限交性质极大的子集族。则：
+\begin{enumerate}
+\item[(a)] $\mathcal{D}$ 中任意有限多个元素的交仍属于 $\mathcal{D}$。
+\item[(b)] 若 $A$ 是 $X$ 的子集且与 $\mathcal{D}$ 的每个元素都相交，则 $A$ 属于 $\mathcal{D}$。
+\end{enumerate}
+\end{mthm}
+
+\begin{mproof}
+\begin{enumerate}
+\item[(a)] 设 $B$ 等于 $\mathcal{D}$ 中有限多个元素的交。将 $B$ 添加到 $\mathcal{D}$ 中，定义族 $\mathcal{E} = \mathcal{D} \cup \{B\}$。我们证明 $\mathcal{E}$ 具有有限交性质，于是 $\mathcal{D}$ 的极大性蕴含 $\mathcal{E} = \mathcal{D}$，从而 $B \in \mathcal{D}$。
+
+任取 $\mathcal{E}$ 中有限多个元素。如果其中不含 $B$，则因为 $\mathcal{D}$ 具有有限交性质，它们的交非空；如果其中包含 $B$，则它们的交形如 $D_1 \cap \cdots \cap D_m \cap B$。因为 $B$ 等于 $\mathcal{D}$ 中有限多个元素的交，所以此交集非空。
+\item[(b)] 给定 $A$，定义 $\mathcal{E} = \mathcal{D} \cup \{A\}$。我们证明 $\mathcal{E}$ 具有有限交性质，从而得出 $A \in \mathcal{D}$。任取 $\mathcal{E}$ 中有限多个元素。如果其中不含 $A$，它们的交自动非空；否则，它们的交形如 $D_1 \cap \cdots \cap D_n \cap A$。由 (a) 知 $D_1 \cap \cdots \cap D_n \in \mathcal{D}$，故由假设该交集非空。
+\end{enumerate}
+\end{mproof}
+
+\begin{mthm}{定理 37.3（吉洪诺夫定理，Tychonoff theorem）}
+任意多个紧空间的乘积在乘积拓扑下是紧的。
+\end{mthm}
+
+\begin{mproof}
+设 $X = \prod_{\alpha \in J} X_\alpha$，其中每个空间 $X_\alpha$ 都是紧的。设 $\mathcal{A}$ 是 $X$ 的一族具有有限交性质的子集。我们证明交集 $\bigcap_{A \in \mathcal{A}} \bar{A}$ 非空，由此推出 $X$ 是紧的。
+
+应用引理 37.1，选取 $X$ 的子集族 $\mathcal{D}$ 使得 $\mathcal{D} \supset \mathcal{A}$ 且 $\mathcal{D}$ 关于有限交性质极大。只需证明交集 $\bigcap_{D \in \mathcal{D}} \bar{D}$ 非空即可。
+
+给定 $\alpha \in J$，照例设 $\pi_\alpha : X \to X_\alpha$ 为投影映射。考虑 $X_\alpha$ 的子集族
+\[
+\{\pi_\alpha(D) \mid D \in \mathcal{D}\}。
+\]
+因为 $\mathcal{D}$ 具有有限交性质，此族也具有有限交性质。由 $X_\alpha$ 的紧致性，对每个 $\alpha$ 可以选取 $X_\alpha$ 中的一点 $x_\alpha$，使得
+\[
+x_\alpha \in \bigcap_{D \in \mathcal{D}} \overline{\pi_\alpha(D)}。
+\]
+令 $x = (x_\alpha)_{\alpha \in J}$ 为 $X$ 中的点。我们将证明对每个 $D \in \mathcal{D}$ 都有 $x \in \bar{D}$，从而证明完成。
+
+首先证明：若 $\pi_\beta^{-1}(U_\beta)$ 是包含 $x$ 的（$X$ 乘积拓扑的）任意子基元素，则 $\pi_\beta^{-1}(U_\beta)$ 与 $\mathcal{D}$ 的每个元素相交。集合 $U_\beta$ 是 $x_\beta$ 在 $X_\beta$ 中的邻域。按定义 $x_\beta \in \overline{\pi_\beta(D)}$，故 $U_\beta$ 与 $\pi_\beta(D)$ 相交于某点 $\pi_\beta(y)$（其中 $y \in D$）。由此可得 $y \in \pi_\beta^{-1}(U_\beta) \cap D$。
+
+由引理 37.2(b)，包含 $x$ 的每个子基元素都属于 $\mathcal{D}$；再由引理 37.2(a)，包含 $x$ 的每个基元素都属于 $\mathcal{D}$。因为 $\mathcal{D}$ 具有有限交性质，这意味着包含 $x$ 的每个基元素都与 $\mathcal{D}$ 的每个元素相交；因此对每个 $D \in \mathcal{D}$ 都有 $x \in \bar{D}$，证毕。
+\end{mproof}
+
+\begin{mexercises}
+\item 设 $X$ 是拓扑空间，$\mathcal{D}$ 是 $X$ 的关于有限交性质极大的子集族。
+  \begin{enumerate}
+  \item[(a)] 证明对每个 $D \in \mathcal{D}$ 都有 $x \in \bar{D}$，当且仅当 $x$ 的每个邻域都属于 $\mathcal{D}$。哪个方向的蕴含用到了 $\mathcal{D}$ 的极大性？
+  \item[(b)] 设 $D \in \mathcal{D}$。证明若 $A \supset D$，则 $A \in \mathcal{D}$。
+  \item[(c)] 证明若 $X$ 满足 $T_1$ 公理，则至多有一点属于 $\bigcap_{D \in \mathcal{D}} \bar{D}$。
+  \end{enumerate}
+\item 如果 $X$ 的子集族 $\mathcal{A}$ 中任意可数个元素的交都非空，则称 $\mathcal{A}$ 具有\textbf{可数交性质}（countable intersection property）。证明 $X$ 是林德勒夫空间，当且仅当对 $X$ 中每一族具有可数交性质的子集族 $\mathcal{A}$，交集 $\bigcap_{A \in \mathcal{A}} \bar{A}$ 非空。
+\item 考虑以下三个命题：
+  \begin{enumerate}
+  \item[(i)] 若 $X$ 是集合，$\mathcal{A}$ 是 $X$ 的具有可数交性质的子集族，则存在子集族 $\mathcal{D} \supset \mathcal{A}$ 关于可数交性质极大。
+  \item[(ii)] 假设 $\mathcal{D}$ 关于可数交性质极大。则 $\mathcal{D}$ 中元素的可数交属于 $\mathcal{D}$；而且若 $X$ 的子集 $A$ 与 $\mathcal{D}$ 的每个元素都相交，则 $A \in \mathcal{D}$。
+  \item[(iii)] 林德勒夫空间的乘积是林德勒夫空间。
+  \end{enumerate}
+  \begin{enumerate}
+  \item[(a)] 证明 (i) 和 (ii) 合起来蕴含 (iii)。
+  \item[(b)] 证明 (ii) 成立。
+  \item[(c)] 林德勒夫空间的乘积未必是林德勒夫空间（见 §30），因此 (i) 不成立。如果试图把引理 37.1 的证明推广到可数交性质，证明会在哪一步失效？
+  \end{enumerate}
+\item 下面是另一个证明使用佐恩引理的定理。回忆若 $A$ 是空间且 $x, y \in A$，如果不存在 $A$ 分解为 $A$ 中两个不相交开集的分离 $A = C \cup D$ 使得 $x \in C$ 且 $y \in D$，则称 $x$ 和 $y$ 属于 $A$ 的同一个拟连通分支。
+
+  \textbf{定理}：设 $X$ 是紧豪斯多夫空间。则 $x$ 和 $y$ 属于 $X$ 的同一个拟连通分支，当且仅当它们属于 $X$ 的同一个连通分支。
+  \begin{enumerate}
+  \item[(a)] 设 $\mathcal{A}$ 为所有满足“$x$ 和 $y$ 落在 $A$ 的同一个拟连通分支中”的 $X$ 之闭子空间 $A$ 构成的族。设 $\mathcal{B}$ 是 $\mathcal{A}$ 中关于真包含关系全序的子族。证明 $\mathcal{B}$ 中元素的交属于 $\mathcal{A}$。［提示：比较 §26 习题 11。］
+  \item[(b)] 证明 $\mathcal{A}$ 有极小元 $D$。
+  \item[(c)] 证明 $D$ 是连通的。
+  \end{enumerate}
+\item[*5.] 下面是吉洪诺夫定理的一个依赖良序定理而非佐恩引理的证明。先证明管引理的如下版本，再证明定理。
+
+  \textbf{引理}：设 $\mathcal{A}$ 是乘积空间 $X \times Y$ 拓扑的一族基元素，且 $\mathcal{A}$ 没有任何有限子族覆盖 $X \times Y$。若 $X$ 紧致，则存在点 $x \in X$，使得 $\mathcal{A}$ 没有任何有限子族覆盖切片 $\{x\} \times Y$。
+
+  \textbf{定理}：任意多个紧空间的乘积在乘积拓扑下是紧的。
+
+  \emph{证明框架}：设 $\{X_\alpha\}_{\alpha \in J}$ 是一指标族紧空间，$X = \prod_{\alpha \in J} X_\alpha$，$\pi_\alpha : X \to X_\alpha$ 为投影映射。一次性将 $J$ 良序化，使得 $J$ 有最大元。
+  \begin{enumerate}
+  \item[(a)] 设 $\beta \in J$，假定对所有 $i < \beta$ 已给定点 $p_i \in X_i$。对任意 $\alpha < \beta$，令 $Y_\alpha = \{x \mid \text{对 } i \le \alpha \text{ 有 } \pi_i(x) = p_i\}$。注意当 $\alpha < \alpha'$ 时 $Y_\alpha \supset Y_{\alpha'}$。证明若 $\mathcal{A}$ 是 $X$ 的一族有限基元素且覆盖空间 $Z_\beta = \bigcap_{\alpha < \beta} Y_\alpha = \{x \mid \text{对 } i < \beta \text{ 有 } \pi_i(x) = p_i\}$，则 $\mathcal{A}$ 实际上对某个 $\alpha < \beta$ 覆盖 $Y_\alpha$。［提示：若 $\beta$ 在 $J$ 中有紧前元，取 $\alpha$ 为该紧前元。否则，对每个 $A \in \mathcal{A}$，设 $J_A$ 为使 $\pi_i(A) \neq X_i$ 的指标 $i < \beta$ 的集合；对 $A \in \mathcal{A}$ 的并 $\bigcup J_A$ 是有限集，取 $\alpha$ 为此并集的最大元。］
+  \item[(b)] 假设 $\mathcal{A}$ 是 $X$ 的一族基元素，且没有有限子族覆盖 $X$。证明可以对所有 $i$ 选取点 $p_i \in X_i$，使得对每个 $\alpha$，(a) 中定义的空间 $Y_\alpha$ 都不能被 $\mathcal{A}$ 有限覆盖。当 $\alpha$ 取 $J$ 的最大元时即得矛盾。［提示：若 $\alpha$ 是 $J$ 的最小元，用上面的引理选 $p_\alpha$；若对所有 $i < \beta$ 已定义 $p_i$，注意由 (a) 知 $Z_\beta$ 不能被 $\mathcal{A}$ 有限覆盖，再用引理找 $p_\beta$。］
+  \end{enumerate}
+\end{mexercises}
+
+%% ============================================================================
+\msection{38}{斯通--切赫紧化}
+
+我们已经研究过一种紧化拓扑空间 $X$ 的方法——单点紧化（§29），它在某种意义上是 $X$ 的“极小”紧化。现在我们研究 $X$ 的\textbf{斯通--切赫紧化}（Stone--\v{C}ech compactification），它在某种意义上是 $X$ 的“极大”紧化。它由 M. Stone 与 E. \v{C}ech 在 1937 年各自独立构造，在现代分析中有诸多应用，不过这些应用超出了本书的范围。
+
+我们回忆如下定义：
+
+\begin{mdef}
+空间 $X$ 的一个\textbf{紧化}（compactification）是指包含 $X$ 作为子空间且满足 $\bar{X} = Y$ 的紧豪斯多夫空间 $Y$。如果存在同胚 $h : Y_1 \to Y_2$ 使得对每个 $x \in X$ 都有 $h(x) = x$，则称 $X$ 的两个紧化 $Y_1$ 和 $Y_2$ 是\textbf{等价的}（equivalent）。
+\end{mdef}
+
+若 $X$ 有紧化 $Y$，则作为完全正则空间 $Y$ 的子空间，$X$ 必然完全正则。反之，若 $X$ 完全正则，则 $X$ 有紧化：因为对某个 $J$，$X$ 可以嵌入紧豪斯多夫空间 $[0, 1]^J$ 中，而任何这样的嵌入都诱导出 $X$ 的一个紧化，如下列引理所示：
+
+\begin{mthm}{引理 38.1}
+设 $X$ 是空间，假设 $h : X \to Z$ 是 $X$ 到紧豪斯多夫空间 $Z$ 的嵌入。则存在对应的 $X$ 的紧化 $Y$，使得存在嵌入 $H : Y \to Z$ 在 $X$ 上等于 $h$。紧化 $Y$ 在等价意义下唯一确定。
+\end{mthm}
+
+我们称 $Y$ 为\textbf{由嵌入 $h$ 诱导的紧化}（compactification induced by the imbedding $h$）。
+
+\begin{mproof}
+给定 $h$，设 $X_0$ 表示 $Z$ 的子空间 $h(X)$，$Y_0$ 表示 $X_0$ 在 $Z$ 中的闭包。则 $Y_0$ 是紧豪斯多夫空间且 $\bar{X}_0 = Y_0$，因此 $Y_0$ 是 $X_0$ 的紧化。
+
+现在我们构造包含 $X$ 的空间 $Y$，使得偶对 $(X, Y)$ 同胚于偶对 $(X_0, Y_0)$。选取与 $X$ 不相交的集合 $A$，使其在某个双射 $k : A \to Y_0 - X_0$ 下与 $Y_0 - X_0$ 一一对应。定义 $Y = X \cup A$，并定义双射 $H : Y \to Y_0$ 为
+\[
+H(x) = h(x) \quad (x \in X), \qquad H(a) = k(a) \quad (a \in A)。
+\]
+然后通过规定“$U$ 在 $Y$ 中开当且仅当 $H(U)$ 在 $Y_0$ 中开”来赋予 $Y$ 拓扑。映射 $H$ 自动成为同胚；又因为 $H$ 限制在 $Y$ 的子空间 $X$ 上等于同胚 $h$，所以 $X$ 是 $Y$ 的子空间。将 $H$ 的值域扩大到 $Z$，即得到所求的 $Y$ 到 $Z$ 的嵌入。
+
+现设对 $i = 1, 2$，$Y_i$ 是 $X$ 的紧化且 $H_i : Y_i \to Z$ 是扩张 $h$ 的嵌入。$H_i$ 将 $X$ 映满 $h(X) = X_0$。由 $H_i$ 连续，必有 $H_i(Y_i) \subset \bar{X}_0$；又因 $H_i(Y_i)$ 包含 $X_0$ 且紧致（从而闭），故包含 $\bar{X}_0$。因此 $H_i(Y_i) = \bar{X}_0$，从而 $H_2^{-1} \circ H_1$ 给出 $Y_1$ 到 $Y_2$ 的同胚且在 $X$ 上为恒等映射。
+\end{mproof}
+
+一般而言，紧化一个给定空间 $X$ 有许多不同方式。例如考虑开区间 $X = (0, 1)$ 的如下几种紧化：
+
+\begin{mexample}{1}
+取 $\R^2$ 中的单位圆周 $S^1$，令 $h : (0, 1) \to S^1$ 为映射 $h(t) = (\cos 2\pi t) \times (\sin 2\pi t)$。由嵌入 $h$ 诱导的紧化等价于 $X$ 的单点紧化。
+\end{mexample}
+
+\begin{mexample}{2}
+取 $Y = [0, 1]$。则 $Y$ 是 $X$ 的紧化，它是通过在 $(0, 1)$ 的两端各添加一个点得到的。
+\end{mexample}
+
+\begin{mexample}{3}
+考虑 $\R^2$ 中的正方形 $[-1, 1]^2$，令 $h : (0, 1) \to [-1, 1]^2$ 为映射 $h(x) = x \times \sin(1/x)$。空间 $Y_0 = \overline{h(X)}$ 是拓扑学家的正弦曲线（见 §24 例 7）。嵌入 $h$ 诱导出 $(0, 1)$ 的一种与前两种截然不同的紧化：它在 $(0, 1)$ 的右端添加一个点，而在左端添加了一整条线段上的点！
+\end{mexample}
+
+研究紧化时出现的一个基本问题是：
+\begin{quote}
+如果 $Y$ 是 $X$ 的紧化，定义在 $X$ 上的实值连续函数 $f$ 在什么条件下可以连续扩张到 $Y$ 上？
+\end{quote}
+如果 $f$ 可扩张，它必须是有界的，因为它的扩张将紧空间 $Y$ 映入 $\R$，从而必然有界。但仅有界在一般情况下是不够的，考虑下例：
+
+\begin{mexample}{4}
+设 $X = (0, 1)$。对于例 1 给出的 $X$ 的单点紧化，有界连续函数 $f : (0, 1) \to \R$ 可扩张到此紧化，当且仅当极限 $\lim_{x \to 0^+} f(x)$ 与 $\lim_{x \to 1^-} f(x)$ 都存在且相等。
+
+对于例 2 考虑的 $X$ 的“两点紧化”，函数 $f$ 可扩张，当且仅当上述两个极限各自存在。
+
+对于例 3 的紧化，可扩张的函数类更广。容易看出若上述两极限都存在，则 $f$ 可扩张；但函数 $f(x) = \sin(1/x)$ 也可以扩张到此紧化：设 $H$ 是 $Y$ 到 $\R^2$ 的嵌入且在子空间 $X$ 上等于 $h$，则复合映射
+\[
+Y \xrightarrow{\;H\;} \R \times \R \xrightarrow{\;\pi_2\;} \R
+\]
+就是 $f$ 所求的扩张，因为对 $x \in X$ 有 $H(x) = h(x) = x \times \sin(1/x)$，故 $\pi_2(H(x)) = \sin(1/x)$。
+\end{mexample}
+
+最后一个紧化有一点特别值得注意：我们是通过选取分量函数为 $x$ 和 $\sin(1/x)$ 的嵌入 $h : (0, 1) \to \R^2$ 来构造它的，结果发现函数 $x$ 和 $\sin(1/x)$ 都能扩张到这个紧化上。这启发我们：如果我们有定义在 $(0, 1)$ 上的一整族有界连续函数，不妨用它们作为分量函数把 $(0, 1)$ 嵌入某个 $\R^J$ 中，从而得到一个使族中每个函数都可扩张的紧化。
+
+这正是\textbf{斯通--切赫紧化}的基本思想。其构造如下：
+
+\begin{mthm}{定理 38.2}
+设 $X$ 是完全正则空间。存在 $X$ 的紧化 $Y$，具有如下性质：每个有界连续映射 $f : X \to \R$ 都唯一地扩张为 $Y$ 到 $\R$ 的连续映射。
+\end{mthm}
+
+\begin{mproof}
+设 $\{f_\alpha\}_{\alpha \in J}$ 是 $X$ 上全体有界实值连续函数组成的族，以某个指标集 $J$ 指标化。对每个 $\alpha \in J$，选取 $\R$ 中包含 $f_\alpha(X)$ 的闭区间 $I_\alpha$；为确定起见，取 $I_\alpha = [\inf f_\alpha(X), \sup f_\alpha(X)]$。然后定义 $h : X \to \prod_{\alpha \in J} I_\alpha$ 为
+\[
+h(x) = (f_\alpha(x))_{\alpha \in J}。
+\]
+由吉洪诺夫定理，$\prod I_\alpha$ 是紧的。因 $X$ 完全正则，函数族 $\{f_\alpha\}$ 在 $X$ 中分离点与闭集；故由定理 34.2，映射 $h$ 是嵌入。
+
+设 $Y$ 是由嵌入 $h$ 诱导的 $X$ 的紧化，于是存在嵌入 $H : Y \to \prod I_\alpha$ 在 $Y$ 的子空间 $X$ 上等于 $h$。
+
+给定 $X$ 上任意有界实值连续函数 $f$，我们证明它可扩张到 $Y$。函数 $f$ 属于族 $\{f_\alpha\}_{\alpha \in J}$，故对某个指标 $\beta$ 有 $f = f_\beta$。设 $\pi_\beta : \prod I_\alpha \to I_\beta$ 是投影映射，则连续映射 $\pi_\beta \circ H : Y \to I_\beta$ 就是 $f$ 所求的扩张，因为对 $x \in X$ 有
+\[
+\pi_\beta(H(x)) = \pi_\beta(h(x)) = \pi_\beta((f_\alpha(x))_{\alpha \in J}) = f_\beta(x)。
+\]
+扩张的唯一性由下面的引理得出。
+\end{mproof}
+
+\begin{mthm}{引理 38.3}
+设 $A \subset X$，$f : A \to Z$ 是 $A$ 到豪斯多夫空间 $Z$ 的连续映射。则 $f$ 至多有一个连续扩张 $g : \bar{A} \to Z$。
+\end{mthm}
+
+\begin{mproof}
+本引理是 §18 的一道习题，在此给出证明。假设 $g, g' : \bar{A} \to Z$ 是 $f$ 的两个不同扩张，取 $x$ 使得 $g(x) \neq g'(x)$。设 $U$ 和 $U'$ 分别是 $g(x)$ 和 $g'(x)$ 的不相交邻域。选取 $x$ 的邻域 $V$ 使得 $g(V) \subset U$ 且 $g'(V) \subset U'$。$V$ 与 $A$ 必交于某点 $y$，于是 $g(y) \in U$ 且 $g'(y) \in U'$。但因 $y \in A$，有 $g(y) = f(y) = g'(y)$，与 $U, U'$ 不相交矛盾。
+\end{mproof}
+
+\begin{mthm}{定理 38.4}
+设 $X$ 是完全正则空间，$Y$ 是满足定理 38.2 扩张性质的 $X$ 的紧化。给定从 $X$ 到紧豪斯多夫空间 $C$ 的任意连续映射 $f : X \to C$，映射 $f$ 唯一地扩张为连续映射 $g : Y \to C$。
+\end{mthm}
+
+\begin{mproof}
+注意 $C$ 完全正则，故对某个 $J$ 可嵌入 $[0, 1]^J$ 中，因此不妨假定 $C \subset [0, 1]^J$。于是映射 $f$ 的每个分量函数 $f_\alpha$ 都是 $X$ 上的有界实值连续函数；由假设，$f_\alpha$ 可扩张为 $Y$ 到 $\R$ 的连续映射 $g_\alpha$。定义 $g : Y \to \R^J$ 为 $g(y) = (g_\alpha(y))_{\alpha \in J}$，因为 $\R^J$ 赋予乘积拓扑，故 $g$ 连续。实际上 $g$ 将 $Y$ 映入 $\R^J$ 的子空间 $C$ 中，因为由 $g$ 的连续性有
+\[
+g(Y) = g(\bar{X}) \subset \overline{g(X)} = \overline{f(X)} \subset \bar{C} = C。
+\]
+于是 $g$ 就是 $f$ 所求的扩张（唯一性由引理 38.3 保证）。
+\end{mproof}
+
+\begin{mthm}{定理 38.5}
+设 $X$ 是完全正则空间。若 $Y_1$ 和 $Y_2$ 是满足定理 38.2 扩张性质的两个 $X$ 的紧化，则 $Y_1$ 与 $Y_2$ 等价。
+\end{mthm}
+
+\begin{mproof}
+考虑包含映射 $j_2 : X \to Y_2$，它是 $X$ 到紧豪斯多夫空间 $Y_2$ 的连续映射。因为 $Y_1$ 具有扩张性质，由前一定理可将 $j_2$ 扩张为连续映射 $f_2 : Y_1 \to Y_2$。类似地，可将包含映射 $j_1 : X \to Y_1$ 扩张为连续映射 $f_1 : Y_2 \to Y_1$（因为 $Y_2$ 具有扩张性质且 $Y_1$ 是紧豪斯多夫空间）：
+\[
+\begin{array}{ccc}
+X & \subset & Y_1 \\
+j_2 \Big\downarrow & \swarrow f_2 & \\
+Y_2 & &
+\end{array}
+\qquad\qquad
+\begin{array}{ccc}
+X & \subset & Y_2 \\
+j_1 \Big\downarrow & \swarrow f_1 & \\
+Y_1 & &
+\end{array}
+\]
+复合映射 $f_1 \circ f_2 : Y_1 \to Y_1$ 满足对每个 $x \in X$ 有 $f_1(f_2(x)) = x$，因此 $f_1 \circ f_2$ 是恒等映射 $i_X : X \to X$ 的连续扩张。但 $Y_1$ 上的恒等映射也是 $i_X$ 的连续扩张。由扩张的唯一性（引理 38.3），$f_1 \circ f_2$ 必等于 $Y_1$ 上的恒等映射。类似地，$f_2 \circ f_1$ 必等于 $Y_2$ 上的恒等映射。因此 $f_1$ 和 $f_2$ 是同胚。
+\end{mproof}
+
+\begin{mdef}
+对每个完全正则空间 $X$，我们一次性地选定一个满足定理 38.2 扩张条件的 $X$ 的紧化，记作 $\beta(X)$，称为 $X$ 的\textbf{斯通--切赫紧化}（Stone--\v{C}ech compactification）。它的特征性质是：从 $X$ 到任何紧豪斯多夫空间 $C$ 的任意连续映射 $f : X \to C$ 都唯一地扩张为连续映射 $g : \beta(X) \to C$。
+\end{mdef}
+
+\begin{mexercises}
+\item 验证例 4 中的各项陈述。
+\item 证明由 $g(x) = \cos(1/x)$ 定义的有界连续函数 $g : (0, 1) \to \R$ 不能扩张到例 3 的紧化上。定义一个嵌入 $h : (0, 1) \to [0, 1]^3$，使得函数 $x$、$\sin(1/x)$ 和 $\cos(1/x)$ 都能扩张到由 $h$ 诱导的紧化上。
+\item 可度量化空间在什么条件下具有可度量化的紧化？
+\item 设 $Y$ 是 $X$ 的任意紧化，$\beta(X)$ 是斯通--切赫紧化。证明存在连续闭满射 $g : \beta(X) \to Y$，它在 $X$ 上等于恒等映射。（本题精确地说明了为什么我们称 $\beta(X)$ 为 $X$ 的“极大”紧化：它表明 $X$ 的每个紧化都等价于 $\beta(X)$ 的一个商空间。）
+\item \begin{enumerate}
+  \item[(a)] 证明定义在 $S_\Omega$ 上的每个实值连续函数都是“最终常值”（eventually constant）的。［提示：先证对每个 $\epsilon$，存在 $\alpha \in S_\Omega$ 使得对所有 $\beta > \alpha$ 有 $|f(\beta) - f(\alpha)| < \epsilon$；然后对 $n \in \Z_+$ 取 $\epsilon = 1/n$ 并考虑相应的点 $\alpha_n$。］
+  \item[(b)] 证明 $S_\Omega$ 的单点紧化与斯通--切赫紧化等价。
+  \item[(c)] 由此推出 $S_\Omega$ 的每个紧化都等价于其单点紧化。
+  \end{enumerate}
+\item 设 $X$ 完全正则。证明 $X$ 连通当且仅当 $\beta(X)$ 连通。［提示：若 $X = A \cup B$ 是 $X$ 的分离，在 $A$ 上令 $f(x) = 0$，在 $B$ 上令 $f(x) = 1$。］
+\item 设 $X$ 是离散空间，考虑空间 $\beta(X)$。
+  \begin{enumerate}
+  \item[(a)] 证明若 $A \subset X$，则 $\bar{A}$ 与 $\overline{X - A}$ 不相交（闭包在 $\beta(X)$ 中取）。
+  \item[(b)] 证明若 $U$ 在 $\beta(X)$ 中开，则 $\bar{U}$ 在 $\beta(X)$ 中开。
+  \item[(c)] 证明 $\beta(X)$ 是完全不连通的。
+  \end{enumerate}
+\item 证明 $\beta(\Z_+)$ 的基数至少与 $I^I$（其中 $I = [0, 1]$）一样大。［提示：空间 $I^I$ 有可数稠密子集。］
+\item \begin{enumerate}
+  \item[(a)] 若 $X$ 正规且 $y \in \beta(X) - X$，证明 $y$ 不是 $X$ 中任何点列的极限。
+  \item[(b)] 证明若 $X$ 完全正则且非紧，则 $\beta(X)$ 不可度量化。
+  \end{enumerate}
+\item 我们构造了一个对应 $X \mapsto \beta(X)$，将每个完全正则空间对应到其斯通--切赫紧化。现在对完全正则空间之间的每个连续映射 $f : X \to Y$，令 $\beta(f) : \beta(X) \to \beta(Y)$ 为扩张 $i \circ f$ 的唯一连续映射，其中 $i : Y \to \beta(Y)$ 是包含映射。验证：
+  \begin{enumerate}
+  \item[(i)] 若 $1_X : X \to X$ 是 $X$ 的恒等映射，则 $\beta(1_X)$ 是 $\beta(X)$ 的恒等映射。
+  \item[(ii)] 若 $f : X \to Y$ 且 $g : Y \to Z$，则 $\beta(g \circ f) = \beta(g) \circ \beta(f)$。
+  \end{enumerate}
+  （这些性质表明我们构造的对应是一个\textbf{函子}（functor）：它是从完全正则空间及其连续映射构成的“范畴”到紧豪斯多夫空间及其连续映射构成的“范畴”的函子。你在本书第二部分还会再次见到这些性质，它们在代数学和代数拓扑中都具有基础地位。）
+\end{mexercises}

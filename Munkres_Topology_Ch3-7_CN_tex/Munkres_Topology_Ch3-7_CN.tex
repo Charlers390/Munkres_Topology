@@ -1,0 +1,288 @@
+\documentclass[11pt, a4paper, oneside, openany]{book}
+
+% ==================== 语言与字体（LuaLaTeX） ====================
+\usepackage{fontspec}
+\usepackage{babel}
+\babelprovide[import, main]{chinese}
+\babelfont{rm}[AutoFakeSlant=0.18]{Noto Serif CJK SC}
+\babelfont{sf}[AutoFakeSlant=0.18]{Noto Sans CJK SC}
+\babelfont{tt}{Noto Sans Mono CJK SC}
+\setmainfont[AutoFakeSlant=0.18]{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\setmonofont{Noto Sans Mono CJK SC}
+
+% ==================== 数学与排版宏包 ====================
+\usepackage{amsmath, amssymb, amsthm, mathtools}
+\usepackage{geometry}
+\geometry{a4paper, top=25mm, bottom=25mm, left=25mm, right=25mm, headheight=14pt}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{booktabs, array, multicol}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+\usepackage[unicode, colorlinks=true, linkcolor=accentnavy, citecolor=accentteal, urlcolor=accentteal, bookmarksopen=true, bookmarksopenlevel=1]{hyperref}
+\usepackage{bookmark}
+
+\hypersetup{
+  pdftitle={拓扑学（第二版）第 3–7 章 中文译本},
+  pdfauthor={James R. Munkres},
+  pdfsubject={点集拓扑学：连通性、紧致性、可数性与分离公理、吉洪诺夫定理、度量化定理与仿紧性、完备度量空间与函数空间}
+}
+
+% ==================== 配色方案 ====================
+\definecolor{accentnavy}{HTML}{1B365D}
+\definecolor{accentteal}{HTML}{2B5B6C}
+\definecolor{accentgold}{HTML}{8C6239}
+\definecolor{mutedgray}{HTML}{555555}
+\definecolor{rulegray}{HTML}{CBD5E1}
+\definecolor{softbg}{HTML}{F5F8FB}
+
+% ==================== 行距与段落 ====================
+\linespread{1.28}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.5em}
+
+% ==================== 页眉与页脚 ====================
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{mutedgray}\sffamily\leftmark}
+\fancyhead[R]{\small\color{mutedgray}\sffamily\rightmark}
+\fancyfoot[C]{\small\color{mutedgray}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\small\color{mutedgray}\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+
+% ==================== 章节标题定制 ====================
+\makeatletter
+\renewcommand{\chaptermark}[1]{\markboth{第 \thechapter 章\quad #1}{}}
+\renewcommand{\sectionmark}[1]{}
+
+\def\@makechapterhead#1{%
+  \vspace*{12\p@}%
+  {\parindent \z@ \raggedright \normalfont
+    \ifnum \c@secnumdepth >\m@ne
+      \if@mainmatter
+        {\sffamily\bfseries\large\color{accentteal} 第 \thechapter 章}\par\nobreak
+        \vskip 6\p@
+      \fi
+    \fi
+    \interlinepenalty\@M
+    {\sffamily\bfseries\Huge\color{accentnavy} #1\par\nobreak}%
+    \vskip 10\p@
+    {\color{accentnavy}\hrule height 1.2pt}%
+    \vskip 24\p@
+  }}
+
+\def\@makeschapterhead#1{%
+  \vspace*{12\p@}%
+  {\parindent \z@ \raggedright \normalfont
+    \interlinepenalty\@M
+    {\sffamily\bfseries\Huge\color{accentnavy} #1\par\nobreak}%
+    \vskip 10\p@
+    {\color{accentnavy}\hrule height 1.2pt}%
+    \vskip 22\p@
+  }}
+
+% 目录标题
+\renewcommand{\contentsname}{目\quad 录}
+
+% 定制编号节：\msection{节号}{标题}
+\newcommand{\msection}[2]{%
+  \par\addvspace{22pt plus 6pt minus 4pt}%
+  \phantomsection
+  \addcontentsline{toc}{section}{\S#1\quad #2}%
+  \markright{\S#1\quad #2}%
+  {\noindent\sffamily\bfseries\Large\color{accentnavy}\S#1\quad #2\par\nobreak}%
+  \vspace{3pt}\noindent{\color{rulegray}\hrule height 0.6pt}%
+  \par\nobreak\vspace{8pt}%
+  \@afterheading
+}
+
+% 定制星号节：\msectionstar[可选脚注]{节号}{标题}
+\newcommand{\msectionstar}[3][]{%
+  \par\addvspace{22pt plus 6pt minus 4pt}%
+  \phantomsection
+  \addcontentsline{toc}{section}{*\S#2\quad #3}%
+  \markright{*\S#2\quad #3}%
+  {\noindent\sffamily\bfseries\Large\color{accentnavy}*\S#2\quad #3%
+    \if\relax\detokenize{#1}\relax\else\footnotemark\fi\par\nobreak}%
+  \if\relax\detokenize{#1}\relax\else\footnotetext{#1}\fi
+  \vspace{3pt}\noindent{\color{rulegray}\hrule height 0.6pt}%
+  \par\nobreak\vspace{8pt}%
+  \@afterheading
+}
+
+% 定制补充习题节：\msupp{标题}
+\newcommand{\msupp}[1]{%
+  \par\addvspace{22pt plus 6pt minus 4pt}%
+  \phantomsection
+  \addcontentsline{toc}{section}{*补充习题：#1}%
+  \markright{*补充习题：#1}%
+  {\noindent\sffamily\bfseries\Large\color{accentteal}*补充习题：#1\par\nobreak}%
+  \vspace{3pt}\noindent{\color{rulegray}\hrule height 0.6pt}%
+  \par\nobreak\vspace{8pt}%
+  \@afterheading
+}
+\makeatother
+
+% ==================== 定理、定义、例、证明与习题环境 ====================
+\newenvironment{mdef}{%
+  \par\addvspace{10pt plus 3pt minus 2pt}%
+  \noindent\textbf{\sffamily\color{accentteal}定义。}\hspace{0.3em}\ignorespaces
+}{%
+  \par\addvspace{10pt plus 3pt minus 2pt}%
+}
+
+\newenvironment{mthm}[1]{%
+  \par\addvspace{11pt plus 3pt minus 2pt}%
+  \begin{list}{}{%
+    \setlength{\leftmargin}{1.1em}%
+    \setlength{\rightmargin}{0.3em}%
+    \setlength{\topsep}{0pt}%
+    \setlength{\partopsep}{0pt}%
+    \setlength{\parsep}{3pt plus 1pt minus 1pt}%
+    \setlength{\listparindent}{2em}%
+  }%
+  \item[]\noindent{\color{accentnavy}\rule[0.1ex]{3pt}{0.85em}}\hspace{0.55em}\textbf{\sffamily\color{accentnavy}#1。}\hspace{0.3em}\ignorespaces
+}{%
+  \end{list}%
+  \par\addvspace{10pt plus 3pt minus 2pt}%
+}
+
+\newenvironment{mexample}[1]{%
+  \par\addvspace{9pt plus 3pt minus 2pt}%
+  \noindent\textbf{\sffamily\color{accentgold}例 #1。}\hspace{0.3em}\ignorespaces
+}{%
+  \par\addvspace{9pt plus 3pt minus 2pt}%
+}
+
+\newenvironment{mproof}{%
+  \begin{proof}[\normalfont\sffamily\bfseries\color{mutedgray}证明]%
+}{%
+  \end{proof}%
+}
+
+\newenvironment{mexercises}{%
+  \par\addvspace{18pt plus 4pt minus 3pt}%
+  {\noindent\sffamily\bfseries\large\color{accentteal}习\quad 题\par\nobreak}%
+  \vspace{2pt}\noindent{\color{rulegray}\hrule height 0.5pt}%
+  \par\nobreak\vspace{4pt}%
+  \begin{enumerate}%
+}{%
+  \end{enumerate}%
+  \par\addvspace{12pt}%
+}
+
+
+% ==================== 插图宏 ====================
+\newcommand{\mfig}[3][0.62]{%
+  \par\addvspace{9pt plus 3pt minus 2pt}%
+  \noindent\begin{minipage}{\linewidth}%
+    \centering
+    \includegraphics[width=#1\linewidth,height=0.34\textheight,keepaspectratio]{figures/#2}\par
+    \vspace{4pt}%
+    {\small\sffamily\color{mutedgray}#3}%
+  \end{minipage}%
+  \par\addvspace{9pt plus 3pt minus 2pt}%
+}
+\newcommand{\mfigpair}[4]{%
+  \par\addvspace{9pt plus 3pt minus 2pt}%
+  \noindent\begin{minipage}{\linewidth}%
+    \centering
+    \begin{minipage}[b]{0.47\linewidth}\centering
+      \includegraphics[width=0.92\linewidth,height=0.28\textheight,keepaspectratio]{figures/#1}\par
+      \vspace{4pt}{\small\sffamily\color{mutedgray}#2}%
+    \end{minipage}\hfill
+    \begin{minipage}[b]{0.47\linewidth}\centering
+      \includegraphics[width=0.92\linewidth,height=0.28\textheight,keepaspectratio]{figures/#3}\par
+      \vspace{4pt}{\small\sffamily\color{mutedgray}#4}%
+    \end{minipage}%
+  \end{minipage}%
+  \par\addvspace{9pt plus 3pt minus 2pt}%
+}
+
+% ==================== 常用数学宏 ====================
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\norm}[1]{\lVert #1 \rVert}
+\DeclareMathOperator{\Bd}{Bd}
+\DeclareMathOperator{\Int}{Int}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\Cl}{Cl}
+
+% 列表编号微调
+\renewcommand{\labelenumi}{\textbf{\arabic{enumi}.}}
+\renewcommand{\labelenumii}{(\alph{enumii})}
+
+% ==================== 正文开始 ====================
+\begin{document}
+
+\frontmatter
+
+% 封面页
+\begin{titlepage}
+  \centering
+  \vspace*{1.8cm}
+  {\color{accentnavy}\rule{\textwidth}{2pt}}
+  \vspace{1.2cm}
+
+  {\sffamily\large\color{accentteal} 经典数学教材中文译本}
+  \vspace{0.8cm}
+
+  {\sffamily\bfseries\fontsize{34}{42}\selectfont\color{accentnavy} 拓\quad 扑\quad 学}
+  \vspace{0.4cm}
+
+  {\Large\color{mutedgray} TOPOLOGY\quad (Second Edition)}
+  \vspace{0.9cm}
+
+  {\sffamily\bfseries\Large\color{accentteal} 第 3 章 至 第 7 章（\S 23 -- \S 47）}
+  \vspace{1.2cm}
+
+  {\color{rulegray}\rule{0.6\textwidth}{0.8pt}}
+  \vspace{1.0cm}
+
+  {\large 著\quad 者：James R.\ Munkres（麻省理工学院）}
+  \vspace{1.8cm}
+
+  \begin{minipage}{0.84\textwidth}
+    \small\color{mutedgray}
+    \textbf{\sffamily\color{accentnavy}收录内容：}\\[4pt]
+    \begin{tabular}{@{}l@{\quad}l@{}}
+      \textbf{第 3 章} & 连通性与紧致性（\S 23 -- \S 29，含补充习题：网）\\[3pt]
+      \textbf{第 4 章} & 可数性与分离公理（\S 30 -- \S 36，含补充习题：基础知识回顾）\\[3pt]
+      \textbf{第 5 章} & 吉洪诺夫定理（\S 37 -- \S 38）\\[3pt]
+      \textbf{第 6 章} & 度量化定理与仿紧性（\S 39 -- \S 42）\\[3pt]
+      \textbf{第 7 章} & 完备度量空间与函数空间（\S 43 -- \S 47）
+    \end{tabular}
+  \end{minipage}
+
+  \vfill
+  {\color{accentnavy}\rule{\textwidth}{1.5pt}}
+  \vspace{0.3cm}
+  {\footnotesize\color{mutedgray} 依据 Pearson Second Edition 原版全文完整翻译（含星号节、定理证明、例题与全部习题）}
+\end{titlepage}
+
+\setcounter{page}{1}
+\tableofcontents
+
+\mainmatter
+\setcounter{chapter}{2}
+
+\input{chapters/ch03}
+\input{chapters/ch04}
+\input{chapters/ch05}
+\input{chapters/ch06}
+\input{chapters/ch07}
+
+\end{document}

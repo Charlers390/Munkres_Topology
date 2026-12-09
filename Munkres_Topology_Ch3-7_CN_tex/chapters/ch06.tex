@@ -1,0 +1,489 @@
+\chapter{度量化定理与仿紧性}
+
+第 4 章的乌雷松度量化定理是迈向解答“拓扑空间何时可度量化？”这一问题的第一步——也是巨大的一步。它给出了空间 $X$ 可度量化的充分条件：正则且有可数基。但只要有希望证明更强的定理，数学家就永远不会满足。在当前问题中，人们希望通过寻找 $X$ 可度量化的充分必要条件（即与可度量化等价的条件）来加强该定理。
+
+我们知道，乌雷松度量化定理中的正则性假设是必要的，但可数基条件并非必要。因此最自然的做法就是尝试用某个较弱的条件来替代可数基条件。寻找这样一个条件是一项精细的工作：该条件必须足够强以蕴含可度量化，同时又必须足够弱以使所有可度量化空间都满足它。在这种问题中，发现恰当的假设就已经成功了一大半。
+
+由 J. Nagata（长田润一）和 Y. Smirnov（斯米尔诺夫）各自独立提出的条件涉及一个新概念——\textbf{局部有限性}（local finiteness）。如果空间 $X$ 的每一点都有一个仅与子集族 $\mathcal{A}$ 中有限多个元素相交的邻域，则称 $\mathcal{A}$ 是局部有限的。
+
+表达基 $\mathcal{B}$ 可数的一种方式是说 $\mathcal{B}$ 可以写成 $\mathcal{B} = \bigcup_{n \in \Z_+} \mathcal{B}_n$，其中每个族 $\mathcal{B}_n$ 都是有限的。用这种方式说 $\mathcal{B}$ 可数显得有些笨拙，但它提示了如何将其弱化。长田--斯米尔诺夫条件要求基 $\mathcal{B}$ 可以写成
+\[
+\mathcal{B} = \bigcup_{n \in \Z_+} \mathcal{B}_n,
+\]
+其中每个族 $\mathcal{B}_n$ 都是局部有限的。我们称这样的族 $\mathcal{B}$ 是\textbf{可数局部有限的}（countably locally finite）。令人惊讶的是，这个条件加上正则性恰好是 $X$ 可度量化的充分必要条件。我们将证明这一结果。
+
+拓扑学中还有另一个涉及局部有限性的概念，它是紧致性概念的推广，称为“\textbf{仿紧性}”（paracompactness）。尽管诞生时间相对较晚，它在数学的许多分支中都已证明极具威力。我们在这里引入它是为了给出空间 $X$ 可度量化的另一组充分必要条件：事实证明，$X$ 可度量化当且仅当它既是仿紧豪斯多夫空间又是局部可度量化空间。我们将在 §42 证明这一结论。
+
+本章中的若干节彼此独立，它们之间的依赖关系如下：
+\[
+\begin{array}{ccc}
+ & \text{§39 局部有限性} & \\
+\swarrow & & \searrow \\
+\text{§40 长田--斯米尔诺夫度量化定理} & & \text{§41 仿紧性} \\
+\searrow & & \swarrow \\
+ & \text{§42 斯米尔诺夫度量化定理} &
+\end{array}
+\]
+
+%% ============================================================================
+\msection{39}{局部有限性}
+
+本节我们证明局部有限族的一些基本性质，以及关于可度量化空间的一个关键引理。
+
+\begin{mdef}
+设 $X$ 是拓扑空间。如果 $X$ 的每一点都有一个仅与 $\mathcal{A}$ 中有限多个元素相交的邻域，则称 $X$ 的子集族 $\mathcal{A}$ 在 $X$ 中是\textbf{局部有限的}（locally finite）。
+\end{mdef}
+
+\begin{mexample}{1}
+区间族 $\mathcal{A} = \{(n, n + 2) \mid n \in \Z\}$ 在拓扑空间 $\R$ 中是局部有限的，读者可自行验证。另一方面，族 $\mathcal{B} = \{(0, 1/n) \mid n \in \Z_+\}$ 在 $(0, 1)$ 中局部有限，但在 $\R$ 中不是局部有限的；族 $\mathcal{C} = \{(1/(n + 1), 1/n) \mid n \in \Z_+\}$ 也是如此。
+\end{mexample}
+
+\begin{mthm}{引理 39.1}
+设 $\mathcal{A}$ 是 $X$ 的局部有限子集族。则：
+\begin{enumerate}
+\item[(a)] $\mathcal{A}$ 的任何子族都是局部有限的。
+\item[(b)] 由 $\mathcal{A}$ 中元素的闭包构成的族 $\mathcal{B} = \{\bar{A}\}_{A \in \mathcal{A}}$ 是局部有限的。
+\item[(c)] $\overline{\bigcup_{A \in \mathcal{A}} A} = \bigcup_{A \in \mathcal{A}} \bar{A}$。
+\end{enumerate}
+\end{mthm}
+
+\begin{mproof}
+(a) 是显然的。为证 (b)，注意任何与 $\bar{A}$ 相交的开集 $U$ 必然与 $A$ 相交。因此，若 $U$ 是 $x$ 的一个仅与 $\mathcal{A}$ 中有限多个元素 $A$ 相交的邻域，则 $U$ 至多与 $\mathcal{B}$ 中同样多个集合相交。（它可能与更少的 $\mathcal{B}$ 中集合相交，因为即使 $A_1 \neq A_2$，也可能有 $\bar{A}_1 = \bar{A}_2$。）
+
+为证 (c)，令 $Y = \bigcup_{A \in \mathcal{A}} A$。一般地总有 $\bigcup \bar{A} \subset \bar{Y}$；我们在局部有限性假设下证明反向包含。设 $x \in \bar{Y}$，取 $x$ 的邻域 $U$ 使其仅与 $\mathcal{A}$ 中有限多个元素相交，譬如 $A_1, \ldots, A_k$。我们断言 $x$ 属于集合 $\bar{A}_1, \ldots, \bar{A}_k$ 之一，从而属于 $\bigcup \bar{A}$。否则，集合 $U - \bar{A}_1 - \cdots - \bar{A}_k$ 就会是 $x$ 的一个不与 $\mathcal{A}$ 中任何元素相交的邻域，从而不与 $Y$ 相交，与 $x \in \bar{Y}$ 矛盾。
+\end{mproof}
+
+对于 $X$ 的指标子集族，有类似的局部有限性概念：如果每个 $x \in X$ 都有一个邻域，仅对有限多个 $\alpha$ 与 $A_\alpha$ 相交，则称指标族 $\{A_\alpha\}_{\alpha \in J}$ 是 $X$ 中的\textbf{局部有限指标族}（locally finite indexed family）。这两种局部有限性表述之间有什么关系？容易看出，$\{A_\alpha\}_{\alpha \in J}$ 是局部有限指标族，当且仅当它作为集合族是局部有限的，且 $X$ 的每个非空子集 $A$ 至多对有限多个 $\alpha$ 等于 $A_\alpha$。
+
+我们只在 §41 处理单位分解时才会涉及局部有限指标族。
+
+\begin{mdef}
+如果 $X$ 的子集族 $\mathcal{B}$ 可以写成可数个族 $\mathcal{B}_n$ 的并，其中每个 $\mathcal{B}_n$ 都是局部有限的，则称 $\mathcal{B}$ 是\textbf{可数局部有限的}（countably locally finite）。
+\end{mdef}
+
+大多数作者用术语“$\sigma$-局部有限”（$\sigma$-locally finite）表示这一概念；$\sigma$ 来自测度论，意为“可数并”。注意可数族和局部有限族都是可数局部有限的。
+
+\begin{mdef}
+设 $\mathcal{A}$ 是空间 $X$ 的子集族。如果对 $X$ 的子集族 $\mathcal{B}$ 中的每个元素 $B$，都存在 $\mathcal{A}$ 中的一个元素 $A$ 包含 $B$，则称 $\mathcal{B}$ 是 $\mathcal{A}$ 的一个\textbf{加细}（refinement，或称 $\mathcal{B}$ 加细 $\mathcal{A}$）。如果 $\mathcal{B}$ 的元素都是开集，称之为 $\mathcal{A}$ 的\textbf{开加细}（open refinement）；如果是闭集，称之为\textbf{闭加细}（closed refinement）。
+\end{mdef}
+
+\begin{mthm}{引理 39.2}
+设 $X$ 是可度量化空间。若 $\mathcal{A}$ 是 $X$ 的开覆盖，则存在 $X$ 的一个可数局部有限的开覆盖 $\mathcal{E}$ 加细 $\mathcal{A}$。
+\end{mthm}
+
+\begin{mproof}
+我们在证明中将使用良序定理。为族 $\mathcal{A}$ 选定一个良序 $<$，并用字母 $U, V, W, \ldots$ 泛指 $\mathcal{A}$ 的元素。
+
+为 $X$ 选定一个度量 $d$。先固定一个正整数 $n$。给定 $\mathcal{A}$ 中的元素 $U$，定义 $S_n(U)$ 为将 $U$ 向内“收缩”距离 $1/n$ 所得的子集，更确切地说：
+\[
+S_n(U) = \{x \mid B(x, 1/n) \subset U\}。
+\]
+（$S_n(U)$ 恰好是闭集，但这在这里不重要。）现在利用 $\mathcal{A}$ 的良序 $<$ 进一步缩小集合：对每个 $U \in \mathcal{A}$，定义
+\[
+T_n(U) = S_n(U) - \bigcup_{V < U} V。
+\]
+我们构造出的这些集合两两不相交；事实上，它们彼此相距至少 $1/n$。也就是说，若 $V$ 和 $W$ 是 $\mathcal{A}$ 中不同的元素，则只要 $x \in T_n(V)$ 且 $y \in T_n(W)$，就有 $d(x, y) \ge 1/n$。证明如下：不妨设 $V < W$。由于 $x \in T_n(V) \subset S_n(V)$，$x$ 的 $1/n$-邻域包含于 $V$ 中；另一方面，由于 $V < W$ 且 $y \in T_n(W)$，由 $T_n(W)$ 的定义知 $y \notin V$，因此 $y$ 不在 $x$ 的 $1/n$-邻域中。
+
+\mfig[0.56]{fig_39_1}{图 39.1}
+
+集合 $T_n(U)$ 还不是我们想要的，因为我们不知道它们是开集（实际上它们是闭集）。于是把每个 $T_n(U)$ 稍微扩张得到开集 $E_n(U)$：具体地，令 $E_n(U)$ 为 $T_n(U)$ 的 $1/(3n)$-邻域，即所有以 $x \in T_n(U)$ 为心的开球 $B(x, 1/(3n))$ 的并。
+
+\mfig[0.56]{fig_39_2}{图 39.2}
+
+这些集合同样两两不相交；事实上，若 $V$ 和 $W$ 是 $\mathcal{A}$ 中不同的元素，由三角不等式立即可知，只要 $x \in E_n(V)$ 且 $y \in E_n(W)$，就有 $d(x, y) \ge 1/(3n)$。注意对每个 $V \in \mathcal{A}$，都有 $E_n(V) \subset V$。
+
+现在定义 $\mathcal{E}_n = \{E_n(U) \mid U \in \mathcal{A}\}$。我们断言 $\mathcal{E}_n$ 是加细 $\mathcal{A}$ 的局部有限开集族。$\mathcal{E}_n$ 加细 $\mathcal{A}$ 是因为对每个 $V \in \mathcal{A}$ 有 $E_n(V) \subset V$；$\mathcal{E}_n$ 局部有限是因为对 $X$ 中任意一点 $x$，$x$ 的 $1/(6n)$-邻域至多与 $\mathcal{E}_n$ 中的一个元素相交。
+
+当然，单个族 $\mathcal{E}_n$ 未必覆盖 $X$，但我们断言并族
+\[
+\mathcal{E} = \bigcup_{n \in \Z_+} \mathcal{E}_n
+\]
+覆盖 $X$。设 $x \in X$。最初的族 $\mathcal{A}$ 覆盖 $X$，选取 $\mathcal{A}$ 中（按良序 $<$）包含 $x$ 的第一个元素 $U$。因 $U$ 开，可选取 $n$ 使得 $B(x, 1/n) \subset U$，于是按定义 $x \in S_n(U)$。又因为 $U$ 是 $\mathcal{A}$ 中包含 $x$ 的第一个元素，所以 $x \in T_n(U)$，从而 $x \in E_n(U) \in \mathcal{E}_n$，证毕。
+\end{mproof}
+
+\begin{mexercises}
+\item 验证例 1 中的陈述。
+\item 找出 $\R$ 的一个点有限但非局部有限的开覆盖 $\mathcal{A}$。（若 $\R$ 中每一点仅属于 $\mathcal{A}$ 中有限多个元素，则称 $\mathcal{A}$ 点有限。）
+\item 举出一个非局部有限的集合族 $\mathcal{A}$，使得 $\mathcal{B} = \{\bar{A} \mid A \in \mathcal{A}\}$ 是局部有限的。
+\item 设 $\mathcal{A} = \{(n, n + 2) \mid n \in \Z\}$ 是 $\R$ 的子集族。下列哪些族加细 $\mathcal{A}$？
+  \[
+  \mathcal{B} = \{(x, x + 1) \mid x \in \R\}, \qquad \mathcal{C} = \{(n, n + \tfrac{3}{2}) \mid n \in \Z\}, \qquad \mathcal{D} = \{(x, x + \tfrac{3}{2}) \mid x \in \R\}。
+  \]
+\item 证明若 $X$ 有可数基，则 $X$ 的子集族 $\mathcal{A}$ 可数局部有限当且仅当它可数。
+\item 考虑一致拓扑下的 $\R^\omega$。给定 $n$，设 $\mathcal{B}_n$ 是 $\R^\omega$ 中所有形如 $\prod A_i$（其中对 $i \le n$ 有 $A_i = \R$，对其余 $i$ 有 $A_i = \{0\}$ 或 $\{1\}$）的子集构成的族。证明族 $\mathcal{B} = \bigcup \mathcal{B}_n$ 是可数局部有限的，但既不可数也不局部有限。
+\end{mexercises}
+
+%% ============================================================================
+\msection{40}{长田--斯米尔诺夫度量化定理}
+
+现在我们证明：$X$ 的正则性与存在可数局部有限基等价于 $X$ 可度量化。
+
+这些条件蕴含可度量化的证明非常紧密地追随了我们给出的乌雷松度量化定理的第二个证明。在那个证明中，我们构造了 $X$ 到 $\R^\omega$ 的一个映射，它关于 $\R^\omega$ 上的一致度量 $\bar{\rho}$ 是嵌入。让我们回顾一下那个证明的主要步骤：第一步是证明每个有可数基的正则空间 $X$ 正规；第二步是在 $X$ 上构造一列分离点与闭集的实值函数 $\{f_n\}$；第三步是用函数 $f_n$ 定义 $X$ 到乘积空间 $\R^\omega$ 的嵌入；第四步是证明若对所有 $x$ 有 $f_n(x) \le 1/n$，则此映射实际上把 $X$ 嵌入度量空间 $(\R^\omega, \bar{\rho})$ 中。
+
+为证明一般的度量化定理，上述每一步都需要推广：第一，证明有可数局部有限基的正则空间 $X$ 正规；第二，在 $X$ 上构造分离点与闭集的某族实值函数 $\{f_\alpha\}$；第三，用这些函数将 $X$ 嵌入某个乘积空间 $\R^J$ 中；第四，证明若函数 $f_\alpha$ 足够小，此映射实际上将 $X$ 嵌入度量空间 $(\R^J, \bar{\rho})$ 中。
+
+开始之前，先回忆我们在习题中已经引入过的 $G_\delta$ 集的概念。
+
+\begin{mdef}
+如果空间 $X$ 的子集 $A$ 等于 $X$ 中可数个开子集的交，则称 $A$ 是 $X$ 中的 \textbf{$G_\delta$ 集}（$G_\delta$ set）。
+\end{mdef}
+
+\begin{mexample}{1}
+$X$ 的每个开子集平凡地是 $G_\delta$ 集。在第一可数豪斯多夫空间中，每个单点集都是 $G_\delta$ 集。$\bar{S}_\Omega$ 的单点子集 $\{\Omega\}$ 不是 $G_\delta$ 集，读者可自行验证。
+\end{mexample}
+
+\begin{mexample}{2}
+在度量空间 $X$ 中，每个闭集都是 $G_\delta$ 集。给定 $A \subset X$，设 $U(A, \epsilon)$ 表示 $A$ 的 $\epsilon$-邻域。若 $A$ 是闭集，可以验证 $A = \bigcap_{n \in \Z_+} U(A, 1/n)$。
+\end{mexample}
+
+\begin{mthm}{引理 40.1}
+设 $X$ 是具有可数局部有限基 $\mathcal{B}$ 的正则空间。则 $X$ 是正规的，且 $X$ 中的每个闭集都是 $X$ 中的 $G_\delta$ 集。
+\end{mthm}
+
+\begin{mproof}
+\textbf{第一步}：设 $W$ 在 $X$ 中是开集。我们证明存在 $X$ 的可数开集族 $\{U_n\}$，使得
+\[
+W = \bigcup U_n = \bigcup \bar{U}_n。
+\]
+因为基 $\mathcal{B}$ 可数局部有限，可写 $\mathcal{B} = \bigcup \mathcal{B}_n$，其中每个族 $\mathcal{B}_n$ 局部有限。设 $\mathcal{C}_n$ 为所有满足 $B \in \mathcal{B}_n$ 且 $\bar{B} \subset W$ 的基元素 $B$ 组成的族。作为 $\mathcal{B}_n$ 的子族，$\mathcal{C}_n$ 局部有限。定义
+\[
+U_n = \bigcup_{B \in \mathcal{C}_n} B。
+\]
+于是 $U_n$ 是开集，且由引理 39.1 有 $\bar{U}_n = \bigcup_{B \in \mathcal{C}_n} \bar{B}$。从而 $\bar{U}_n \subset W$，故
+\[
+\bigcup U_n \subset \bigcup \bar{U}_n \subset W。
+\]
+我们断言等号成立：给定 $x \in W$，由正则性存在基元素 $B \in \mathcal{B}$ 使得 $x \in B$ 且 $\bar{B} \subset W$。$B$ 属于某个 $\mathcal{B}_n$，按定义 $B \in \mathcal{C}_n$，故 $x \in U_n$。因此 $W \subset \bigcup U_n$，证毕。
+
+\textbf{第二步}：我们证明 $X$ 中的每个闭集 $C$ 都是 $G_\delta$ 集。给定闭集 $C$，令 $W = X - C$。由第一步，存在 $X$ 中的集合 $U_n$ 使得 $W = \bigcup \bar{U}_n$。于是
+\[
+C = \bigcap (X - \bar{U}_n),
+\]
+即 $C$ 等于 $X$ 中可数个开集的交。
+
+\textbf{第三步}：我们证明 $X$ 正规。设 $C$ 和 $D$ 是 $X$ 中不相交的闭集。对开集 $X - D$ 应用第一步，构造可数开集族 $\{U_n\}$ 使得 $\bigcup U_n = \bigcup \bar{U}_n = X - D$。于是 $\{U_n\}$ 覆盖 $C$ 且每个 $\bar{U}_n$ 与 $D$ 不相交。类似地，存在覆盖 $D$ 的可数开集族 $\{V_n\}$，其中每个 $\bar{V}_n$ 与 $C$ 不相交。
+
+现在我们回到了证明“有可数基的正则空间正规”（定理 32.1）时出现的情境，可以逐字照搬那个证明：定义
+\[
+U'_n = U_n - \bigcup_{i=1}^n \bar{V}_i \qquad \text{和} \qquad V'_n = V_n - \bigcup_{i=1}^n \bar{U}_i,
+\]
+则集合 $U' = \bigcup_{n \in \Z_+} U'_n$ 和 $V' = \bigcup_{n \in \Z_+} V'_n$ 就是分别包含 $C$ 和 $D$ 的不相交开集。
+\end{mproof}
+
+\begin{mthm}{引理 40.2}
+设 $X$ 是正规空间，$A$ 是 $X$ 中的闭 $G_\delta$ 集。则存在连续函数 $f : X \to [0, 1]$，使得对 $x \in A$ 有 $f(x) = 0$，对 $x \notin A$ 有 $f(x) > 0$。
+\end{mthm}
+
+\begin{mproof}
+这是 §33 的一道习题，我们在此给出证明。将 $A$ 写成开集 $U_n$（$n \in \Z_+$）的交。对每个 $n$，选取连续函数 $f_n : X \to [0, 1]$ 使得对 $x \in A$ 有 $f_n(x) = 0$，对 $x \in X - U_n$ 有 $f_n(x) = 1$。定义 $f(x) = \sum f_n(x)/2^n$。通过与 $\sum 1/2^n$ 比较可知该级数一致收敛，故 $f$ 连续；且 $f$ 在 $A$ 上为零，在 $X - A$ 上为正。
+\end{mproof}
+
+\begin{mthm}{定理 40.3（长田--斯米尔诺夫度量化定理，Nagata--Smirnov metrization theorem）}
+空间 $X$ 是可度量化的，当且仅当 $X$ 是正则的且具有可数局部有限基。
+\end{mthm}
+
+\begin{mproof}
+\textbf{第一步}：假设 $X$ 是正则的且有可数局部有限基 $\mathcal{B}$。于是 $X$ 正规，且 $X$ 中每个闭集都是 $G_\delta$ 集。我们将通过把 $X$ 嵌入某个度量空间 $(\R^J, \bar{\rho})$ 中来证明 $X$ 可度量化。
+
+写 $\mathcal{B} = \bigcup \mathcal{B}_n$，其中每个族 $\mathcal{B}_n$ 局部有限。对每个正整数 $n$ 和每个基元素 $B \in \mathcal{B}_n$，应用引理 40.2 选取连续函数 $f_{n, B} : X \to [0, 1/n]$，使得对 $x \in B$ 有 $f_{n, B}(x) > 0$，对 $x \notin B$ 有 $f_{n, B}(x) = 0$。函数族 $\{f_{n, B}\}$ 在 $X$ 中分离点与闭集：给定点 $x_0$ 及 $x_0$ 的邻域 $U$，存在基元素 $B$ 使得 $x_0 \in B \subset U$；$B$ 属于某个 $\mathcal{B}_n$，故 $f_{n, B}(x_0) > 0$ 且 $f_{n, B}$ 在 $U$ 外为零。
+
+设 $J$ 是 $\Z_+ \times \mathcal{B}$ 中所有满足 $B \in \mathcal{B}_n$ 的序对 $(n, B)$ 组成的子集。定义 $F : X \to [0, 1]^J$ 为
+\[
+F(x) = (f_{n, B}(x))_{(n, B) \in J}。
+\]
+相对于 $[0, 1]^J$ 上的乘积拓扑，由定理 34.2 可知 $F$ 是嵌入。
+
+现在给 $[0, 1]^J$ 赋予由一致度量诱导的拓扑，并证明 $F$ 关于此拓扑也是嵌入。条件 $f_{n, B}(x) \le 1/n$ 在此处起关键作用。一致拓扑细于（大于）乘积拓扑，因此相对于一致度量，映射 $F$ 仍是单射且把 $X$ 的开集映为像空间 $Z = F(X)$ 的开集。我们只需单独证明 $F$ 是连续的。
+
+注意在 $\R^J$ 的子空间 $[0, 1]^J$ 上，一致度量等于度量 $\rho((x_\alpha), (y_\alpha)) = \sup \{|x_\alpha - y_\alpha|\}$。为证连续性，任取 $x_0 \in X$ 及 $\epsilon > 0$，要找 $x_0$ 的邻域 $W$ 使得
+\[
+x \in W \implies \rho(F(x), F(x_0)) < \epsilon。
+\]
+先固定 $n$。选取 $x_0$ 的邻域 $U_n$ 使其仅与族 $\mathcal{B}_n$ 中有限多个元素相交。这意味着当 $B$ 跑遍 $\mathcal{B}_n$ 时，除有限多个外，其余所有函数 $f_{n, B}$ 在 $U_n$ 上恒为零。因为每个函数 $f_{n, B}$ 连续，可以选取包含于 $U_n$ 的 $x_0$ 之邻域 $V_n$，使得对于剩余有限多个 $B \in \mathcal{B}_n$，每个 $f_{n, B}$ 在 $V_n$ 上的振幅都不超过 $\epsilon/2$。
+
+对每个 $n \in \Z_+$ 都选取这样的邻域 $V_n$。然后选取 $N$ 使得 $1/N \le \epsilon/2$，并定义 $W = V_1 \cap \cdots \cap V_N$。我们断言 $W$ 就是所求的 $x_0$ 的邻域。设 $x \in W$：若 $n \le N$，则因 $f_{n, B}$ 在 $W$ 上要么恒为零要么振幅不超过 $\epsilon/2$，故 $|f_{n, B}(x) - f_{n, B}(x_0)| \le \epsilon/2$；若 $n > N$，则因 $f_{n, B}$ 将 $X$ 映入 $[0, 1/n]$，故 $|f_{n, B}(x) - f_{n, B}(x_0)| \le 1/n < \epsilon/2$。因此 $\rho(F(x), F(x_0)) \le \epsilon/2 < \epsilon$，证毕。
+
+\textbf{第二步}：现在证明逆命题。假设 $X$ 可度量化。已知 $X$ 正则，下面证明 $X$ 有可数局部有限基。
+
+为 $X$ 选定一个度量。给定 $m$，设 $\mathcal{A}_m$ 为由所有半径为 $1/m$ 的开球构成的 $X$ 的覆盖。由引理 39.2，存在加细 $\mathcal{A}_m$ 的可数局部有限开覆盖 $\mathcal{B}_m$。注意 $\mathcal{B}_m$ 中每个元素的直径至多为 $2/m$。令 $\mathcal{B}$ 为所有族 $\mathcal{B}_m$（$m \in \Z_+$）的并。因每个 $\mathcal{B}_m$ 都可数局部有限，故 $\mathcal{B}$ 也可数局部有限。我们证明 $\mathcal{B}$ 是 $X$ 的基。
+
+给定 $x \in X$ 及 $\epsilon > 0$，要找包含 $x$ 且含于 $B(x, \epsilon)$ 中的 $\mathcal{B}$ 之元素 $B$。先取 $m$ 使 $1/m < \epsilon/2$；因 $\mathcal{B}_m$ 覆盖 $X$，选取包含 $x$ 的元素 $B \in \mathcal{B}_m$。由于 $B$ 包含 $x$ 且直径至多为 $2/m < \epsilon$，故 $B \subset B(x, \epsilon)$，证毕。
+\end{mproof}
+
+\begin{mexercises}
+\item 验证例 1 和例 2 的细节。
+\item 如果 $X$ 的子集 $W$ 等于 $X$ 中可数个闭集的并，则称 $W$ 是 $X$ 中的 \textbf{$F_\sigma$ 集}（$F_\sigma$ set）。证明 $W$ 是 $X$ 中的 $F_\sigma$ 集当且仅当 $X - W$ 是 $X$ 中的 $G_\delta$ 集。（术语来自法语：“$F$”代表“ferm\'e”，意为闭；“$\sigma$”代表“somme”，意为并。）
+\item 许多空间都有可数基，但除非是离散空间，否则没有 $T_1$ 空间有局部有限基。证明这一事实。
+\item 找出一个非离散空间，它有可数局部有限基，但没有可数基。
+\item 如果空间 $X$ 的每一点都有一个至多与族 $\mathcal{A}$ 中一个元素相交的邻域，则称 $\mathcal{A}$ 是\textbf{局部离散的}（locally discrete）。如果族 $\mathcal{B}$ 等于可数个局部离散族的并，则称 $\mathcal{B}$ 是\textbf{可数局部离散的}（countably locally discrete，或 $\sigma$-locally discrete）。证明以下定理：
+
+  \textbf{定理（Bing 度量化定理）}：空间 $X$ 可度量化，当且仅当它正则且具有可数局部离散基。
+\end{mexercises}
+
+%% ============================================================================
+\msection{41}{仿紧性}
+
+仿紧性概念是近几十年来发现的最有用的紧致性推广之一，在拓扑学与微分几何的应用中尤为重要。我们将只给出它的一个应用——在下一节证明一个度量化定理。
+
+我们所熟悉的许多空间都是仿紧的。例如，每个紧空间都是仿紧的，这由定义立即可得。此外，每个可度量化空间也都是仿紧的；这是 A. H. Stone 的定理，我们将在本节证明。因此，仿紧空间类包含了我们所研究过的最重要的两类空间，而且还包含许多其他空间。
+
+为了看清仿紧性如何推广紧致性，我们回忆紧致性的定义：空间 $X$ 是紧的，如果 $X$ 的每个开覆盖 $\mathcal{A}$ 都包含一个覆盖 $X$ 的有限子族。等价的表述是：
+\begin{quote}
+空间 $X$ 是紧的，如果 $X$ 的每个开覆盖 $\mathcal{A}$ 都有一个覆盖 $X$ 的有限开加细 $\mathcal{B}$。
+\end{quote}
+此定义与通常定义等价：给定这样的加细 $\mathcal{B}$，对 $\mathcal{B}$ 的每个元素选取包含它的一个 $\mathcal{A}$ 中元素，即得覆盖 $X$ 的 $\mathcal{A}$ 的有限子族。
+
+紧致性的这种新表述虽然略显笨拙，但它指明了推广的方向：
+
+\begin{mdef}
+如果空间 $X$ 的每个开覆盖 $\mathcal{A}$ 都有一个覆盖 $X$ 的局部有限开加细 $\mathcal{B}$，则称 $X$ 是\textbf{仿紧的}（paracompact）。
+\end{mdef}
+
+许多作者追随布尔巴基（Bourbaki）的惯例，将豪斯多夫条件作为“仿紧”定义的一部分（布尔巴基也将豪斯多夫条件作为“紧致”定义的一部分）。我们不采用这一惯例。
+
+\begin{mexample}{1}
+空间 $\R^n$ 是仿紧的。设 $X = \R^n$，$\mathcal{A}$ 是 $X$ 的开覆盖。令 $B_0 = \emptyset$，对每个正整数 $m$，设 $B_m$ 表示以原点为中心、半径为 $m$ 的开球。给定 $m$，选取 $\mathcal{A}$ 中有限多个覆盖 $\bar{B}_m$ 的元素，并将它们各自与开集 $X - \bar{B}_{m-1}$ 相交，记所得有限开集族为 $\mathcal{C}_m$。于是族 $\mathcal{C} = \bigcup \mathcal{C}_m$ 是 $\mathcal{A}$ 的加细。它显然局部有限，因为开集 $B_m$ 仅与 $\mathcal{C}$ 中有限多个元素（即属于 $\mathcal{C}_1 \cup \cdots \cup \mathcal{C}_m$ 的元素）相交。最后，$\mathcal{C}$ 覆盖 $X$：给定 $x$，设 $m$ 是使 $x \in \bar{B}_m$ 的最小正整数，按定义 $x$ 属于 $\mathcal{C}_m$ 中的某个元素。
+\end{mexample}
+
+仿紧空间的某些性质与紧空间类似。例如，仿紧空间的子空间未必仿紧，但闭子空间必仿紧；又如，仿紧豪斯多夫空间必正规。在另一些方面，仿紧空间与紧空间不同：特别是，两个仿紧空间的乘积未必仿紧。我们很快将验证这些事实。
+
+\begin{mthm}{定理 41.1}
+每个仿紧豪斯多夫空间 $X$ 都是正规的。
+\end{mthm}
+
+\begin{mproof}
+证明与紧豪斯多夫空间正规的证明颇为相似。
+
+首先证明正则性。设 $a \in X$，$B$ 是 $X$ 中不含 $a$ 的闭集。由豪斯多夫条件，对每个 $b \in B$ 可选取 $b$ 的开邻域 $U_b$ 使其闭包不含 $a$。用全体开集 $U_b$ 连同开集 $X - B$ 覆盖 $X$；取一个覆盖 $X$ 的局部有限开加细 $\mathcal{C}$。令 $\mathcal{D}$ 为 $\mathcal{C}$ 中所有与 $B$ 相交的元素构成的子族。于是 $\mathcal{D}$ 覆盖 $B$。而且若 $D \in \mathcal{D}$，则 $\bar{D}$ 不含 $a$：因为 $D$ 与 $B$ 相交，它必包含于某个 $U_b$ 中，而 $\bar{U}_b$ 不含 $a$。令 $V = \bigcup_{D \in \mathcal{D}} D$，则 $V$ 是 $X$ 中包含 $B$ 的开集。因为 $\mathcal{D}$ 局部有限，由引理 39.1 有 $\bar{V} = \bigcup_{D \in \mathcal{D}} \bar{D}$，从而 $\bar{V}$ 不含 $a$。正则性得证。
+
+为证正规性，只需重复上述论证，通篇把点 $a$ 换成闭集 $A$、把豪斯多夫条件换成正则性即可。
+\end{mproof}
+
+\begin{mthm}{定理 41.2}
+仿紧空间的每个闭子空间都是仿紧的。
+\end{mthm}
+
+\begin{mproof}
+设 $Y$ 是仿紧空间 $X$ 的闭子空间，$\mathcal{A}$ 是 $Y$ 由 $Y$ 中开集构成的覆盖。对每个 $A \in \mathcal{A}$，选取 $X$ 中的开集 $A'$ 使 $A' \cap Y = A$。用全体开集 $A'$ 连同开集 $X - Y$ 覆盖 $X$，设 $\mathcal{B}$ 是此覆盖的覆盖 $X$ 的局部有限开加细。则族 $\mathcal{C} = \{B \cap Y \mid B \in \mathcal{B}\}$ 就是 $\mathcal{A}$ 所求的局部有限开加细。
+\end{mproof}
+
+\begin{mexample}{2}
+豪斯多夫空间 $X$ 的仿紧子空间在 $X$ 中未必是闭集。例如开区间 $(0, 1)$ 同胚于 $\R$ 因而是仿紧的，但它在 $\R$ 中不是闭集。
+\end{mexample}
+
+\begin{mexample}{3}
+仿紧空间的子空间未必仿紧。空间 $\bar{S}_\Omega \times \bar{S}_\Omega$ 紧致因而是仿紧的，但其子空间 $S_\Omega \times \bar{S}_\Omega$ 是豪斯多夫空间却不正规，因此不是仿紧的。
+\end{mexample}
+
+为证明“每个可度量化空间都仿紧”这一定理，我们需要下面这个归功于 E. Michael 的引理，它在其他场合也很有用：
+
+\begin{mthm}{引理 41.3}
+设 $X$ 是正则空间。则关于 $X$ 的下列四个条件等价：$X$ 的每个开覆盖都有一个加细，它是：
+\begin{enumerate}
+\item[(1)] $X$ 的可数局部有限开覆盖；
+\item[(2)] $X$ 的局部有限覆盖；
+\item[(3)] $X$ 的局部有限闭覆盖；
+\item[(4)] $X$ 的局部有限开覆盖。
+\end{enumerate}
+\end{mthm}
+
+\begin{mproof}
+$(4) \implies (1)$ 是平凡的。证明定理所需的是逆蕴含；而为了证明逆蕴含，本来就要依次经过 $(1) \implies (2) \implies (3) \implies (4)$，因此方便起见我们在引理陈述中列出了这四个条件。
+
+\textbf{$(1) \implies (2)$}：设 $\mathcal{A}$ 是 $X$ 的开覆盖，$\mathcal{B}$ 是加细 $\mathcal{A}$ 的可数局部有限开覆盖，写 $\mathcal{B} = \bigcup \mathcal{B}_n$，其中每个 $\mathcal{B}_n$ 局部有限。
+
+现在我们应用与之前本质相同的收缩技巧，使来自不同 $\mathcal{B}_n$ 的集合互不相交。对每个 $i$，令 $V_i = \bigcup_{U \in \mathcal{B}_i} U$。然后对每个 $n \in \Z_+$ 及每个 $U \in \mathcal{B}_n$，定义
+\[
+S_n(U) = U - \bigcup_{i < n} V_i。
+\]
+（注意 $S_n(U)$ 既未必开也未必闭。）令 $\mathcal{C}_n = \{S_n(U) \mid U \in \mathcal{B}_n\}$，则 $\mathcal{C}_n$ 加细 $\mathcal{B}_n$（因为 $S_n(U) \subset U$）。令 $\mathcal{C} = \bigcup \mathcal{C}_n$。我们断言 $\mathcal{C}$ 是覆盖 $X$ 且加细 $\mathcal{A}$ 的局部有限覆盖。
+
+设 $x \in X$。考虑覆盖 $\mathcal{B} = \bigcup \mathcal{B}_n$，设 $N$ 是使 $x$ 属于 $\mathcal{B}_N$ 中某元素的最小正整数，设 $U \in \mathcal{B}_N$ 包含 $x$。首先，因为对所有 $i < N$，$x$ 不属于 $\mathcal{B}_i$ 中的任何元素，故 $x \in S_N(U) \in \mathcal{C}$。其次，因为每个族 $\mathcal{B}_n$ 局部有限，对每个 $n = 1, \ldots, N$ 可选取 $x$ 的邻域 $W_n$ 仅与 $\mathcal{B}_n$ 中有限多个元素相交；由于 $S_n(V) \subset V$，$W_n$ 也仅与 $\mathcal{C}_n$ 中有限多个元素相交。又因为 $U \in \mathcal{B}_N$，$U$ 不与任何 $n > N$ 时的 $\mathcal{C}_n$ 中元素相交。由此可知，$x$ 的邻域 $W_1 \cap W_2 \cap \cdots \cap W_N \cap U$ 仅与 $\mathcal{C}$ 中有限多个元素相交。
+
+\textbf{$(2) \implies (3)$}：设 $\mathcal{A}$ 是 $X$ 的开覆盖，$\mathcal{B}$ 是所有满足“$\bar{U}$ 包含于 $\mathcal{A}$ 的某个元素中”的 $X$ 之开集 $U$ 组成的族。由正则性，$\mathcal{B}$ 覆盖 $X$。利用 (2)，找到覆盖 $X$ 且加细 $\mathcal{B}$ 的局部有限族 $\mathcal{C}$。令 $\mathcal{D} = \{\bar{C} \mid C \in \mathcal{C}\}$。则 $\mathcal{D}$ 覆盖 $X$，由引理 39.1 局部有限，且加细 $\mathcal{A}$。
+
+\textbf{$(3) \implies (4)$}：设 $\mathcal{A}$ 是 $X$ 的开覆盖。利用 (3)，选取覆盖 $X$ 且加细 $\mathcal{A}$ 的局部有限族 $\mathcal{B}$（可以取闭加细，但这无关紧要）。我们试图将 $\mathcal{B}$ 的每个元素 $B$ 略微扩张为开集，使扩张足够小，从而所得开集族仍然局部有限且仍加细 $\mathcal{A}$。
+
+这一步需要一个新技巧：我们将引入一个辅助的局部有限闭覆盖 $\mathcal{C}$，并用它来扩张 $\mathcal{B}$ 的元素。
+
+对 $X$ 中每一点 $x$，存在仅与 $\mathcal{B}$ 中有限多个元素相交的邻域。因此所有仅与 $\mathcal{B}$ 中有限多个元素相交的开集构成 $X$ 的一个开覆盖。再次使用 (3)，设 $\mathcal{C}$ 是该覆盖的局部有限闭加细且覆盖 $X$；则 $\mathcal{C}$ 的每个元素仅与 $\mathcal{B}$ 中有限多个元素相交。
+
+对 $\mathcal{B}$ 的每个元素 $B$，令 $\mathcal{C}(B) = \{C \mid C \in \mathcal{C} \text{ 且 } C \subset X - B\}$，然后定义
+\[
+E(B) = X - \bigcup_{C \in \mathcal{C}(B)} C。
+\]
+因为 $\mathcal{C}$ 是局部有限闭集族，由引理 39.1 其任意子族的并都是闭集，因此 $E(B)$ 是开集，且按定义 $E(B) \supset B$。
+
+\mfig[0.58]{fig_41_1}{图 41.1}
+
+不过 $E(B)$ 可能扩张得太大，以至于 $\{E(B)\}$ 未必加细 $\mathcal{A}$。这很容易补救：对每个 $B \in \mathcal{B}$，选取包含 $B$ 的元素 $F(B) \in \mathcal{A}$，然后定义
+\[
+\mathcal{D} = \{E(B) \cap F(B) \mid B \in \mathcal{B}\}。
+\]
+族 $\mathcal{D}$ 加细 $\mathcal{A}$，又因 $B \subset E(B) \cap F(B)$ 且 $\mathcal{B}$ 覆盖 $X$，故 $\mathcal{D}$ 也覆盖 $X$。
+
+最后证明 $\mathcal{D}$ 局部有限。给定 $x \in X$，选取 $x$ 的邻域 $W$ 使其仅与 $\mathcal{C}$ 中有限多个元素 $C_1, \ldots, C_k$ 相交。因为 $\mathcal{C}$ 覆盖 $X$，$W$ 被 $C_1, \ldots, C_k$ 覆盖；故只需证明 $\mathcal{C}$ 中每个元素 $C$ 仅与 $\mathcal{D}$ 中有限多个元素相交。若 $C$ 与 $E(B) \cap F(B)$ 相交，则 $C$ 与 $E(B)$ 相交，由 $E(B)$ 的定义可知 $C \not\subset X - B$，故 $C$ 必与 $B$ 相交。由于 $C$ 仅与 $\mathcal{B}$ 中有限多个元素相交，它至多与 $\mathcal{D}$ 中同样多个元素相交。
+\end{mproof}
+
+\begin{mthm}{定理 41.4}
+每个可度量化空间都是仿紧的。
+\end{mthm}
+
+\begin{mproof}
+设 $X$ 是可度量化空间。由引理 39.2 已知，$X$ 的任意开覆盖 $\mathcal{A}$ 都有覆盖 $X$ 的可数局部有限开加细。于是前一个引理推出 $\mathcal{A}$ 有覆盖 $X$ 的局部有限开加细。
+\end{mproof}
+
+\begin{mthm}{定理 41.5}
+每个正则林德勒夫空间都是仿紧的。
+\end{mthm}
+
+\begin{mproof}
+设 $X$ 正则且林德勒夫。给定 $X$ 的开覆盖 $\mathcal{A}$，它有覆盖 $X$ 的可数子族；此子族自动是可数局部有限的。应用引理 41.3 即知 $\mathcal{A}$ 有覆盖 $X$ 的局部有限开加细。
+\end{mproof}
+
+\begin{mexample}{4}
+两个仿紧空间的乘积未必仿紧。空间 $\R_\ell$ 正则且林德勒夫，因而是仿紧的；然而 $\R_\ell \times \R_\ell$ 是豪斯多夫空间但不正规，因此不是仿紧的。
+\end{mexample}
+
+\begin{mexample}{5}
+空间 $\R^\omega$ 在乘积拓扑和一致拓扑下都是仿紧的，因为它在这些拓扑下可度量化。$\R^\omega$ 在箱拓扑下是否仿紧仍是未解问题（见 §32 习题 5 的附注）。
+\end{mexample}
+
+\begin{mexample}{6}
+若 $J$ 不可数，乘积空间 $\R^J$ 不是仿紧的，因为 $\R^J$ 是豪斯多夫空间但不正规。
+\end{mexample}
+
+仿紧空间 $X$ 所拥有的最有用的性质之一，与 $X$ 上单位分解的存在性有关。我们在 §36 中已经见过这一概念的有限版本，现在讨论一般情形。回忆若 $\phi : X \to \R$，$\phi$ 的支集是使 $\phi(x) \neq 0$ 的点集之闭包。
+
+\begin{mdef}
+设 $\{U_\alpha\}_{\alpha \in J}$ 是 $X$ 的指标开覆盖。如果一指标族连续函数 $\phi_\alpha : X \to [0, 1]$ 满足：
+\begin{enumerate}
+\item[(1)] 对每个 $\alpha$，$(\operatorname{Support} \phi_\alpha) \subset U_\alpha$；
+\item[(2)] 指标族 $\{\operatorname{Support} \phi_\alpha\}$ 是局部有限的；
+\item[(3)] 对每个 $x$，$\sum \phi_\alpha(x) = 1$，
+\end{enumerate}
+则称 $\{\phi_\alpha\}$ 是 $X$ 上\textbf{从属于 $\{U_\alpha\}$ 的单位分解}（partition of unity dominated by $\{U_\alpha\}$）。
+\end{mdef}
+
+条件 (2) 意味着每个 $x \in X$ 都有一个邻域，在其上除有限多个 $\alpha$ 外其余 $\phi_\alpha$ 恒为零。因此 (3) 中的“和”是有意义的：我们将其理解为所有非零项 $\phi_\alpha(x)$ 的和。
+
+现在我们在任意仿紧豪斯多夫空间上构造单位分解。正如在 §36 有限情形中所做的那样，我们先证明一个“收缩引理”。
+
+\begin{mthm}{*引理 41.6}
+设 $X$ 是仿紧豪斯多夫空间，$\{U_\alpha\}_{\alpha \in J}$ 是覆盖 $X$ 的指标开集族。则存在覆盖 $X$ 的局部有限指标开集族 $\{V_\alpha\}_{\alpha \in J}$，使得对每个 $\alpha$ 有 $\bar{V}_\alpha \subset U_\alpha$。
+\end{mthm}
+
+对每个 $\alpha$ 有 $\bar{V}_\alpha \subset U_\alpha$ 这一条件有时表述为：族 $\{\bar{V}_\alpha\}$ 是族 $\{U_\alpha\}$ 的\textbf{精确加细}（precise refinement）。
+
+\begin{mproof}
+设 $\mathcal{A}$ 为所有满足“$\bar{A}$ 包含于族 $\{U_\alpha\}$ 中某元素”的开集 $A$ 组成的族。$X$ 的正则性蕴含 $\mathcal{A}$ 覆盖 $X$。因 $X$ 仿紧，可找到覆盖 $X$ 且加细 $\mathcal{A}$ 的局部有限开集族 $\mathcal{B}$。用某个指标集 $K$ 将 $\mathcal{B}$ 双射指标化，记其一般元素为 $B_\beta$（$\beta \in K$），于是 $\{B_\beta\}_{\beta \in K}$ 是局部有限指标族。
+
+由于 $\mathcal{B}$ 加细 $\mathcal{A}$，可以对每个 $\beta \in K$ 选取元素 $f(\beta) \in J$ 使得 $\bar{B}_\beta \subset U_{f(\beta)}$，从而定义函数 $f : K \to J$。接着对每个 $\alpha \in J$，定义 $V_\alpha$ 为族 $\mathcal{B}_\alpha = \{B_\beta \mid f(\beta) = \alpha\}$ 中所有元素的并。（注意若不存在使 $f(\beta) = \alpha$ 的 $\beta$，则 $V_\alpha = \emptyset$。）对族 $\mathcal{B}_\alpha$ 的每个元素 $B_\beta$，按定义都有 $\bar{B}_\beta \subset U_\alpha$。因族 $\mathcal{B}_\alpha$ 局部有限，$\bar{V}_\alpha$ 等于 $\mathcal{B}_\alpha$ 中元素闭包的并，故 $\bar{V}_\alpha \subset U_\alpha$。
+
+最后检验局部有限性。给定 $x \in X$，选取 $x$ 的邻域 $W$ 使其仅对有限多个 $\beta$（譬如 $\beta = \beta_1, \ldots, \beta_k$）与 $B_\beta$ 相交。于是 $W$ 仅当 $\alpha$ 是指标 $f(\beta_1), \ldots, f(\beta_k)$ 之一时才可能与 $V_\alpha$ 相交。
+\end{mproof}
+
+\begin{mthm}{*定理 41.7}
+设 $X$ 是仿紧豪斯多夫空间，$\{U_\alpha\}_{\alpha \in J}$ 是 $X$ 的指标开覆盖。则存在 $X$ 上从属于 $\{U_\alpha\}$ 的单位分解。
+\end{mthm}
+
+\begin{mproof}
+先连续两次应用收缩引理，找到覆盖 $X$ 的局部有限指标开集族 $\{W_\alpha\}$ 和 $\{V_\alpha\}$，使得对每个 $\alpha$ 有 $\bar{W}_\alpha \subset V_\alpha$ 且 $\bar{V}_\alpha \subset U_\alpha$。因为 $X$ 正规，对每个 $\alpha$ 可选取连续函数 $\psi_\alpha : X \to [0, 1]$ 使得 $\psi_\alpha(\bar{W}_\alpha) = \{1\}$ 且 $\psi_\alpha(X - V_\alpha) = \{0\}$。因为 $\psi_\alpha$ 仅在 $V_\alpha$ 的点上非零，有 $(\operatorname{Support} \psi_\alpha) \subset \bar{V}_\alpha \subset U_\alpha$。此外，指标族 $\{\bar{V}_\alpha\}$ 局部有限（因为开集与 $\bar{V}_\alpha$ 相交当且仅当它与 $V_\alpha$ 相交），故指标族 $\{\operatorname{Support} \psi_\alpha\}$ 也是局部有限的。又因为 $\{W_\alpha\}$ 覆盖 $X$，对任意给定 $x$ 至少有一个函数 $\psi_\alpha$ 在 $x$ 处为正。
+
+现在形式上的无穷和 $\Psi(x) = \sum_\alpha \psi_\alpha(x)$ 有明确意义：每个 $x \in X$ 都有邻域 $W_x$ 仅对有限多个 $\alpha$ 与 $\operatorname{Support} \psi_\alpha$ 相交，于是我们可以将此无穷和理解为其中（有限多个）非零项之和。由此可知 $\Psi$ 在 $W_x$ 上的限制等于有限个连续函数之和，因而是连续的。既然 $\Psi$ 在每个 $W_x$ 上连续，它在整个 $X$ 上连续，且处处为正。令
+\[
+\phi_\alpha(x) = \psi_\alpha(x) / \Psi(x),
+\]
+即得所求单位分解。
+\end{mproof}
+
+单位分解在数学中最常用于将局部定义的函数“拼合”成整体定义的函数。§36 中的用法说明了这一过程，下面再给出一个例证：
+
+\begin{mthm}{*定理 41.8}
+设 $X$ 是仿紧豪斯多夫空间，$\mathcal{C}$ 是 $X$ 的子集族，对每个 $C \in \mathcal{C}$ 给定正数 $\epsilon_C$。如果 $\mathcal{C}$ 是局部有限的，则存在连续函数 $f : X \to \R$，使得对所有 $x$ 有 $f(x) > 0$，且对 $x \in C$ 有 $f(x) \le \epsilon_C$。
+\end{mthm}
+
+\begin{mproof}
+用每个至多与 $\mathcal{C}$ 中有限多个元素相交的开集覆盖 $X$，并将此开集族指标化为 $\{U_\alpha\}_{\alpha \in J}$。选取 $X$ 上从属于 $\{U_\alpha\}$ 的单位分解 $\{\phi_\alpha\}$。给定 $\alpha$，令 $\delta_\alpha$ 为当 $C$ 跑遍 $\mathcal{C}$ 中所有与 $\operatorname{Support} \phi_\alpha$ 相交的元素时，诸数 $\epsilon_C$ 的最小值；若没有这样的元素 $C$，令 $\delta_\alpha = 1$。然后定义
+\[
+f(x) = \sum \delta_\alpha \phi_\alpha(x)。
+\]
+因为所有数 $\delta_\alpha$ 为正，故 $f$ 处处为正。为证对 $x \in C$ 有 $f(x) \le \epsilon_C$，只需证明对 $x \in C$ 和任意 $\alpha$ 都有
+\[
+(*) \qquad \delta_\alpha \phi_\alpha(x) \le \epsilon_C \phi_\alpha(x),
+\]
+随后求和（利用 $\sum \phi_\alpha(x) = 1$）即得所需不等式。若 $x \notin \operatorname{Support} \phi_\alpha$，因 $\phi_\alpha(x) = 0$，不等式 $(*)$ 平凡成立；若 $x \in \operatorname{Support} \phi_\alpha$ 且 $x \in C$，则 $C$ 与 $\operatorname{Support} \phi_\alpha$ 相交，由构造知 $\delta_\alpha \le \epsilon_C$，故 $(*)$ 成立。
+\end{mproof}
+
+\begin{mexercises}
+\item 举例说明，即使 $X$ 仿紧，也未必对 $X$ 的每个开覆盖 $\mathcal{A}$ 都存在覆盖 $X$ 的 $\mathcal{A}$ 的局部有限子族。
+\item \begin{enumerate}
+  \item[(a)] 证明仿紧空间与紧空间的乘积是仿紧的。［提示：使用管引理。］
+  \item[(b)] 由此推出 $S_\Omega$ 不是仿紧的。
+  \end{enumerate}
+\item 每个局部紧豪斯多夫空间都是仿紧的吗？
+\item \begin{enumerate}
+  \item[(a)] 证明若 $X$ 具有离散拓扑，则 $X$ 是仿紧的。
+  \item[(b)] 证明若 $f : X \to Y$ 连续且 $X$ 仿紧，$Y$ 的子空间 $f(X)$ 未必仿紧。
+  \end{enumerate}
+\item 设 $X$ 仿紧。我们为 $X$ 的任意指标开覆盖证明了“收缩引理”，下面是关于 $X$ 中任意局部有限指标族的“扩张引理”：
+
+  \textbf{引理}：设 $\{B_\alpha\}_{\alpha \in J}$ 是仿紧豪斯多夫空间 $X$ 中的局部有限指标子集族。则存在 $X$ 中的局部有限指标开集族 $\{U_\alpha\}_{\alpha \in J}$，使得对每个 $\alpha$ 有 $B_\alpha \subset U_\alpha$。
+\item \begin{enumerate}
+  \item[(a)] 设 $X$ 是正则空间。若 $X$ 是其可数个紧子空间的并，则 $X$ 是仿紧的。
+  \item[(b)] 证明 $\R^\infty$ 作为箱拓扑下 $\R^\omega$ 的子空间是仿紧的。
+  \end{enumerate}
+\item[*7.] 设 $X$ 是正则空间。
+  \begin{enumerate}
+  \item[(a)] 若 $X$ 是有限个闭仿紧子空间的并，则 $X$ 是仿紧的。
+  \item[(b)] 若 $X$ 是可数个闭仿紧子空间的并，且这些子空间的内部覆盖 $X$，证明 $X$ 是仿紧的。
+  \end{enumerate}
+\item 设 $p : X \to Y$ 是完备映射（见 §31 习题 7）。
+  \begin{enumerate}
+  \item[(a)] 证明若 $Y$ 仿紧，则 $X$ 也仿紧。［提示：若 $\mathcal{A}$ 是 $X$ 的开覆盖，找 $Y$ 的局部有限开覆盖，使其每个元素 $B$ 满足 $p^{-1}(B)$ 可被 $\mathcal{A}$ 中有限多个元素覆盖，然后将 $p^{-1}(B)$ 与这些元素相交。］
+  \item[(b)] 证明若 $X$ 是仿紧豪斯多夫空间，则 $Y$ 也是。［提示：若 $\mathcal{B}$ 是 $X$ 的局部有限闭覆盖，则 $\{p(B) \mid B \in \mathcal{B}\}$ 是 $Y$ 的局部有限闭覆盖。］
+  \end{enumerate}
+\item 设 $G$ 是局部紧连通拓扑群。证明 $G$ 是仿紧的。［提示：设 $U_1$ 是单位元 $e$ 的具有紧闭包的邻域，一般地定义 $U_{n+1} = \bar{U}_n \cdot U_1$，证明诸 $\bar{U}_n$ 的并在 $G$ 中既开又闭。］（去掉 $G$ 连通的假设结论依然成立，但证明需要更多工夫。）
+\item \textbf{定理}：如果 $X$ 是局部紧仿紧豪斯多夫空间，则 $X$ 的每个连通分支都有可数基。（证明提示：若 $X_0$ 是 $X$ 的一个连通分支，则 $X_0$ 局部紧且仿紧。设 $\mathcal{C}$ 是 $X_0$ 由具有紧闭包的开集构成的局部有限覆盖。取非空元素 $U_1 \in \mathcal{C}$，一般地令 $U_n$ 为 $\mathcal{C}$ 中所有与 $\bar{U}_{n-1}$ 相交的元素的并。证明 $\bar{U}_n$ 紧致，且集合 $U_n$ 覆盖 $X_0$。）
+\end{mexercises}
+
+%% ============================================================================
+\msection{42}{斯米尔诺夫度量化定理}
+
+长田--斯米尔诺夫度量化定理给出了空间可度量化的第一组充分必要条件。本节我们证明一个给出另一组充分必要条件的定理。它是长田--斯米尔诺夫定理的推论，最初由斯米尔诺夫证明。
+
+\begin{mdef}
+如果空间 $X$ 的每一点 $x$ 都有一个在子空间拓扑下可度量化的邻域 $U$，则称 $X$ 是\textbf{局部可度量化的}（locally metrizable）。
+\end{mdef}
+
+\begin{mthm}{定理 42.1（斯米尔诺夫度量化定理，Smirnov metrization theorem）}
+空间 $X$ 是可度量化的，当且仅当它是局部可度量化的仿紧豪斯多夫空间。
+\end{mthm}
+
+\begin{mproof}
+假设 $X$ 可度量化。则 $X$ 显然局部可度量化，且由定理 41.4 可知 $X$ 是仿紧的。
+
+反之，假设 $X$ 是局部可度量化的仿紧豪斯多夫空间。我们将证明 $X$ 有可数局部有限基；因为 $X$ 正则，由长田--斯米尔诺夫定理即可推出 $X$ 可度量化。
+
+证明是对定理 40.3 证明最后一部分的改写。用可度量化的开集覆盖 $X$，然后选取此覆盖的覆盖 $X$ 的局部有限开加细 $\mathcal{C}$。$\mathcal{C}$ 中的每个元素 $C$ 都是可度量化的；设 $d_C : C \times C \to \R$ 是给出 $C$ 上拓扑的度量。对 $x \in C$，记 $B_C(x, \epsilon) = \{y \in C \mid d_C(x, y) < \epsilon\}$。因它在 $C$ 中开，也在 $X$ 中开。
+
+给定 $m \in \Z_+$，设 $\mathcal{A}_m$ 为由所有半径为 $1/m$ 的这类开球构成的 $X$ 的覆盖，即
+\[
+\mathcal{A}_m = \{B_C(x, 1/m) \mid x \in C \text{ 且 } C \in \mathcal{C}\}。
+\]
+利用仿紧性，设 $\mathcal{D}_m$ 为覆盖 $X$ 且加细 $\mathcal{A}_m$ 的局部有限开加细。令 $\mathcal{D} = \bigcup \mathcal{D}_m$，则 $\mathcal{D}$ 可数局部有限。我们断言 $\mathcal{D}$ 是 $X$ 的基，从而定理得证。
+
+设 $x \in X$，$U$ 是 $x$ 的邻域，我们要找 $D \in \mathcal{D}$ 使得 $x \in D \subset U$。点 $x$ 仅属于 $\mathcal{C}$ 中有限多个元素，譬如 $C_1, \ldots, C_k$。于是 $U \cap C_i$ 是 $x$ 在 $C_i$ 中的邻域，故存在 $\epsilon_i > 0$ 使得 $B_{C_i}(x, \epsilon_i) \subset U \cap C_i$。选取 $m$ 使 $2/m < \min\{\epsilon_1, \ldots, \epsilon_k\}$。因族 $\mathcal{D}_m$ 覆盖 $X$，必有元素 $D \in \mathcal{D}_m$ 包含 $x$；又因 $\mathcal{D}_m$ 加细 $\mathcal{A}_m$，必存在某个 $C \in \mathcal{C}$ 与 $y \in C$，使得 $D \subset B_C(y, 1/m)$。由于 $x \in D \subset B_C(y, 1/m)$，点 $x$ 属于 $C$，故 $C$ 必是集合 $C_1, \ldots, C_k$ 之一，譬如 $C = C_i$。因为 $B_C(y, 1/m)$ 的直径至多为 $2/m < \epsilon_i$，由此可得
+\[
+x \in D \subset B_{C_i}(y, 1/m) \subset B_{C_i}(x, \epsilon_i) \subset U,
+\]
+证毕。
+\end{mproof}
+
+\begin{mexercises}
+\item 将定理 42.1 与 §34 的习题 7 和习题 8 进行比较。
+\item \begin{enumerate}
+  \item[(a)] 证明对每个 $x \in S_\Omega$，$S_\Omega$ 按 $x$ 的截段有可数基，因而是可度量化的。
+  \item[(b)] 由此推出 $S_\Omega$ 不是仿紧的。
+  \end{enumerate}
+\end{mexercises}
